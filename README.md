@@ -32,6 +32,7 @@ A responsive personal portfolio website showcasing my robot learning and softwar
 - **Humanoid Robot Teleoperation**: wearable IMU teleoperation for a custom 10-DOF humanoid, CSE 145 (IsaacLab, MuJoCo, Holosoma)
 - **LLM Spatial Grounding (Talk-to-Robot)**: where LLMs fail at turning language into robot goals (MuJoCo, SAC+HER, Gemini)
 - **More Than Words**: Mandarin conversation card game with solo play and real-time multiplayer (Next.js, TypeScript, Supabase)
+- **Ink & Light**: bilingual photography portfolio with per-photo link previews and a local publishing Studio (JavaScript, Cloudflare Workers, D1) — [inkandlight.page](https://inkandlight.page)
 - **Love Ability Gym**: emotional intelligence training app (React, Vite, Supabase)
 - **NewLedger**: cross-platform expense tracker (Flutter, Firebase, ML Kit)
 

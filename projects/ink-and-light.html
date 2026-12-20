@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="description" content="Ink & Light is my bilingual photography portfolio, with 418 photographs in 14 collections, link previews for every photo and collection, and a local Studio app for publishing." />
+        <title>Ink &amp; Light: Photography Portfolio | Fong-Yu (Yang) Lin</title>
+        <link rel="icon" type="image/webp" href="../assets/images/general/logo.webp" />
+        <link rel="stylesheet" href="../style.css" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap"
+            rel="stylesheet"
+        />
+    </head>
+    <body>
+        <header class="site-header">
+            <section class="container">
+                <a href="../index.html" class="logo">Fong-Yu Lin</a>
+                <nav class="main-nav" aria-label="Main navigation">
+                    <ul>
+                        <li><a href="../index.html#about">About</a></li>
+                        <li><a href="../index.html#projects">Projects</a></li>
+                        <li><a href="../index.html#experience">Experience</a></li>
+                        <li><a href="../index.html#contact">Contact</a></li>
+                    </ul>
+                </nav>
+                <button id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false"><span></span><span></span><span></span></button>
+                <button id="theme-toggle" class="theme-toggle" aria-label="Switch to light mode">☀️</button>
+            </section>
+        </header>
+
+        <main>
+            <header class="project-hero">
+                <section class="container">
+                    <h1>Ink &amp; Light</h1>
+                    <p>My photography portfolio, designed and built from scratch.</p>
+                </section>
+            </header>
+
+            <article class="project-page-content">
+                <section class="container">
+                    <section class="project-section">
+                        <h2>Project Summary</h2>
+                        <p>
+                            Ink &amp; Light (<span lang="zh-Hant">墨光</span>) is a
+                            bilingual gallery of my photography: night skies, landscapes,
+                            portraits, travel and everyday moments. It holds 418
+                            photographs in 14 collections, each with a short story in
+                            Chinese and English. Visitors can browse a slideshow and
+                            curated highlights, then search and filter the full archive
+                            by subject, collection and date.
+                        </p>
+                        <p>
+                            <strong>
+                                <a
+                                    href="https://inkandlight.page"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >Visit inkandlight.page &rarr;</a>
+                            </strong>
+                        </p>
+                        <figure class="showcase-poster">
+                            <img
+                                src="../assets/images/projects/ink-and-light/home.webp"
+                                alt="Ink &amp; Light home page with a full-width slideshow photograph of a man sitting on a stump above the beach"
+                                width="1200"
+                                height="522"
+                                loading="lazy"
+                            />
+                        </figure>
+                    </section>
+
+                    <section class="project-section">
+                        <h2>How It Works</h2>
+                        <div class="features-grid">
+                            <article>
+                                <h3>Built for Sharing</h3>
+                                <p>
+                                    Every photo, collection and section has its own
+                                    address, such as /photo/a-toast-from-the-throne.
+                                    The build generates a static page for each one, with
+                                    its own link preview showing the photograph and its
+                                    bilingual title. Browsing still happens on one page
+                                    without reloads, and older links keep working.
+                                </p>
+                            </article>
+                            <article>
+                                <h3>Viewer and Favorites</h3>
+                                <p>
+                                    The full-screen viewer supports zoom, swipe and frame
+                                    groups that compare alternate shots side by side.
+                                    Favorites are private to each browser: a Cloudflare
+                                    Worker stores them in D1 under an anonymous cookie.
+                                </p>
+                            </article>
+                            <article>
+                                <h3>Studio for Publishing</h3>
+                                <p>
+                                    A local editor on my Mac imports new exports, converts
+                                    them to responsive WebP sizes, and edits titles,
+                                    collections and ordering. One click runs the checks
+                                    and publishes to GitHub, and Cloudflare deploys from
+                                    there.
+                                </p>
+                            </article>
+                        </div>
+                        <figure class="showcase-poster">
+                            <img
+                                src="../assets/images/projects/ink-and-light/viewer.webp"
+                                alt="The Ink &amp; Light photo viewer showing a portrait with its bilingual title, date, camera settings and alternate frames"
+                                width="1200"
+                                height="750"
+                                loading="lazy"
+                            />
+                        </figure>
+                    </section>
+
+                    <section class="project-section">
+                        <h2>Technology Stack</h2>
+                        <ul class="tech-stack">
+                            <li>JavaScript</li>
+                            <li>HTML &amp; CSS</li>
+                            <li>Cloudflare Workers</li>
+                            <li>Cloudflare D1</li>
+                            <li>Node.js</li>
+                            <li>Python (Pillow)</li>
+                            <li>WebP</li>
+                        </ul>
+                    </section>
+
+                    <a href="../index.html#projects" class="back-link"
+                        >&larr; Back to All Projects</a
+                    >
+                </section>
+            </article>
+        </main>
+
+        <footer class="site-footer">
+            <section class="container footer-container">
+                <p>
+                    &copy; <span id="year"></span> Fong-Yu (Yang) Lin. All
+                    Rights Reserved.
+                </p>
+                <p id="location-time"></p>
+            </section>
+        </footer>
+
+        <script src="../script.js" defer></script>
+    </body>
+</html>

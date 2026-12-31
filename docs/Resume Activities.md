@@ -23,6 +23,10 @@ Computer Vision (CLIP, SAM2, Detectron2) — 你在 UCSD lab 用過
 
 # Rewards
 
+**CSE AAB Leadership Scholarship | UC San Diego**
+
+Spring 2026 · $1,000
+
 **EMPOWER Scholar | UC San Diego (NSF-Funded)** 
 
 [UCSD EMPOWER Scholars Program](https://docs.google.com/document/d/1FYQn0iXP8cd-JslI0yDZPhUU5LvwwawWW9c3VtH6iC8/edit?usp=sharing)
@@ -78,11 +82,11 @@ Ubitus K.K. | Taiwan, Taipei
 - Learned and implemented RAG, VectorDB, and LangGraph to develop a MCP server for an LLM to perform searching on the Milvus vector database.  
 - Transform the company’s existing database search algorithm to a MCP server.  
 - Improve the search algorithm to enable cross multiple collection searching.  
-- Engineered a search MCP server for an LLM to query a Milvus vector database, enabling cross-collection searching and improving final output accuracy to a 77.8% F1 Score by implementing a re-ranking model for superior relevance over standard L2 distance filtering.  
+- Engineered a search MCP server for an LLM to query a Milvus vector database, enabling cross-collection search. A cross-encoder reranker raised retrieval F1 from 58% to 77.8%.
 - Architected a prompt engineering defense framework that mitigated 100% of injection attacks across five AI applications by designing resilient system prompts with unchangeable AI identity.  
 - Served as the primary technical operator for the G1 humanoid robot at the AI WAVE exhibition, leading live interactive demonstrations and collecting critical user interaction data designated for the development of future reinforcement learning models.
 
-Engineered a High-Performance AI system by developing a Model Context Protocol (MCP) server that enables the company's LLM to perform scalable cross-collection semantic searches on a Milvus vector database. I implemented re-ranking models and architecture optimization to achieve a 77.8% F1 Score and improve search performance, then containerized the solution using Docker for scalable inference/deployment. Furthermore, I architected and deployed a company-wide Agentic AI orchestration framework for prompt injection defense, achieving a 100% mitigation rate across five AI applications. I also served as primary technical operator for the G1 humanoid robot at the AI WAVE exhibition, collecting critical user interaction data designated for future reinforcement learning models.
+Engineered a High-Performance AI system by developing a Model Context Protocol (MCP) server that enables the company's LLM to perform scalable cross-collection semantic searches on a Milvus vector database. I raised retrieval F1 from 58% to 77.8% with a cross-encoder reranker, then containerized the solution using Docker for scalable inference/deployment. Furthermore, I architected and deployed a company-wide Agentic AI orchestration framework for prompt injection defense, achieving a 100% mitigation rate across five AI applications. I also served as primary technical operator for the G1 humanoid robot at the AI WAVE exhibition, collecting critical user interaction data designated for future reinforcement learning models.
 
 Extended utkusen/promptmap (open-source LLM injection scanner) with an Improver LLM that reads failed attack tests and auto-rewrites vulnerable system prompts, closing the test-to-fix loop. Refactored the single-file tool into a modular Python package, added UbiGPT provider support and an override rule category; applied it to iteratively harden system prompts across 5 internal LLM products.
 
@@ -317,11 +321,11 @@ Ubitus K.K. | Taiwan, Taipei
 - Learned and implemented RAG, VectorDB, and LangGraph to develop a MCP server for an LLM to perform searching on the Milvus vector database.  
 - Transform the company’s existing database search algorithm to a MCP server.  
 - Improve the search algorithm to enable cross multiple collection searching.  
-- Engineered a search MCP server for an LLM to query a Milvus vector database, enabling cross-collection searching and improving final output accuracy to a 77.8% F1 Score by implementing a re-ranking model for superior relevance over standard L2 distance filtering.  
+- Engineered a search MCP server for an LLM to query a Milvus vector database, enabling cross-collection search. A cross-encoder reranker raised retrieval F1 from 58% to 77.8%.
 - Architected a prompt engineering defense framework that mitigated 100% of injection attacks across five AI applications by designing resilient system prompts with unchangeable AI identity.  
 - Served as the primary technical operator for the G1 humanoid robot at the AI WAVE exhibition, leading live interactive demonstrations and collecting critical user interaction data designated for the development of future reinforcement learning models.
 
-I developed advanced AI infrastructure solutions at Ubitus K.K., where I engineered a Model Context Protocol (MCP) server enabling the company’s LLM to perform cross-collection semantic searches on a Milvus vector database. By implementing sophisticated re-ranking models and optimizing the architecture from a Three Tools to One Tool approach, I achieved a 77.8% F1 Score while improving search performance by 95%. I also architected a comprehensive prompt injection defense framework with 63 test rules across 7 attack categories, achieving 100% mitigation rate against injection attacks across five AI applications. Additionally, I served as the primary technical operator for the G1 humanoid robot at the AI WAVE exhibition, leading live demonstrations and collecting user interaction data for future reinforcement learning model development. This experience taught me that exceptional engineering requires not just technical implementation, but systematic problem-solving and holistic understanding of complex systems.
+I developed advanced AI infrastructure solutions at Ubitus K.K., where I engineered a Model Context Protocol (MCP) server enabling the company’s LLM to perform cross-collection semantic searches on a Milvus vector database. I consolidated three tools into one and raised retrieval F1 from 58% to 77.8% with a cross-encoder reranker. I also architected a comprehensive prompt injection defense framework with 63 test rules across 7 attack categories, achieving 100% mitigation rate against injection attacks across five AI applications. Additionally, I served as the primary technical operator for the G1 humanoid robot at the AI WAVE exhibition, leading live demonstrations and collecting user interaction data for future reinforcement learning model development. This experience taught me that exceptional engineering requires not just technical implementation, but systematic problem-solving and holistic understanding of complex systems.
 
 **Software Engineering Intern (AI Team)** | January 6, 2025 \- May 7, 2025  
 Swing Phi | Remote
@@ -519,7 +523,7 @@ Creator Unity3D | C\#
 
 ## **1\. Resume Bullet Points**
 
-• **Engineered a semantic search MCP server** for UbiGPT LLM to query Milvus vector database with cross-collection capabilities, achieving 77.8% F1 Score through advanced re-ranking models and optimizing search performance by 95% through strategic architecture design from "Three Tools" to "One Tool" approach.
+• **Engineered a semantic search MCP server** for UbiGPT LLM to query Milvus vector database with cross-collection capabilities, raising retrieval F1 from 58% to 77.8% with a cross-encoder reranker.
 
 • **Architected and deployed a company-wide prompt injection defense framework** with multi-LLM architecture across 7 attack categories and 63 test rules, achieving 100% mitigation rate against injection attacks across five AI applications and enabling automated vulnerability assessment for the QA team.
 
@@ -543,7 +547,7 @@ My 12-week internship at Ubitus K.K. in Taiwan was transformative both technical
 
 *Phase 3: Search Optimization* I transitioned from basic L2 Distance filtering to sophisticated re-ranking models, analyzing semantic relevance between user queries and retrieved documents. This significantly improved precision while documenting the trade-offs between speed (L2 Distance) and accuracy (Re-rank Score).
 
-**Performance Evaluation and Data-Driven Decision Making:** I designed a comprehensive testing framework comparing methodologies across five criteria: Accuracy, Runtime, Single vs. Cross-Collection results, Cross-Collection keyword search, and Multilingual capabilities. Using F1 Score as the primary metric (balancing Precision and Recall), I proved the "One Tool" approach's superiority with faster runtime (9,194ms vs. 9,357ms) and higher accuracy (77.8% vs. 76.4% F1 Score). Runtime analysis revealed that 95% of processing time came from LLM generation rather than database operations, informing future optimization strategies.
+**Performance Evaluation and Data-Driven Decision Making:** I designed a comprehensive testing framework comparing methodologies across five criteria: Accuracy, Runtime, Single vs. Cross-Collection results, Cross-Collection keyword search, and Multilingual capabilities. The one-tool design ran in 9,194 ms compared with 9,357 ms for three tools. A cross-encoder reranker raised retrieval F1 from 58% to 77.8% over the L2-distance baseline. Runtime analysis revealed that 95% of processing time came from LLM generation rather than database operations, informing future optimization strategies.
 
 **Security Framework Development:** My second major project involved creating a company-wide prompt injection defense framework. This comprehensive system featured:
 
@@ -576,7 +580,7 @@ Post 1:
 This experience pushed me far beyond my comfort zone and taught me that engineering is about so much more than just coding--it's about solving complex problems and thinking systematically.
 
 🔍 Key Achievements:  
-• Built a semantic search MCP server for our company LLM, achieving 77.8% F1 Score with cross-collection capabilities  
+• Built a semantic search MCP server for our company LLM, raising retrieval F1 from 58% to 77.8% with a cross-encoder reranker
 • Developed a company-wide prompt injection defense framework that blocked 100% of attacks across 5 AI applications  
 • Operated the G1 humanoid robot at AI WAVE exhibition, bridging technical implementation with real-world demonstrations
 
@@ -615,7 +619,7 @@ A huge thank you to [Amy Huang](https://www.linkedin.com/in/shihchihuang/), [And
 
 Developed advanced AI infrastructure solutions within the Terminal Device Group (TDG), focusing on semantic search optimization and security frameworks for company-wide AI applications.
 
-**Core Achievements:** • Engineered a Model Context Protocol (MCP) server enabling UbiGPT LLM to perform cross-collection semantic searches on Milvus vector database, achieving 77.8% F1 Score through re-ranking model implementation and optimizing performance via strategic "One Tool" architecture design
+**Core Achievements:** • Engineered a Model Context Protocol (MCP) server enabling UbiGPT LLM to perform cross-collection semantic searches on Milvus vector database, raising retrieval F1 from 58% to 77.8% with a cross-encoder reranker
 
 • Architected and deployed a comprehensive prompt injection defense framework with multi-LLM architecture, featuring 63 test rules across 7 attack categories that achieved 100% mitigation rate against injection attacks across 5 AI applications while providing automated vulnerability assessment for QA teams
 

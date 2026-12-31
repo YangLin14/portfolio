@@ -2,14 +2,14 @@
 
 A responsive personal portfolio website showcasing my robot learning and software projects and professional experience.
 
-🔗 **Live:** [yanglin14.github.io/portfolio](https://yanglin14.github.io/portfolio/)
+[**View portfolio**](https://yanglin14.github.io/portfolio/) · [Browse the original portfolio (v1)](https://yanglin14.github.io/portfolio/archive/v1/) · [View v1 source](https://github.com/YangLin14/portfolio/tree/archive/portfolio-v1)
 
 ## Tech Stack
 
 - **HTML5** — Semantic markup
 - **CSS3** — Custom properties, CSS Grid, Flexbox, responsive breakpoints
-- **JavaScript** — Smooth scrolling, live Taipei clock, dynamic footer year
-- **Google Fonts** — Inter typeface
+- **JavaScript** — Timeline filters, grid view, photo viewer and San Diego clock
+- **Typography** — System serif and sans-serif fonts
 
 ## Structure
 
@@ -17,9 +17,11 @@ A responsive personal portfolio website showcasing my robot learning and softwar
 ├── index.html          # Main portfolio page
 ├── style.css           # Global styles & theming
 ├── script.js           # Interactions & live clock
-├── projects/           # Individual project detail pages (16)
+├── projects/           # Individual project detail pages (18)
 ├── experience/         # Individual experience detail pages (9)
+├── archive/v1/         # Original site preserved at bf96a42
 ├── assets/
+│   ├── data/           # G1 simulation results (CSV)
 │   ├── images/         # Project screenshots & photos
 │   └── videos/         # Demo videos
 └── docs/               # Project documentation files
@@ -27,7 +29,9 @@ A responsive personal portfolio website showcasing my robot learning and softwar
 
 ## Featured Projects
 
-- **Unitree G1 Ping-Pong Forehand**: RL whole-body cross-court forehand for the Unitree G1, with Triton Droids (IsaacLab, MuJoCo, PPO)
+- **Autonomous Rover Coverage** — A shared ROS 2 controller for simulated and physical runs, with five reports and demo videos.
+
+- **[Unitree G1 Ping-Pong](https://yanglin14.github.io/portfolio/projects/g1-pingpong.html)** covers whole-body control with Triton Droids, including consecutive simulated feeds, two-robot rallies, an interactive bounce map and downloadable results (Isaac Lab, MuJoCo, PPO).
 - **URKL T800 Multi-Motion Tracking**: one policy that chains kick, dodge, and punch on EngineAI's T800 (mjlab, MuJoCo, PPO)
 - **Humanoid Robot Teleoperation**: wearable IMU teleoperation for a custom 10-DOF humanoid, CSE 145 (IsaacLab, MuJoCo, Holosoma)
 - **LLM Spatial Grounding (Talk-to-Robot)**: where LLMs fail at turning language into robot goals (MuJoCo, SAC+HER, Gemini)
@@ -40,7 +44,7 @@ A responsive personal portfolio website showcasing my robot learning and softwar
 
 - **PromptGuard**: prompt-injection testing and system-prompt hardening for LLM products (Python)
 - **Flashy**: AI flashcard platform (Next.js, Groq)
-- More projects are listed under "Other Projects" on the site.
+- The timeline includes all 18 projects, nine roles and three scholarships.
 
 ## Development
 

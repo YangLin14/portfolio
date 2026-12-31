@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="description" content="UCSD CSE 276A rover coverage controller evaluated in simulation and on a physical rover." />
+        <title>Autonomous Rover Coverage | Fong-Yu (Yang) Lin</title>
+        <link rel="icon" type="image/jpeg" href="../assets/images/general/logo.webp" />
+        <link rel="stylesheet" href="../style.css" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap"
+            rel="stylesheet"
+        />
+    </head>
+    <body>
+        <header class="site-header">
+            <section class="container">
+                <a href="../index.html" class="logo">Fong-Yu Lin</a>
+                <nav class="main-nav" aria-label="Main navigation">
+                    <ul>
+                        <li><a href="../index.html#about">About</a></li>
+                        <li><a href="../index.html#projects">Projects</a></li>
+                        <li>
+                            <a href="../index.html#experience">Experience</a>
+                        </li>
+                        <li><a href="../index.html#contact">Contact</a></li>
+                    </ul>
+                </nav>
+                <button id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false"><span></span><span></span><span></span></button>
+                <button id="theme-toggle" class="theme-toggle" aria-label="Switch to light mode">☀️</button>
+            </section>
+        </header>
+
+        <main>
+            <header class="project-hero">
+                <section class="container">
+                    <h1>Autonomous Rover Coverage</h1>
+                    <p>
+                        UC San Diego CSE 276A coursework. I built one controller
+                        for simulation and a physical rover.
+                    </p>
+                </section>
+            </header>
+
+            <article class="project-page-content">
+                <section class="container">
+                    <section class="project-section">
+                        <h2>Control and localization</h2>
+                        <p>
+                            It follows parallel lanes and pauses to relocalize
+                            when its position estimate becomes uncertain. The
+                            hardware setup used ROS 2, AprilTag observations,
+                            an extended Kalman filter (EKF), and virtual boundaries.
+                        </p>
+                    </section>
+
+                    <section class="project-section">
+                        <h2>Hardware result</h2>
+                        <p>
+                            In a 306-second hardware run, the onboard estimator
+                            recorded 98.9% coverage of the planned interior, or
+                            74.0% of the entire 2 &times; 3 m arena. The hardware
+                            figures come from the rover's own pose estimates,
+                            not independent ground truth.
+                        </p>
+                        <p>
+                            <a
+                                href="https://github.com/YangLin14/rubikpi_ros2/commit/8eb91ad354019623f40f87044f8cba0942f04411"
+                                target="_blank" rel="noopener noreferrer"
+                                >View the implementation and hardware run on GitHub &rarr;</a
+                            >
+                        </p>
+                    </section>
+
+                    <a href="../index.html#projects" class="back-link"
+                        >&larr; Back to All Projects</a
+                    >
+                </section>
+            </article>
+        </main>
+
+        <footer class="site-footer">
+            <section class="container footer-container">
+                <p>
+                    &copy; <span id="year"></span> Fong-Yu (Yang) Lin. All
+                    Rights Reserved.
+                </p>
+                <p id="location-time"></p>
+            </section>
+        </footer>
+
+        <script src="../script.js" defer></script>
+    </body>
+</html>

@@ -1,41 +1,34 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <meta name="description" content="LLM Spatial Grounding (Talk-to-Robot) - A CSE 190 study of where LLMs fail when turning spatial language into robot goals, measured across five tiers of instruction abstraction." />
         <title>LLM Spatial Grounding (Talk-to-Robot) | Fong-Yu (Yang) Lin</title>
-        <link rel="icon" type="image/jpeg" href="../assets/images/general/logo.webp" />
-        <link rel="stylesheet" href="../style.css" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-        <link
-            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap"
-            rel="stylesheet"
-        />
-    </head>
-    <body>
-        <header class="site-header">
-            <section class="container">
-                <a href="../index.html" class="logo">Fong-Yu Lin</a>
-                <nav class="main-nav" aria-label="Main navigation">
-                    <ul>
-                        <li><a href="../index.html#about">About</a></li>
-                        <li><a href="../index.html#projects">Projects</a></li>
-                        <li>
-                            <a href="../index.html#experience">Experience</a>
-                        </li>
-                        <li><a href="../index.html#contact">Contact</a></li>
-                    </ul>
-                </nav>
-                <button id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false"><span></span><span></span><span></span></button>
-                <button id="theme-toggle" class="theme-toggle" aria-label="Switch to light mode">☀️</button>
-            </section>
-        </header>
-
-        <main>
-            <header class="project-hero">
+    <link rel="icon" type="image/svg+xml" href="../assets/seal.svg" />
+    <script>
+      try {
+        if (localStorage.getItem("theme") === "dark") document.documentElement.dataset.theme = "dark";
+      } catch {}
+    </script>
+    <link rel="stylesheet" href="../style.css" />
+    <script src="../script.js" defer></script>
+  </head>
+  <body id="top">
+    <a href="#main-content" class="skip">Skip to content</a>
+    <header class="site-header">
+      <div class="frame bar">
+        <a href="../index.html" class="identity"><img src="../assets/seal.svg" alt="" width="37" height="37" />Yang Lin</a>
+        <nav id="navigation" aria-label="Main"><a href="../index.html#about">About</a><a href="../index.html#timeline">Timeline</a><a href="../index.html#contact">Contact</a></nav>
+        <a class="resume" href="https://drive.google.com/file/d/13CYPZSDyNAobStj0ntCWQ-doar2PrNuI/view?usp=sharing" target="_blank" rel="noopener noreferrer">Résumé <svg class="icon out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <button type="button" id="theme" aria-label="Switch to dark mode"><svg class="icon moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 14a9 9 0 0 1-10.9-10.9A9 9 0 1 0 20.8 14Z"/></svg><svg class="icon sun" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0"/></svg></button>
+        <button type="button" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="navigation"><svg class="icon menu" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></svg><svg class="icon close" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+      </div>
+    </header>
+    <main id="main-content">
+<header class="project-hero">
                 <section class="container">
+                    <p class="eyebrow">Project &nbsp; / &nbsp; 2026 &nbsp; / &nbsp; UC San Diego</p>
                     <h1>LLM Spatial Grounding (Talk-to-Robot)</h1>
                     <p>
                         A CSE 190 study of where LLMs fail when turning spatial
@@ -50,7 +43,21 @@
             <article class="project-page-content">
                 <section class="container">
                     <!-- Setup Section -->
-                    <section class="project-section">
+                    <aside class="experience-sidebar">
+                        <nav aria-label="On this page">
+                            <p>On this page</p>
+                            <ul><li><a href="#part-1">Setup</a></li>
+                            <li><a href="#part-2">Benchmark</a></li>
+                            <li><a href="#part-3">Findings</a></li>
+                            <li><a href="#gallery">Rollouts</a></li>
+                            <li><a href="#part-5">The audit</a></li>
+                            <li><a href="#part-6">Policy</a></li>
+                            <li><a href="#part-7">My Role</a></li>
+                            <li><a href="#part-8">Technology Stack</a></li></ul>
+                        </nav>
+                    </aside>
+                    <div class="reading">
+                    <section class="project-section" id="part-1">
                         <h2>Setup</h2>
                         <p>
                             The pipeline is deliberately decoupled. An
@@ -72,18 +79,14 @@
                         <p>
                             <strong
                                 ><a
-                                    href="https://github.com/YangLin14/Talk-to-Robot"
-                                    target="_blank" rel="noopener noreferrer"
-                                    >View the repo on GitHub &rarr;</a
+                                    href="https://github.com/YangLin14/Talk-to-Robot" target="_blank" rel="noopener noreferrer">View the repo on GitHub &rarr;</a
                                 ></strong
                             >
                         </p>
                         <p>
                             The public
                             <a
-                                href="https://github.com/YangLin14/LLM-FetchPush"
-                                target="_blank" rel="noopener noreferrer"
-                                >seven-task onboarding lab</a
+                                href="https://github.com/YangLin14/LLM-FetchPush" target="_blank" rel="noopener noreferrer">seven-task onboarding lab</a
                             >
                             walks readers through running the FetchPush simulator,
                             comparing regex and LLM grounding, and evaluating
@@ -93,7 +96,7 @@
                     </section>
 
                     <!-- Benchmark Section -->
-                    <section class="project-section">
+                    <section class="project-section" id="part-2">
                         <h2>Benchmark</h2>
                         <p>
                             Five tiers, 20 instructions each, 100 in total. The
@@ -150,7 +153,7 @@
                     </section>
 
                     <!-- Findings Section -->
-                    <section class="project-section">
+                    <section class="project-section" id="part-3">
                         <h2>Findings</h2>
                         <p>
                             Grounding success rate by tier and prompt variant,
@@ -242,16 +245,14 @@
                     </section>
 
                     <!-- Rollouts Section -->
-                    <section id="gallery" class="project-section">
+                    <section class="project-section" id="gallery">
                         <h2>Rollouts</h2>
                         <section class="exhibition-media">
                             <article class="exhibition-video">
                                 <h4>T3: "push the red cube to the right side of the blue cube"</h4>
-                                <video
+                                <video preload="none" width="480" height="480" playsinline
                                     controls
                                     muted
-                                    playsinline
-                                    preload="metadata"
                                     poster="../assets/images/projects/talk-to-robot/t3_rollout.webp"
                                     class="demo-video demo-video-square"
                                 >
@@ -270,11 +271,9 @@
                             </article>
                             <article class="exhibition-video">
                                 <h4>T4: an abstract instruction</h4>
-                                <video
+                                <video preload="none" width="480" height="480" playsinline poster="../assets/images/editorial/talk_to_robot_t4.webp"
                                     controls
                                     muted
-                                    playsinline
-                                    preload="metadata"
                                     class="demo-video demo-video-square"
                                 >
                                     <source
@@ -292,7 +291,7 @@
                     </section>
 
                     <!-- The Audit Section -->
-                    <section class="project-section">
+                    <section class="project-section" id="part-5">
                         <h2>The audit</h2>
                         <p>
                             An early version of the results showed T3 at 100%
@@ -314,7 +313,7 @@
                     </section>
 
                     <!-- Policy Section -->
-                    <section class="project-section">
+                    <section class="project-section" id="part-6">
                         <h2>Policy</h2>
                         <p>
                             The SAC+HER policy on FetchPush-v4 reaches 95%
@@ -326,7 +325,7 @@
                     </section>
 
                     <!-- My Role Section -->
-                    <section class="project-section">
+                    <section class="project-section" id="part-7">
                         <h2>My Role</h2>
                         <p>
                             I was first author and tech lead on a 4-person team
@@ -339,7 +338,7 @@
                     </section>
 
                     <!-- Tech Stack Section -->
-                    <section class="project-section">
+                    <section class="project-section" id="part-8">
                         <h2>Technology Stack</h2>
                         <ul class="tech-stack">
                             <li>Python</li>
@@ -350,23 +349,19 @@
                         </ul>
                     </section>
 
-                    <a href="../index.html#projects" class="back-link"
-                        >&larr; Back to All Projects</a
-                    >
+                    </div>
+                    <nav class="turn-page" aria-label="Continue browsing">
+                        <a href="../index.html#work-talk-to-robot">&larr; Back to timeline</a>
+                        <a href="../projects/ink-and-light.html"><small>Next project</small>Ink &amp; Light <svg class="icon right" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+                    </nav>
                 </section>
             </article>
-        </main>
-
-        <footer class="site-footer">
-            <section class="container footer-container">
-                <p>
-                    &copy; <span id="year"></span> Fong-Yu (Yang) Lin. All
-                    Rights Reserved.
-                </p>
-                <p id="location-time"></p>
-            </section>
-        </footer>
-
-        <script src="../script.js" defer></script>
-    </body>
+    </main>
+    <footer class="frame footer">
+      <span>© <span id="year">2026</span> Fong-Yu (Yang) Lin</span>
+      <span id="location-time">San Diego, CA</span>
+      <a href="../qr.html">QR codes</a>
+      <a href="#top">Back to top <svg class="icon up" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21V3m-7 7 7-7 7 7"/></svg></a>
+    </footer>
+  </body>
 </html>

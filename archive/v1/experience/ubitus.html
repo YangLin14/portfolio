@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="description" content="Ubitus - Software Engineer Intern developing MCP tools for LLMs with vector databases and reranking techniques." />
+        <title>Ubitus Internship | Fong-Yu (Yang) Lin</title>
+        <link rel="icon" type="image/jpeg" href="../assets/images/general/logo.webp" />
+        <link rel="stylesheet" href="../style.css" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap"
+            rel="stylesheet"
+        />
+    </head>
+    <body>
+        <header class="site-header">
+            <section class="container">
+                <a href="../index.html" class="logo">Fong-Yu Lin</a>
+                <nav class="main-nav" aria-label="Main navigation">
+                    <ul>
+                        <li><a href="../index.html#about">About</a></li>
+                        <li><a href="../index.html#projects">Projects</a></li>
+                        <li>
+                            <a href="../index.html#experience">Experience</a>
+                        </li>
+                        <li><a href="../index.html#contact">Contact</a></li>
+                    </ul>
+                </nav>
+                <button id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false"><span></span><span></span><span></span></button>
+                <button id="theme-toggle" class="theme-toggle" aria-label="Switch to light mode">☀️</button>
+            </section>
+        </header>
+
+        <main>
+            <header class="experience-hero">
+                <section class="container">
+                    <p class="experience-dates">
+                        June 25, 2025 - September 12, 2025
+                    </p>
+                    <h1>Software Engineer Intern</h1>
+                    <p class="experience-company">
+                        at Ubitus K.K. | Terminal Device Group (TDG)
+                    </p>
+                    <p class="experience-location">Taiwan, Taipei</p>
+                </section>
+            </header>
+
+            <section class="experience-layout container">
+                <aside class="experience-sidebar">
+                    <nav>
+                        <p>On this page</p>
+                        <ul>
+                            <li>
+                                <a href="#overview">Project Overview</a>
+                            </li>
+                            <li>
+                                <a href="#phase1">MCP Server Foundation</a>
+                            </li>
+                            <li>
+                                <a href="#phase2">Cross-Collection Search</a>
+                            </li>
+                            <li><a href="#phase3">Search Optimization</a></li>
+                            <li><a href="#security">PromptGuard</a></li>
+                            <li>
+                                <a href="#exhibition">AI WAVE Exhibition</a>
+                            </li>
+                            <li>
+                                <a href="#performance">Performance Analysis</a>
+                            </li>
+                            <li>
+                                <a href="#mentorship">Mentorship & Growth</a>
+                            </li>
+                            <li><a href="#skills">Skills Developed</a></li>
+                        </ul>
+                    </nav>
+                </aside>
+
+                <article class="experience-content">
+                    <p class="experience-overview">
+                        During my 12-week internship at Ubitus K.K., I joined
+                        the Terminal Device Group (TDG) working across web
+                        frontend, 3D, and CNF (Console and Frontier) teams. I
+                        worked on AI infrastructure, from semantic search
+                        retrieval to prompt-injection testing, and spent time
+                        in live demos at the AI WAVE exhibition.
+                    </p>
+
+                    <section id="overview">
+                        <h2>Project Overview</h2>
+                        <p>
+                            My primary focus was developing a Model Context
+                            Protocol (MCP) server to enable UbiGPT, the
+                            company's large language model, to perform accurate
+                            and efficient semantic searches across multiple
+                            Milvus vector database collections. The project
+                            evolved through three phases. The final design
+                            reached a 77.8% F1 score on our internal eval, up
+                            from 58% with the L2-distance baseline.
+                        </p>
+                        <p>
+                            Beyond the core MCP project, I built
+                            PromptGuard, a prompt-injection testing tool, and
+                            operated the Unitree G1 humanoid through Apple
+                            Vision Pro teleoperation in live demos at the
+                            AI WAVE 2025 exhibition.
+                        </p>
+                    </section>
+
+                    <section id="phase1">
+                        <h2>Phase 1: MCP Server Foundation</h2>
+                        <p>
+                            Phase 1 took a coworker's database search
+                            script, <code>milvus_memory.py</code>, and turned
+                            it into a containerized MCP server. That became
+                            the base for everything after it.
+                        </p>
+
+                        <h3>Server Design</h3>
+                        <p>
+                            Designed and built a Python-based MCP server to act
+                            as middleware between the UbiGPT LLM and the Milvus
+                            vector database. The design had to handle
+                            connection stability, data formatting, and errors
+                            to run reliably in production.
+                        </p>
+
+                        <h3>Key Technical Achievements</h3>
+                        <ul>
+                            <li>
+                                Successfully containerized the existing database
+                                search script using Docker
+                            </li>
+                            <li>
+                                Established stable connection checks and
+                                consistent aliasing for MilvusDB
+                            </li>
+                            <li>
+                                Engineered data standardization, transforming
+                                returned document format from a list of
+                                dictionaries into structured JSON strings
+                            </li>
+                            <li>
+                                Added error handling and logging
+                            </li>
+                            <li>
+                                Wrote documentation for future maintenance
+                                and scaling
+                            </li>
+                        </ul>
+
+                        <p>
+                            This phase laid the critical groundwork for single
+                            collection searches while designing the system with
+                            extensibility in mind for future cross-collection
+                            capabilities.
+                        </p>
+                    </section>
+
+                    <section id="phase2">
+                        <h2>Phase 2: Cross-Collection Search</h2>
+                        <p>
+                            The most intellectually challenging phase involved
+                            enabling searches across multiple database
+                            collections. The question was how to balance LLM
+                            cognitive load, system performance, and search
+                            accuracy.
+                        </p>
+
+                        <h3>Three Designs I Benchmarked</h3>
+                        <section class="approach-grid">
+                            <article class="approach-card">
+                                <h4>Method A: Naive Approach (Discarded)</h4>
+                                <p>
+                                    Initially considered searching all
+                                    collections simultaneously but proactively
+                                    discarded this approach after identifying
+                                    significant performance bottlenecks and
+                                    resource consumption issues.
+                                </p>
+                            </article>
+
+                            <article class="approach-card">
+                                <h4>Method B: "Three Tools" Approach</h4>
+                                <p>
+                                    Gave the LLM three discrete tools:
+                                    <code>list_collections</code>,
+                                    <code>list_schemas</code>, and
+                                    <code>search</code>. This enabled agentic
+                                    discovery and step-by-step query processing,
+                                    giving the LLM maximum flexibility in
+                                    determining search strategies.
+                                </p>
+                            </article>
+
+                            <article class="approach-card">
+                                <h4>
+                                    Method C: "One Tool" Approach (Selected)
+                                </h4>
+                                <p>
+                                    Abstracts database complexity by
+                                    pre-generating descriptions of all
+                                    collections and schemas. This reduced
+                                    cognitive load on the LLM while keeping
+                                    search quality.
+                                </p>
+                            </article>
+                        </section>
+
+                        <h3>Implementation Details</h3>
+                        <p>
+                            The "One Tool" approach involved creating
+                            abstractions that combined collection metadata
+                            with schema information into a compact format for
+                            the LLM, with attention to information density,
+                            relevance filtering, and the size of the context
+                            window.
+                        </p>
+                    </section>
+
+                    <section id="phase3">
+                        <h2>Phase 3: Search Result Optimization</h2>
+                        <p>
+                            The final phase improved search accuracy by
+                            replacing a distance metric with a cross-encoder
+                            re-ranker.
+                        </p>
+
+                        <h3>From L2 Distance to Re-ranking Models</h3>
+                        <p>
+                            Initially, the system relied on L2 (Euclidean)
+                            distance for filtering search results. While
+                            computationally efficient, this approach often
+                            missed semantically relevant results that didn't
+                            align closely in vector space. Switching to a
+                            cross-encoder re-ranker raised internal eval F1
+                            from 58% to 77.8%.
+                        </p>
+
+                        <h3>Re-ranking Implementation</h3>
+                        <p>
+                            A cross-encoder re-ranker scores semantic
+                            relevance between the raw user query text and each
+                            retrieved document. This approach considers
+                            contextual meaning, synonyms, and conceptual
+                            relationships that pure vector distance calculations
+                            might miss.
+                        </p>
+
+                        <h3>Trade-off Analysis</h3>
+                        <section class="comparison-grid">
+                            <article class="comparison-card">
+                                <h4>L2 Distance Method</h4>
+                                <ul>
+                                    <li>
+                                        <strong>Pros:</strong> Faster
+                                        computation, lower latency
+                                    </li>
+                                    <li>
+                                        <strong>Cons:</strong> Less nuanced, may
+                                        miss relevant results
+                                    </li>
+                                    <li>
+                                        <strong>Use Case:</strong> High-volume,
+                                        speed-critical applications
+                                    </li>
+                                </ul>
+                            </article>
+
+                            <article class="comparison-card">
+                                <h4>Re-ranking Model</h4>
+                                <ul>
+                                    <li>
+                                        <strong>Pros:</strong> Higher precision,
+                                        semantic understanding
+                                    </li>
+                                    <li>
+                                        <strong>Cons:</strong> Increased
+                                        computation time
+                                    </li>
+                                    <li>
+                                        <strong>Use Case:</strong>
+                                        Quality-focused, accuracy-critical
+                                        searches
+                                    </li>
+                                </ul>
+                            </article>
+                        </section>
+
+                        <p>
+                            I picked the re-ranking approach: the extra
+                            compute buys a large gain in search relevance.
+                        </p>
+                    </section>
+
+                    <section id="security">
+                        <h2>PromptGuard: Prompt-Injection Testing</h2>
+                        <p>
+                            After the MCP server project I built
+                            PromptGuard, a prompt-injection testing tool, on
+                            top of utkusen's open-source
+                            <a
+                                href="https://github.com/utkusen/promptmap"
+                                target="_blank" rel="noopener noreferrer"
+                                >promptmap</a
+                            >.
+                        </p>
+
+                        <h3>Three LLM Roles</h3>
+                        <p>
+                            A target LLM is attacked, a controller LLM
+                            judges each result, and an Improver LLM reads the
+                            failures and proposes a hardened system prompt.
+                        </p>
+
+                        <h3>Framework Features</h3>
+                        <ul>
+                            <li>
+                                <strong>Test Coverage:</strong> 50+
+                                pre-built rules across 7 attack categories,
+                                including an override-rule category I added
+                            </li>
+                            <li>
+                                <strong>Automated Improvement:</strong> System
+                                automatically suggests fixes for vulnerable
+                                prompts
+                            </li>
+                            <li>
+                                <strong>Flexible Evaluation:</strong>
+                                Condition-based pass/fail criteria customizable
+                                for each test scenario
+                            </li>
+                            <li>
+                                <strong>YAML Configuration:</strong>
+                                Easy-to-modify rule sets with customizable
+                                conditions
+                            </li>
+                            <li>
+                                <strong>Multiple Output Formats:</strong> Both
+                                human-readable logs and machine-parseable JSON
+                                export
+                            </li>
+                            <li>
+                                <strong>Packaging:</strong> Refactored the
+                                scanner into a modular Python package, with
+                                UbiGPT provider support
+                            </li>
+                        </ul>
+
+                        <h3>Results</h3>
+                        <p>
+                            I used PromptGuard to harden the system prompts of
+                            5 internal LLM products, and handed the QA team an
+                            automated way to re-run the tests.
+                        </p>
+
+                        <h3>Team Presentation</h3>
+                        <p>
+                            During the 11th week of my internship, I presented
+                            the security framework to managers and the QA team,
+                            demonstrating its capabilities and training team
+                            members on proper usage and customization
+                            techniques.
+                        </p>
+                    </section>
+
+                    <section id="exhibition">
+                        <h2>AI WAVE Exhibition - G1 Humanoid Robot</h2>
+                        <p>
+                            Beyond software development, I gained invaluable
+                            experience as the technical operator for the
+                            Unitree G1 humanoid at the AI WAVE 2025
+                            exhibition, driving it through Apple Vision Pro
+                            teleoperation in live demos.
+                        </p>
+
+                        <h3>Exhibition Highlights</h3>
+                        <section class="exhibition-media">
+                            <article class="exhibition-video">
+                                <h4>Live Robot Demonstration</h4>
+                                <video
+                                    controls
+                                    poster="../assets/images/experience/ubitus/ubitus_robot_video_cover.png"
+                                    class="demo-video"
+                                >
+                                    <source
+                                        src="../assets/videos/ubitus_robot.mp4"
+                                        type="video/mp4"
+                                    />
+                                </video>
+                                <p class="media-caption">
+                                    Demonstrating the G1 humanoid robot's
+                                    capabilities during live interactive
+                                    sessions with exhibition visitors.
+                                </p>
+                            </article>
+
+                            <article class="exhibition-gallery">
+                                <h4>Exhibition Gallery</h4>
+                                <section class="image-grid">
+                                    <figure class="exhibition-image">
+                                        <img
+                                            src="../assets/images/experience/ubitus/Ubitus_AI_WAVE.webp"
+                                            alt="AI WAVE Exhibition Setup"
+                                            loading="lazy"
+                                        />
+                                        <figcaption>
+                                            Marketing, BD, and R&D Team at the
+                                            AI WAVE exhibition booth
+                                        </figcaption>
+                                    </figure>
+
+                                    <figure class="exhibition-image">
+                                        <img
+                                            src="../assets/images/experience/ubitus/Ubitus_Humanoid.webp"
+                                            alt="Robot Interaction with Visitors"
+                                            loading="lazy"
+                                        />
+                                        <figcaption>
+                                            Facilitating interactive
+                                            demonstrations between visitors and
+                                            the G1 humanoid robot
+                                        </figcaption>
+                                    </figure>
+
+                                    <figure class="exhibition-image">
+                                        <img
+                                            src="../assets/images/experience/ubitus/Ubitus_AI_WAVE_2.webp"
+                                            alt="Technical Operation of G1 Robot"
+                                            loading="lazy"
+                                        />
+                                        <figcaption>
+                                            Introducing AI chatting feature
+                                            being put on the robot
+                                        </figcaption>
+                                    </figure>
+                                </section>
+                            </article>
+                        </section>
+
+                        <h3>Technical Responsibilities</h3>
+                        <ul>
+                            <li>
+                                Real-time technical troubleshooting and system
+                                monitoring during live demonstrations
+                            </li>
+                            <li>
+                                Interactive presentations for diverse audiences
+                                including industry professionals and general
+                                public
+                            </li>
+                            <li>
+                                Data collection for future reinforcement
+                                learning model development and user behavior
+                                analysis
+                            </li>
+                            <li>
+                                Cross-team coordination with the Marketing
+                                and BD teams for the exhibition
+                            </li>
+                            <li>
+                                Logged user-interaction data for future RL
+                                work
+                            </li>
+                            <li>
+                                Technical setup and calibration of robot systems
+                                for optimal exhibition performance
+                            </li>
+                        </ul>
+
+                        <h3>Skills Developed</h3>
+                        <p>
+                            This role required rapid problem-solving under
+                            pressure, clear communication with non-technical
+                            audiences, and the ability to explain complex AI
+                            concepts in accessible terms. The experience
+                            provided crucial insights into the practical
+                            deployment challenges of AI systems in real-world
+                            environments, while developing skills in public
+                            demonstration, technical presentation, and
+                            cross-functional collaboration in high-stakes
+                            exhibition settings.
+                        </p>
+                    </section>
+
+                    <section id="performance">
+                        <h2>
+                            Performance Analysis & Data-Driven Decision Making
+                        </h2>
+                        <p>
+                            A critical aspect of the project involved designing
+                            and running tests to measure system performance
+                            and guide design decisions.
+                        </p>
+
+                        <h3>Testing Methodology</h3>
+                        <p>
+                            Created extensive Google Sheets with multiple tabs
+                            to compare the "One Tool" and "Three Tools"
+                            methodologies across five critical evaluation
+                            criteria:
+                        </p>
+                        <ul>
+                            <li>
+                                <strong>Accuracy:</strong> Using F1 Score as the
+                                primary metric to balance Precision and Recall
+                            </li>
+                            <li>
+                                <strong>Runtime Performance:</strong> End-to-end
+                                latency analysis and bottleneck identification
+                            </li>
+                            <li>
+                                <strong>Single vs. Cross-Collection:</strong>
+                                Comparative effectiveness across search scopes
+                            </li>
+                            <li>
+                                <strong
+                                    >Cross-Collection Keyword Search:</strong
+                                >
+                                Specialized testing for multi-collection
+                                scenarios
+                            </li>
+                            <li>
+                                <strong>Multilingual Capabilities:</strong>
+                                Validation across English, Japanese, and
+                                Traditional Chinese
+                            </li>
+                        </ul>
+
+                        <h3>Key Performance Insights</h3>
+                        <section class="metrics-grid">
+                            <article class="metric-card">
+                                <h4>Runtime Analysis</h4>
+                                <p>
+                                    Profiling showed about 95% of latency
+                                    came from LLM generation rather than
+                                    database operations. This is a profiling
+                                    finding, not a speedup.
+                                </p>
+                            </article>
+
+                            <article class="metric-card">
+                                <h4>Accuracy</h4>
+                                <p>
+                                    The cross-encoder re-ranker raised internal
+                                    eval F1 from 58% with the L2-distance
+                                    baseline to 77.8%.
+                                </p>
+                            </article>
+                        </section>
+
+                        <h3>Multilingual Validation</h3>
+                        <p>
+                            Ran the same queries translated into English,
+                            Japanese, and
+                            Traditional Chinese, confirming consistent
+                            performance and relevant results across all
+                            supported languages. This validation was crucial for
+                            the international deployment of the system.
+                        </p>
+
+                        <h3>Future Enhancement Proposals</h3>
+                        <p>
+                            Based on performance analysis, I proposed
+                            implementing LangGraph with a verification
+                            agent to critique and refine outputs from the
+                            generation agent, potentially reducing errors
+                            without significant time costs. Additionally,
+                            identified opportunities for implementing UV for
+                            better Python environment management across the
+                            organization.
+                        </p>
+                    </section>
+
+                    <section id="mentorship">
+                        <h2>Mentorship & Philosophical Growth</h2>
+                        <p>
+                            Beyond technical achievements, this internship
+                            provided profound personal and philosophical growth
+                            through mentorship from Vic Chung and Melody Wang,
+                            whose insights fundamentally shaped my understanding
+                            of engineering and problem-solving.
+                        </p>
+
+                        <h3>Engineering Philosophy</h3>
+                        <p>
+                            My mentors taught me that engineering is more
+                            than coding. It is about problem-solving. As they eloquently explained,
+                            "coding is just
+                            描述事情的邏輯，是將邏輯具象化的工具" (coding is
+                            merely describing logic and making logic concrete).
+                            This perspective shift helped me understand that
+                            finding the right people to solve problems is as
+                            valuable as solving them yourself.
+                        </p>
+
+                        <h3>Profound Conversations</h3>
+                        <p>
+                            Our discussions explored deep philosophical
+                            questions that continue to influence my thinking:
+                        </p>
+                        <ul>
+                            <li>
+                                <strong>Nature of Life:</strong> What defines a
+                                living creature and consciousness
+                            </li>
+                            <li>
+                                <strong>Adaptation:</strong> The principle of
+                                適者生存 (survival of the fittest) in technology
+                                and life
+                            </li>
+                            <li>
+                                <strong>Dimensions of Existence:</strong> The
+                                relationship between 物質與精神 (material and
+                                spiritual dimensions)
+                            </li>
+                            <li>
+                                <strong>Multi-dimensional Thinking:</strong>
+                                Understanding problems across different
+                                conceptual dimensions
+                            </li>
+                            <li>
+                                <strong>Spiritual Technology:</strong> The
+                                intersection of technological advancement and
+                                human spirit
+                            </li>
+                            <li>
+                                <strong>Metaphysical Questions:</strong>
+                                Discussions about higher-order organizing
+                                principles
+                            </li>
+                        </ul>
+
+                        <h3>Transformative Impact</h3>
+                        <p>
+                            These conversations were very worth continuing to
+                            think about deeply. They fundamentally changed my
+                            approach to engineering challenges, encouraging me
+                            to think holistically about systems, their purpose,
+                            and their impact on human experience.
+                        </p>
+
+                        <h3>Lasting Legacy</h3>
+                        <p>
+                            This 12-week experience has been characterized as
+                            "the most memorial experience in my life," with
+                            lessons and perspectives that will be carried
+                            forward into all future engineering endeavors. The
+                            combination of technical excellence and
+                            philosophical depth created a uniquely enriching
+                            internship experience.
+                        </p>
+                    </section>
+
+                    <section id="skills">
+                        <h2>Skills Developed</h2>
+                        <section class="skills-categories">
+                            <article class="skill-category">
+                                <h3>AI & Machine Learning</h3>
+                                <ul class="tech-stack">
+                                    <li>
+                                        RAG (Retrieval-Augmented Generation)
+                                    </li>
+                                    <li>Vector Databases</li>
+                                    <li>LangGraph</li>
+                                    <li>Model Context Protocol (MCP)</li>
+                                    <li>Re-ranking Models</li>
+                                    <li>Semantic Search</li>
+                                    <li>LLM Integration</li>
+                                </ul>
+                            </article>
+
+                            <article class="skill-category">
+                                <h3>Database & Infrastructure</h3>
+                                <ul class="tech-stack">
+                                    <li>Milvus Vector Database</li>
+                                    <li>Docker Containerization</li>
+                                    <li>System Design</li>
+                                    <li>Performance Optimization</li>
+                                    <li>Cross-Collection Querying</li>
+                                    <li>Database Connection Management</li>
+                                </ul>
+                            </article>
+
+                            <article class="skill-category">
+                                <h3>Security & Testing</h3>
+                                <ul class="tech-stack">
+                                    <li>Prompt Injection Defense</li>
+                                    <li>Multi-LLM Pipelines</li>
+                                    <li>Automated Security Testing</li>
+                                    <li>YAML Configuration</li>
+                                    <li>Vulnerability Assessment</li>
+                                    <li>Security Framework Design</li>
+                                </ul>
+                            </article>
+
+                            <article class="skill-category">
+                                <h3>Development & Analysis</h3>
+                                <ul class="tech-stack">
+                                    <li>Python</li>
+                                    <li>Performance Analysis</li>
+                                    <li>F1 Score Evaluation</li>
+                                    <li>Multilingual Testing</li>
+                                    <li>Data-Driven Decision Making</li>
+                                    <li>System Integration</li>
+                                </ul>
+                            </article>
+                        </section>
+                    </section>
+
+                    <section class="final-thoughts">
+                        <h2>Project Continuity & Future Improvements</h2>
+                        <p>
+                            During the final weeks of the internship, I enhanced
+                            the MCP server by migrating from stdio to
+                            streamable-http, which improved calling
+                            efficiency. I also proposed using UV for Python
+                            environment management across the team.
+                        </p>
+
+                        <p>
+                            The experience culminated in presenting my work to
+                            the 16-person TDG team during the 8th week, sharing
+                            both technical achievements and lessons learned with
+                            colleagues who will continue building upon this
+                            foundation.
+                        </p>
+                    </section>
+
+                    <a href="../index.html#experience" class="back-link"
+                        >&larr; Back to All Experiences</a
+                    >
+                </article>
+            </section>
+        </main>
+
+        <footer class="site-footer">
+            <section class="container footer-container">
+                <p>
+                    &copy; <span id="year"></span> Fong-Yu (Yang) Lin. All
+                    Rights Reserved.
+                </p>
+                <p id="location-time"></p>
+            </section>
+        </footer>
+
+        <script src="../script.js" defer></script>
+    </body>
+</html>

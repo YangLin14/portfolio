@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -9,37 +9,30 @@
             name="description"
             content="Love Ability Gym - A mobile-first emotional intelligence training app built with React 19, Vite, and Supabase."
         />
-        <link rel="icon" type="image/jpeg" href="../assets/images/general/logo.webp" />
-        <link rel="stylesheet" href="../style.css" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-        <link
-            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap"
-            rel="stylesheet"
-        />
-    </head>
-    <body>
-        <header class="site-header">
-            <section class="container">
-                <a href="../index.html" class="logo">Fong-Yu Lin</a>
-                <nav class="main-nav" aria-label="Main navigation">
-                    <ul>
-                        <li><a href="../index.html#about">About</a></li>
-                        <li><a href="../index.html#projects">Projects</a></li>
-                        <li>
-                            <a href="../index.html#experience">Experience</a>
-                        </li>
-                        <li><a href="../index.html#contact">Contact</a></li>
-                    </ul>
-                </nav>
-                <button id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false"><span></span><span></span><span></span></button>
-                <button id="theme-toggle" class="theme-toggle" aria-label="Switch to light mode">☀️</button>
-            </section>
-        </header>
-
-        <main>
-            <header class="project-hero">
+    <link rel="icon" type="image/svg+xml" href="../assets/seal.svg" />
+    <script>
+      try {
+        if (localStorage.getItem("theme") === "dark") document.documentElement.dataset.theme = "dark";
+      } catch {}
+    </script>
+    <link rel="stylesheet" href="../style.css" />
+    <script src="../script.js" defer></script>
+  </head>
+  <body id="top">
+    <a href="#main-content" class="skip">Skip to content</a>
+    <header class="site-header">
+      <div class="frame bar">
+        <a href="../index.html" class="identity"><img src="../assets/seal.svg" alt="" width="37" height="37" />Yang Lin</a>
+        <nav id="navigation" aria-label="Main"><a href="../index.html#about">About</a><a href="../index.html#timeline">Timeline</a><a href="../index.html#contact">Contact</a></nav>
+        <a class="resume" href="https://drive.google.com/file/d/13CYPZSDyNAobStj0ntCWQ-doar2PrNuI/view?usp=sharing" target="_blank" rel="noopener noreferrer">Résumé <svg class="icon out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <button type="button" id="theme" aria-label="Switch to dark mode"><svg class="icon moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 14a9 9 0 0 1-10.9-10.9A9 9 0 1 0 20.8 14Z"/></svg><svg class="icon sun" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0"/></svg></button>
+        <button type="button" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="navigation"><svg class="icon menu" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></svg><svg class="icon close" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+      </div>
+    </header>
+    <main id="main-content">
+<header class="project-hero">
                 <section class="container">
+                    <p class="eyebrow">Project &nbsp; / &nbsp; 2026 &nbsp; / &nbsp; Independent</p>
                     <h1>Love Ability Gym</h1>
                     <p>
                         A mobile-first web application for training emotional
@@ -52,7 +45,21 @@
             <article class="project-page-content">
                 <section class="container">
                     <!-- Summary Section -->
-                    <section class="project-section">
+                    <aside class="experience-sidebar">
+                        <nav aria-label="On this page">
+                            <p>On this page</p>
+                            <ul><li><a href="#part-1">Project Summary</a></li>
+                            <li><a href="#part-2">Purpose</a></li>
+                            <li><a href="#part-3">Core Modules</a></li>
+                            <li><a href="#part-4">Stage 1: Self-Awareness 出廠設定</a></li>
+                            <li><a href="#part-5">App Gallery</a></li>
+                            <li><a href="#part-6">Features</a></li>
+                            <li><a href="#part-7">Technology Stack</a></li>
+                            <li><a href="#part-8">Technical Highlights</a></li></ul>
+                        </nav>
+                    </aside>
+                    <div class="reading">
+                    <section class="project-section" id="part-1">
                         <h2>Project Summary</h2>
                         <p>
                             Love Ability Gym is about
@@ -68,16 +75,14 @@
                             <br /><br />
                             <strong
                                 ><a
-                                    href="https://love-ability-gym.vercel.app/"
-                                    target="_blank" rel="noopener noreferrer"
-                                    >View the live project here &rarr;</a
+                                    href="https://love-ability-gym.vercel.app/" target="_blank" rel="noopener noreferrer">View the live project here &rarr;</a
                                 ></strong
                             >
                         </p>
                     </section>
 
                     <!-- Purpose Section -->
-                    <section class="project-section">
+                    <section class="project-section" id="part-2">
                         <h2>Purpose</h2>
                         <p>
                             To help people navigate intimate relationships by
@@ -92,7 +97,7 @@
                     </section>
 
                     <!-- Core Modules -->
-                    <section class="project-section">
+                    <section class="project-section" id="part-3">
                         <h2>Core Modules</h2>
                         <section class="features-grid">
                             <article>
@@ -160,7 +165,7 @@
                     </section>
 
                     <!-- Stage 1 -->
-                    <section class="project-section">
+                    <section class="project-section" id="part-4">
                         <h2>Stage 1: Self-Awareness 出廠設定</h2>
                         <section class="features-grid">
                             <article>
@@ -202,58 +207,58 @@
                     </section>
 
                     <!-- App Gallery Section -->
-                    <section class="project-section">
+                    <section class="project-section" id="part-5">
                         <h2>App Gallery</h2>
                         <div class="exhibition-gallery">
                             <div class="gallery-grid">
                                 <figure>
-                                    <img src="../assets/images/projects/love-ability-gym/love-dashboard.webp" alt="Dashboard" loading="lazy">
+                                    <img width="742" height="1200" src="../assets/images/projects/love-ability-gym/love-dashboard.webp" alt="Dashboard" loading="lazy">
                                 </figure>
                                 <figure>
-                                    <img src="../assets/images/projects/love-ability-gym/love-gym-list.webp" alt="Gym List" loading="lazy">
+                                    <img width="737" height="1200" src="../assets/images/projects/love-ability-gym/love-gym-list.webp" alt="Gym List" loading="lazy">
                                 </figure>
                                 <figure>
-                                    <img src="../assets/images/projects/love-ability-gym/love-profile.webp" alt="Profile" loading="lazy">
+                                    <img width="739" height="1200" src="../assets/images/projects/love-ability-gym/love-profile.webp" alt="Profile" loading="lazy">
                                 </figure>
                                 <figure>
-                                    <img src="../assets/images/projects/love-ability-gym/love-profile2.webp" alt="Profile Details" loading="lazy">
+                                    <img width="922" height="1200" src="../assets/images/projects/love-ability-gym/love-profile2.webp" alt="Profile Details" loading="lazy">
                                 </figure>
                                 <figure>
-                                    <img src="../assets/images/projects/love-ability-gym/love-stage1.webp" alt="Stage 1 Overview" loading="lazy">
+                                    <img width="740" height="1200" src="../assets/images/projects/love-ability-gym/love-stage1.webp" alt="Stage 1 Overview" loading="lazy">
                                 </figure>
                                 <figure>
-                                    <img src="../assets/images/projects/love-ability-gym/love-stage1-level1-report.webp" alt="Level 1 Report" loading="lazy">
+                                    <img width="738" height="1200" src="../assets/images/projects/love-ability-gym/love-stage1-level1-report.webp" alt="Level 1 Report" loading="lazy">
                                 </figure>
                                 <figure>
-                                    <img src="../assets/images/projects/love-ability-gym/love-stage1-level2-report.webp" alt="Level 2 Report" loading="lazy">
+                                    <img width="810" height="1200" src="../assets/images/projects/love-ability-gym/love-stage1-level2-report.webp" alt="Level 2 Report" loading="lazy">
                                 </figure>
                                 <figure>
-                                    <img src="../assets/images/projects/love-ability-gym/love-stage1-level3-report.webp" alt="Level 3 Report" loading="lazy">
+                                    <img width="804" height="1200" src="../assets/images/projects/love-ability-gym/love-stage1-level3-report.webp" alt="Level 3 Report" loading="lazy">
                                 </figure>
                                 <figure>
-                                    <img src="../assets/images/projects/love-ability-gym/love-stage1-level4-report1.webp" alt="Boss Level Report 1" loading="lazy">
+                                    <img width="797" height="1200" src="../assets/images/projects/love-ability-gym/love-stage1-level4-report1.webp" alt="Boss Level Report 1" loading="lazy">
                                 </figure>
                                 <figure>
-                                    <img src="../assets/images/projects/love-ability-gym/love-stage1-level4-report2.webp" alt="Boss Level Report 2" loading="lazy">
+                                    <img width="978" height="968" src="../assets/images/projects/love-ability-gym/love-stage1-level4-report2.webp" alt="Boss Level Report 2" loading="lazy">
                                 </figure>
                                 <figure>
-                                    <img src="../assets/images/projects/love-ability-gym/love-stage1-level4-report3.webp" alt="Boss Level Report 3" loading="lazy">
+                                    <img width="948" height="1126" src="../assets/images/projects/love-ability-gym/love-stage1-level4-report3.webp" alt="Boss Level Report 3" loading="lazy">
                                 </figure>
                                 <figure>
-                                    <img src="../assets/images/projects/love-ability-gym/love-stage1-level4-report4.webp" alt="Boss Level Report 4" loading="lazy">
+                                    <img width="972" height="1008" src="../assets/images/projects/love-ability-gym/love-stage1-level4-report4.webp" alt="Boss Level Report 4" loading="lazy">
                                 </figure>
                                 <figure>
-                                    <img src="../assets/images/projects/love-ability-gym/LAG_dashboard.webp" alt="Gym Dashboard, Level 1 View" loading="lazy">
+                                    <img width="806" height="1200" src="../assets/images/projects/love-ability-gym/LAG_dashboard.webp" alt="Gym Dashboard, Level 1 View" loading="lazy">
                                 </figure>
                                 <figure>
-                                    <img src="../assets/images/projects/love-ability-gym/LAG_profile.webp" alt="Emotion Insights and Fluctuations" loading="lazy">
+                                    <img width="786" height="1200" src="../assets/images/projects/love-ability-gym/LAG_profile.webp" alt="Emotion Insights and Fluctuations" loading="lazy">
                                 </figure>
                             </div>
                         </div>
                     </section>
 
                     <!-- Features Section -->
-                    <section class="project-section">
+                    <section class="project-section" id="part-6">
                         <h2>Features</h2>
                         <section class="features-grid">
                             <article>
@@ -305,7 +310,7 @@
                     </section>
 
                     <!-- Tech Stack Section -->
-                    <section class="project-section">
+                    <section class="project-section" id="part-7">
                         <h2>Technology Stack</h2>
                         <ul class="tech-stack">
                             <li>React 19</li>
@@ -321,7 +326,7 @@
                     </section>
 
                     <!-- Technical Highlights -->
-                    <section class="project-section">
+                    <section class="project-section" id="part-8">
                         <h2>Technical Highlights</h2>
                         <section class="features-grid">
                             <article>
@@ -366,23 +371,19 @@
                         </section>
                     </section>
 
-                    <a href="../index.html#projects" class="back-link"
-                        >&larr; Back to All Projects</a
-                    >
+                    </div>
+                    <nav class="turn-page" aria-label="Continue browsing">
+                        <a href="../index.html#work-love-ability-gym">&larr; Back to timeline</a>
+                        <a href="../experience/ubitus.html"><small>Next experience</small>Software Engineer Intern, Ubitus <svg class="icon right" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+                    </nav>
                 </section>
             </article>
-        </main>
-
-        <footer class="site-footer">
-            <section class="container footer-container">
-                <p>
-                    &copy; <span id="year"></span> Fong-Yu (Yang) Lin. All
-                    Rights Reserved.
-                </p>
-                <p id="location-time"></p>
-            </section>
-        </footer>
-
-        <script src="../script.js" defer></script>
-    </body>
+    </main>
+    <footer class="frame footer">
+      <span>© <span id="year">2026</span> Fong-Yu (Yang) Lin</span>
+      <span id="location-time">San Diego, CA</span>
+      <a href="../qr.html">QR codes</a>
+      <a href="#top">Back to top <svg class="icon up" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21V3m-7 7 7-7 7 7"/></svg></a>
+    </footer>
+  </body>
 </html>

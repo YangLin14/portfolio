@@ -1,41 +1,34 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <meta name="description" content="Personal Portfolio Website - A fully responsive site built from scratch with HTML, CSS, and JavaScript to showcase projects and experience." />
         <title>Personal Website Project | Fong-Yu (Yang) Lin</title>
-        <link rel="icon" type="image/jpeg" href="../assets/images/general/logo.webp" />
-        <link rel="stylesheet" href="../style.css" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-        <link
-            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap"
-            rel="stylesheet"
-        />
-    </head>
-    <body>
-        <header class="site-header">
-            <section class="container">
-                <a href="../index.html" class="logo">Fong-Yu Lin</a>
-                <nav class="main-nav" aria-label="Main navigation">
-                    <ul>
-                        <li><a href="../index.html#about">About</a></li>
-                        <li><a href="../index.html#projects">Projects</a></li>
-                        <li>
-                            <a href="../index.html#experience">Experience</a>
-                        </li>
-                        <li><a href="../index.html#contact">Contact</a></li>
-                    </ul>
-                </nav>
-                <button id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false"><span></span><span></span><span></span></button>
-                <button id="theme-toggle" class="theme-toggle" aria-label="Switch to light mode">☀️</button>
-            </section>
-        </header>
-
-        <main>
-            <header class="project-hero">
+    <link rel="icon" type="image/svg+xml" href="../assets/seal.svg" />
+    <script>
+      try {
+        if (localStorage.getItem("theme") === "dark") document.documentElement.dataset.theme = "dark";
+      } catch {}
+    </script>
+    <link rel="stylesheet" href="../style.css" />
+    <script src="../script.js" defer></script>
+  </head>
+  <body id="top">
+    <a href="#main-content" class="skip">Skip to content</a>
+    <header class="site-header">
+      <div class="frame bar">
+        <a href="../index.html" class="identity"><img src="../assets/seal.svg" alt="" width="37" height="37" />Yang Lin</a>
+        <nav id="navigation" aria-label="Main"><a href="../index.html#about">About</a><a href="../index.html#timeline">Timeline</a><a href="../index.html#contact">Contact</a></nav>
+        <a class="resume" href="https://drive.google.com/file/d/13CYPZSDyNAobStj0ntCWQ-doar2PrNuI/view?usp=sharing" target="_blank" rel="noopener noreferrer">Résumé <svg class="icon out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <button type="button" id="theme" aria-label="Switch to dark mode"><svg class="icon moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 14a9 9 0 0 1-10.9-10.9A9 9 0 1 0 20.8 14Z"/></svg><svg class="icon sun" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0"/></svg></button>
+        <button type="button" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="navigation"><svg class="icon menu" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></svg><svg class="icon close" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+      </div>
+    </header>
+    <main id="main-content">
+<header class="project-hero">
                 <section class="container">
+                    <p class="eyebrow">Project &nbsp; / &nbsp; 2024 &nbsp; / &nbsp; Independent</p>
                     <h1>Personal Portfolio Website</h1>
                     <p>
                         The website you're on right now! A fully responsive site
@@ -47,98 +40,43 @@
 
             <article class="project-page-content">
                 <section class="container">
-                    <section class="project-section">
-                        <h2>Project Summary</h2>
-                        <p>
-                            This portfolio was created to serve as a central hub
-                            for my projects and professional experiences. It was
-                            built from the ground up using fundamental web
-                            technologies to ensure full control over the design
-                            and functionality. One of the main challenges was
-                            creating a consistent and visually appealing design
-                            system, including color schemes and element
-                            positioning, which was managed through a
-                            well-structured SCSS and CSS variable setup.
-                        </p>
+                    <aside class="experience-sidebar">
+                        <nav aria-label="On this page">
+                            <p>On this page</p>
+                            <ul><li><a href="#part-1">Designing the timeline</a></li>
+                            <li><a href="#part-2">Project Timeline</a></li>
+                            <li><a href="#part-3">App Showcase</a></li>
+                            <li><a href="#part-4">Technology Stack</a></li></ul>
+                        </nav>
+                    </aside>
+                    <div class="reading">
+                    <section class="project-section" id="part-1">
+                        <h2>Designing the timeline</h2>
+                        <p>I wanted readers to see how my projects grew out of internships, classes, and research. The timeline brings them together by year. Readers can filter by type or switch to a visual grid.</p>
                     </section>
-
-                    <section class="project-section">
-                        <h2>Features</h2>
-                        <section class="features-grid">
-                            <article>
-                                <h3>Core Functionality</h3>
-                                <ul>
-                                    <li>
-                                        Fully responsive for mobile and
-                                        desktop
-                                    </li>
-                                    <li>
-                                        Dark/Light theme switcher with
-                                        <code>localStorage</code>
-                                    </li>
-                                    <li>
-                                        Smooth-scrolling single-page
-                                        navigation
-                                    </li>
-                                    <li>Integrated with Google Analytics</li>
-                                    <li>Live-updating clock for Taipei</li>
-                                </ul>
-                            </article>
-                            <article>
-                                <h3>Design & Development</h3>
-                                <ul>
-                                    <li>Clean and modern user interface</li>
-                                    <li>
-                                        Consistent colors via CSS variables
-                                    </li>
-                                    <li>
-                                        Organized project and experience
-                                        sections
-                                    </li>
-                                    <li>
-                                        Built from scratch with HTML, CSS, &
-                                        JS
-                                    </li>
-                                    <li>Custom domain setup with DNS</li>
-                                </ul>
-                            </article>
-                        </section>
-                    </section>
-
-                    <section class="project-section">
+                    <section class="project-section" id="part-2">
                         <h2>Project Timeline</h2>
                         <ol class="timeline">
                             <li class="timeline-item">
-                                <span class="timeline-dot"></span>
-                                <p class="timeline-date">2025 - Present</p>
+                                <p class="timeline-date">2026 – Present</p>
                                 <article class="timeline-content">
-                                    <h3>V2: Custom Rebuild</h3>
-                                    <p class="timeline-company">
-                                        Built from scratch with vanilla HTML,
-                                        CSS, and JS
-                                    </p>
-                                    <p>
-                                        The current site is a complete redesign
-                                        focusing on a modern experience,
-                                        smoother flow and better organization.
-                                        It features a custom theme switcher,
-                                        live data components, and a more
-                                        simpler UI, all while being faster
-                                        and easier to maintain.
-                                    </p>
-                                    <a
-                                        href="https://yanglin14.github.io/portfolio/"
-                                        target="_blank" rel="noopener noreferrer"
-                                        class="project-link"
-                                        >View Project &rarr;
-                                    </a>
+                                    <h3>V3 · Photography and a timeline</h3>
+                                    <p>My photography gallery, <a href="ink-and-light.html">Ink &amp; Light</a>, inspired the typography, colors, and full-width landscape photos. The pages use static HTML, responsive images, and a small JavaScript file for interactions.</p>
+                                    <a href="https://yanglin14.github.io/portfolio/" target="_blank" rel="noopener noreferrer">View the portfolio &rarr;</a>
+                                </article>
+                            </li>
+                            <li class="timeline-item">
+                                <p class="timeline-date">2025 – 2026</p>
+                                <article class="timeline-content">
+                                    <h3>V2 · Custom rebuild</h3>
+                                    <p>I replaced the template with custom HTML, CSS, and JavaScript, adding light and dark themes and dedicated pages for projects and roles.</p>
                                 </article>
                             </li>
                             <li class="timeline-item">
                                 <span class="timeline-dot"></span>
                                 <p class="timeline-date">2024</p>
                                 <article class="timeline-content">
-                                    <h3>V1: Initial Version</h3>
+                                    <h3>V1 · Initial version</h3>
                                     <p class="timeline-company">
                                         Based on the "Solid State" template by
                                         HTML5 UP
@@ -153,20 +91,18 @@
                                     </p>
                                     <a
                                         href="https://yanglin14.github.io/personal-website/"
-                                        target="_blank" rel="noopener noreferrer"
-                                        class="project-link"
-                                        >View Project &rarr;
+                                        class="project-link" target="_blank" rel="noopener noreferrer">View Project &rarr;
                                     </a>
                                 </article>
                             </li>
                         </ol>
                     </section>
 
-                    <section class="project-section">
+                    <section class="project-section" id="part-3">
                         <h2>App Showcase</h2>
-                        <h3 style="text-align: center">Initial Version</h3>
+                        <h3 >Initial Version</h3>
                         <figure class="video-showcase-wrapper">
-                            <video controls>
+                            <video preload="none" width="1512" height="950" playsinline poster="../assets/images/editorial/landing_page_video.webp" controls>
                                 <source
                                     src="../assets/videos/landing_page_video.mp4"
                                     type="video/mp4"
@@ -176,35 +112,28 @@
                         </figure>
                     </section>
 
-                    <section class="project-section">
+                    <section class="project-section" id="part-4">
                         <h2>Technology Stack</h2>
                         <ul class="tech-stack">
                             <li>HTML5</li>
                             <li>CSS3</li>
-                            <li>SCSS</li>
                             <li>JavaScript</li>
-                            <li>Google Analytics</li>
-                            <li>DNS</li>
                         </ul>
                     </section>
 
-                    <a href="../index.html#projects" class="back-link"
-                        >&larr; Back to All Projects</a
-                    >
+                    </div>
+                    <nav class="turn-page" aria-label="Continue browsing">
+                        <a href="../index.html#work-landing">&larr; Back to timeline</a>
+                        <a href="../experience/frugal-hub.html"><small>Next experience</small>Software Developer Intern, Frugal Innovation Hub <svg class="icon right" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+                    </nav>
                 </section>
             </article>
-        </main>
-
-        <footer class="site-footer">
-            <section class="container footer-container">
-                <p>
-                    &copy; <span id="year"></span> Fong-Yu (Yang) Lin. All
-                    Rights Reserved.
-                </p>
-                <p id="location-time"></p>
-            </section>
-        </footer>
-
-        <script src="../script.js" defer></script>
-    </body>
+    </main>
+    <footer class="frame footer">
+      <span>© <span id="year">2026</span> Fong-Yu (Yang) Lin</span>
+      <span id="location-time">San Diego, CA</span>
+      <a href="../qr.html">QR codes</a>
+      <a href="#top">Back to top <svg class="icon up" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21V3m-7 7 7-7 7 7"/></svg></a>
+    </footer>
+  </body>
 </html>

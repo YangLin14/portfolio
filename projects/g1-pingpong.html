@@ -1,322 +1,718 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <meta name="description" content="Unitree G1 Ping-Pong Forehand - An RL whole-body policy that returns cross-court forehands into four target zones in simulation, built with Triton Droids on the HOPE platform." />
-        <title>Unitree G1 Ping-Pong Forehand | Fong-Yu (Yang) Lin</title>
-        <link rel="icon" type="image/jpeg" href="../assets/images/general/logo.webp" />
-        <link rel="stylesheet" href="../style.css" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-        <link
-            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap"
-            rel="stylesheet"
-        />
-    </head>
-    <body>
-        <header class="site-header">
-            <section class="container">
-                <a href="../index.html" class="logo">Fong-Yu Lin</a>
-                <nav class="main-nav" aria-label="Main navigation">
-                    <ul>
-                        <li><a href="../index.html#about">About</a></li>
-                        <li><a href="../index.html#projects">Projects</a></li>
-                        <li>
-                            <a href="../index.html#experience">Experience</a>
-                        </li>
-                        <li><a href="../index.html#contact">Contact</a></li>
-                    </ul>
-                </nav>
-                <button id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false"><span></span><span></span><span></span></button>
-                <button id="theme-toggle" class="theme-toggle" aria-label="Switch to light mode">☀️</button>
+        <meta name="description" content="How I trained a Unitree G1 to rally in simulation. Compare 20 consecutive feeds, two-robot matches, and measured outcomes from 1,280 paired feeds." />
+        <title>Unitree G1 Ping-Pong | Fong-Yu (Yang) Lin</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/seal.svg" />
+    <script>
+      try {
+        if (localStorage.getItem("theme") === "dark") document.documentElement.dataset.theme = "dark";
+      } catch {}
+    </script>
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="stylesheet" href="g1-pingpong.css" />
+    <script src="../script.js" defer></script>
+    <script src="g1-pingpong.js" defer></script>
+  </head>
+  <body id="top">
+    <a href="#main-content" class="skip">Skip to content</a>
+    <header class="site-header">
+      <div class="frame bar">
+        <a href="../index.html" class="identity"><img src="../assets/seal.svg" alt="" width="37" height="37" />Yang Lin</a>
+        <nav id="navigation" aria-label="Main"><a href="../index.html#about">About</a><a href="../index.html#timeline">Timeline</a><a href="../index.html#contact">Contact</a></nav>
+        <a class="resume" href="https://drive.google.com/file/d/13CYPZSDyNAobStj0ntCWQ-doar2PrNuI/view?usp=sharing" target="_blank" rel="noopener noreferrer">Résumé <svg class="icon out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <button type="button" id="theme" aria-label="Switch to dark mode"><svg class="icon moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 14a9 9 0 0 1-10.9-10.9A9 9 0 1 0 20.8 14Z"/></svg><svg class="icon sun" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0"/></svg></button>
+        <button type="button" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="navigation"><svg class="icon menu" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></svg><svg class="icon close" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+      </div>
+    </header>
+    <main class="g1-study" id="main-content">
+      <header class="project-hero">
+        <div class="container">
+          <div class="case-top">
+            <p class="eyebrow">Triton Droids   /   <span lang="en">Simulation · 2026</span><span lang="zh-Hant">模擬 · 2026</span></p>
+            <button hidden id="language" lang="zh-Hant" type="button">繁體中文</button>
+          </div>
+          <h1>
+            <span lang="en">Unitree G1 Ping-Pong</span>
+            <span lang="zh-Hant">Unitree G1 桌球</span>
+          </h1>
+          <p>
+            <span lang="en">I started with a single cross-court forehand. Teaching a humanoid to rally meant learning when to step, how to reach across the table, and when to give up a shot to stay upright.</span>
+            <span lang="zh-Hant">我從一記正手斜線球開始。要讓人形機器人連續對打，就得教它何時跨步、如何伸拍接短球，以及什麼時候該放棄一球來維持平衡。</span>
+          </p>
+        </div>
+      </header>
+      <article class="project-page-content">
+        <div class="container">
+          <aside class="experience-sidebar">
+            <nav aria-label="On this page">
+              <p>
+                <span lang="en">Development log</span>
+                <span lang="zh-Hant">開發歷程</span>
+              </p>
+              <ul>
+                <li><a href="#gallery"><span lang="en">20 consecutive feeds</span><span lang="zh-Hant">連續 20 球</span></a></li>
+                <li><a href="#part-2"><span lang="en">From ball to motion</span><span lang="zh-Hant">從來球到動作</span></a></li>
+                <li><a href="#part-3"><span lang="en">Learning to rally</span><span lang="zh-Hant">學會連續對打</span></a></li>
+                <li><a href="#timing"><span lang="en">Motor and planner delay</span><span lang="zh-Hant">馬達與規劃延遲</span></a></li>
+                <li><a href="#balance"><span lang="en">After the last ball</span><span lang="zh-Hant">最後一球之後</span></a></li>
+                <li><a href="#regular"><span lang="en">The 95.8% result</span><span lang="zh-Hant">95.8% 的範圍</span></a></li>
+                <li><a href="#part-4"><span lang="en">Short-ball map</span><span lang="zh-Hant">短球落點圖</span></a></li>
+                <li><a href="#part-5"><span lang="en">Two-robot matches</span><span lang="zh-Hant">雙機對打</span></a></li>
+                <li><a href="#part-6"><span lang="en">Wrist and recovery</span><span lang="zh-Hant">手腕與回穩</span></a></li>
+                <li><a href="#part-7"><span lang="en">Scope and credit</span><span lang="zh-Hant">工作範圍與致謝</span></a></li>
+              </ul>
+            </nav>
+          </aside>
+          <div class="reading">
+            <section class="project-section" id="gallery">
+              <h2>
+                <span lang="en">The same 20 balls, two controllers</span>
+                <span lang="zh-Hant">同樣 20 球，兩套控制器</span>
+              </h2>
+              <p>
+                <span lang="en">I chose the first 20 feeds before scoring either controller. Ten were short. The far robot stays still, so the receiver has to solve the same sequence twice, once with each controller. Switch controllers to compare the same moment, including misses and the wait after the last ball.</span>
+                <span lang="zh-Hant">我在評分前就選定前 20 球，其中 10 球是短球。對側機器人固定，讓兩套控制器依序接相同的來球。影片保留了漏接、出界和最後一球後的回穩過程。</span>
+              </p>
+              <div class="choices" data-switch="feed" hidden>
+                <button aria-pressed="true" data-show="p25" type="button"><span lang="en">P25 · Baseline</span><span lang="zh-Hant">P25 · 基準版</span></button>
+                <button aria-pressed="false" data-show="p31" type="button"><span lang="en">P31 · Short balls</span><span lang="zh-Hant">P31 · 短球版</span></button>
+              </div>
+              <div data-group="feed" data-panel="p25">
+                <figure class="film">
+                  <video aria-describedby="note-p25" controls height="720" playsinline poster="../assets/images/projects/g1-pingpong/p25.webp" preload="none" width="1280">
+                    <source src="../assets/videos/g1/p25.mp4" type="video/mp4"/>
+                  </video>
+                  <figcaption id="note-p25">
+                    <span lang="en">P25 · 18/20. The reference missed feeds 3 and 16. Watch the paddle angle on feed 5.</span>
+                    <span lang="zh-Hant">P25 · 18/20。基準版漏接第 3、16 球。留意第 5 球的拍面角度。</span>
+                  </figcaption>
+                </figure>
+                <div class="feed-nav" hidden>
+                  <p>
+                    <span lang="en">Jump to a feed · underlined numbers mark misses or outs</span>
+                    <span lang="zh-Hant">選球播放 · 有底線的球未回擊成功或出界</span>
+                  </p>
+                  <div>
+                    <button aria-label="Feed 1 / 第 1 球 · returned" data-result="returned" data-seek="6.00" type="button">1</button>
+                    <button aria-label="Feed 2 / 第 2 球 · returned" data-result="returned" data-seek="7.90" type="button">2</button>
+                    <button aria-label="Feed 3 / 第 3 球 · missed" data-result="missed" data-seek="11.90" type="button">3</button>
+                    <button aria-label="Feed 4 / 第 4 球 · returned" data-result="returned" data-seek="16.78" type="button">4</button>
+                    <button aria-label="Feed 5 / 第 5 球 · returned" data-result="returned" data-seek="19.04" type="button">5</button>
+                    <button aria-label="Feed 6 / 第 6 球 · returned" data-result="returned" data-seek="21.14" type="button">6</button>
+                    <button aria-label="Feed 7 / 第 7 球 · returned" data-result="returned" data-seek="24.86" type="button">7</button>
+                    <button aria-label="Feed 8 / 第 8 球 · returned" data-result="returned" data-seek="27.30" type="button">8</button>
+                    <button aria-label="Feed 9 / 第 9 球 · returned" data-result="returned" data-seek="28.98" type="button">9</button>
+                    <button aria-label="Feed 10 / 第 10 球 · returned" data-result="returned" data-seek="33.74" type="button">10</button>
+                    <button aria-label="Feed 11 / 第 11 球 · returned" data-result="returned" data-seek="36.22" type="button">11</button>
+                    <button aria-label="Feed 12 / 第 12 球 · returned" data-result="returned" data-seek="40.18" type="button">12</button>
+                    <button aria-label="Feed 13 / 第 13 球 · returned" data-result="returned" data-seek="42.12" type="button">13</button>
+                    <button aria-label="Feed 14 / 第 14 球 · returned" data-result="returned" data-seek="46.36" type="button">14</button>
+                    <button aria-label="Feed 15 / 第 15 球 · returned" data-result="returned" data-seek="50.44" type="button">15</button>
+                    <button aria-label="Feed 16 / 第 16 球 · missed" data-result="missed" data-seek="52.04" type="button">16</button>
+                    <button aria-label="Feed 17 / 第 17 球 · returned" data-result="returned" data-seek="54.32" type="button">17</button>
+                    <button aria-label="Feed 18 / 第 18 球 · returned" data-result="returned" data-seek="56.48" type="button">18</button>
+                    <button aria-label="Feed 19 / 第 19 球 · returned" data-result="returned" data-seek="58.24" type="button">19</button>
+                    <button aria-label="Feed 20 / 第 20 球 · returned" data-result="returned" data-seek="60.08" type="button">20</button>
+                  </div>
+                </div>
+              </div>
+              <div data-group="feed" data-panel="p31">
+                <figure class="film">
+                  <video aria-describedby="note-p31" controls height="720" playsinline poster="../assets/images/projects/g1-pingpong/p31.webp" preload="none" width="1280">
+                    <source src="../assets/videos/g1/p31.mp4" type="video/mp4"/>
+                  </video>
+                  <figcaption id="note-p31">
+                    <span lang="en">P31 · 17/20. The short-ball candidate missed feeds 3 and 16 and sent feed 5 out.</span>
+                    <span lang="zh-Hant">P31 · 17/20。短球版漏接第 3、16 球，第 5 球出界。</span>
+                  </figcaption>
+                </figure>
+                <div class="feed-nav" hidden>
+                  <p>
+                    <span lang="en">Jump to a feed · underlined numbers mark misses or outs</span>
+                    <span lang="zh-Hant">選球播放 · 有底線的球未回擊成功或出界</span>
+                  </p>
+                  <div>
+                    <button aria-label="Feed 1 / 第 1 球 · returned" data-result="returned" data-seek="6.00" type="button">1</button>
+                    <button aria-label="Feed 2 / 第 2 球 · returned" data-result="returned" data-seek="7.90" type="button">2</button>
+                    <button aria-label="Feed 3 / 第 3 球 · missed" data-result="missed" data-seek="11.90" type="button">3</button>
+                    <button aria-label="Feed 4 / 第 4 球 · returned" data-result="returned" data-seek="16.78" type="button">4</button>
+                    <button aria-label="Feed 5 / 第 5 球 · out" data-result="out" data-seek="19.04" type="button">5</button>
+                    <button aria-label="Feed 6 / 第 6 球 · returned" data-result="returned" data-seek="21.14" type="button">6</button>
+                    <button aria-label="Feed 7 / 第 7 球 · returned" data-result="returned" data-seek="24.86" type="button">7</button>
+                    <button aria-label="Feed 8 / 第 8 球 · returned" data-result="returned" data-seek="27.30" type="button">8</button>
+                    <button aria-label="Feed 9 / 第 9 球 · returned" data-result="returned" data-seek="29.00" type="button">9</button>
+                    <button aria-label="Feed 10 / 第 10 球 · returned" data-result="returned" data-seek="33.76" type="button">10</button>
+                    <button aria-label="Feed 11 / 第 11 球 · returned" data-result="returned" data-seek="36.24" type="button">11</button>
+                    <button aria-label="Feed 12 / 第 12 球 · returned" data-result="returned" data-seek="40.20" type="button">12</button>
+                    <button aria-label="Feed 13 / 第 13 球 · returned" data-result="returned" data-seek="42.14" type="button">13</button>
+                    <button aria-label="Feed 14 / 第 14 球 · returned" data-result="returned" data-seek="46.38" type="button">14</button>
+                    <button aria-label="Feed 15 / 第 15 球 · returned" data-result="returned" data-seek="50.46" type="button">15</button>
+                    <button aria-label="Feed 16 / 第 16 球 · missed" data-result="missed" data-seek="52.06" type="button">16</button>
+                    <button aria-label="Feed 17 / 第 17 球 · returned" data-result="returned" data-seek="54.34" type="button">17</button>
+                    <button aria-label="Feed 18 / 第 18 球 · returned" data-result="returned" data-seek="56.50" type="button">18</button>
+                    <button aria-label="Feed 19 / 第 19 球 · returned" data-result="returned" data-seek="58.26" type="button">19</button>
+                    <button aria-label="Feed 20 / 第 20 球 · returned" data-result="returned" data-seek="60.10" type="button">20</button>
+                  </div>
+                </div>
+              </div>
+              <p>
+                <span lang="en"><strong>Compare feed 5 at 0:19.</strong> The ball bounces 95.7 cm in from the receiver’s edge. Both controllers get the racket to the ball. P25 lands the return and P31 sends it out. That single shot explains the entire gap in this clip. Across all 640 short feeds, P31 actually scored 50 more returns.</span>
+                <span lang="zh-Hant"><strong>比較 0:19 的第 5 球。</strong>球落在離接球端桌緣 95.7 公分處。兩版都碰到球，P25 回到對面，P31 出界。這是整段影片唯一的得分差異。把全部 640 顆短球算進去，P31 反而多回了 50 球。</span>
+              </p>
+              <a href="#part-4"><span lang="en">Explore all 64 locations ↓</span><span lang="zh-Hant">查看全部 64 個落點區域 ↓</span></a>
             </section>
-        </header>
-
-        <main>
-            <header class="project-hero">
-                <section class="container">
-                    <h1>Unitree G1 Ping-Pong Forehand</h1>
-                    <p>
-                        A Unitree G1 humanoid that returns a cross-court
-                        forehand into one of four target zones, built with
-                        Triton Droids on top of HOPE, the open humanoid
-                        table-tennis platform. A ball planner decides where,
-                        when, and how fast the racket must be, and a
-                        reinforcement-learned whole-body policy gets it there
-                        while imitating a reference swing. Simulation only for
-                        now; the robot has not arrived.
-                    </p>
-                </section>
-            </header>
-
-            <article class="project-page-content">
-                <section class="container">
-                    <!-- Demo Section -->
-                    <section id="gallery" class="project-section">
-                        <h2>Demo</h2>
-                        <section class="exhibition-media">
-                            <article class="exhibition-video">
-                                <h4>Best policy, MuJoCo evaluation</h4>
-                                <video
-                                    controls
-                                    muted
-                                    playsinline
-                                    preload="metadata"
-                                    poster="../assets/images/projects/g1-pingpong/forehand_eval.webp"
-                                    class="demo-video"
-                                >
-                                    <source
-                                        src="../assets/videos/g1_pingpong_forehand.mp4"
-                                        type="video/mp4"
-                                    />
-                                </video>
-                                <p class="media-caption">
-                                    Policy trained in IsaacLab, evaluated in
-                                    MuJoCo on held-out feeds with a real ball
-                                    plant. The green box is the target zone.
-                                </p>
-                            </article>
-                        </section>
-                    </section>
-
-                    <!-- Task Section -->
-                    <section class="project-section">
-                        <h2>The task</h2>
-                        <p>
-                            The feed comes diagonally from the opponent's
-                            right. The robot has to strike the ball at the
-                            apex after it bounces (incoming vertical speed
-                            under 0.3 m/s), clear the net, and land the return
-                            in one of four zones on the opponent's right: open
-                            court, or one of three zones lined up along the end
-                            line. One policy covers all four zones; the planner
-                            picks the zone and solves the racket velocity that
-                            sends the ball there.
-                        </p>
-                    </section>
-
-                    <!-- What I Built Section -->
-                    <section class="project-section">
-                        <h2>What I built</h2>
-                        <section class="features-grid">
-                            <article>
-                                <h3>1. Apex, cross-court question bank</h3>
-                                <ul>
-                                    <li>
-                                        Replaced the inherited Agibot A3
-                                        training questions, which struck
-                                        falling balls across the full table,
-                                        with G1-specific apex strikes aimed at
-                                        the four zones
-                                    </li>
-                                    <li>
-                                        A success metric that follows the
-                                        club's rally rule; HOPE's analytic
-                                        success rate never clears the net
-                                    </li>
-                                </ul>
-                            </article>
-                            <article>
-                                <h3>2. Training at rally pace</h3>
-                                <ul>
-                                    <li>
-                                        Late swing entry, timing jitter on
-                                        the virtual strike, and a faster-feed
-                                        bank so the policy trains at real rally
-                                        cadence
-                                    </li>
-                                    <li>
-                                        A fist-grip robot model with the
-                                        racket across the closed hand, since
-                                        the stock G1 hand cannot hold a handle
-                                    </li>
-                                </ul>
-                            </article>
-                            <article>
-                                <h3>3. MuJoCo evaluation</h3>
-                                <ul>
-                                    <li>
-                                        Per-zone sim-to-sim evaluator with a
-                                        real ball plant, rally-pace mode,
-                                        shove tests, and a camera model for a
-                                        perception study
-                                    </li>
-                                    <li>
-                                        Picks checkpoints by this test;
-                                        neighbouring checkpoints can differ a
-                                        lot
-                                    </li>
-                                </ul>
-                            </article>
-                            <article>
-                                <h3>4. Timing and aim fixes</h3>
-                                <ul>
-                                    <li>
-                                        Traced early strikes to the deploy
-                                        clock being one 20 ms tick short and
-                                        added a deadline-based clock
-                                    </li>
-                                    <li>
-                                        An aim offset in the planner for
-                                        returns that landed 30&ndash;60 cm
-                                        short, which tripled in-zone landings
-                                        (12% &rarr; 35%)
-                                    </li>
-                                </ul>
-                            </article>
-                            <article>
-                                <h3>5. Cluster training</h3>
-                                <ul>
-                                    <li>
-                                        Container-free IsaacLab jobs on the
-                                        UCSD SDSC cluster, with resume that
-                                        keeps curriculum ramps going and
-                                        guards against known-broken GPUs
-                                    </li>
-                                    <li>
-                                        A video &rarr; G1 reference clip
-                                        pipeline (GVHMR + GMR), as in HITTER
-                                    </li>
-                                </ul>
-                            </article>
-                        </section>
-                    </section>
-
-                    <!-- Results Section -->
-                    <section class="project-section">
-                        <h2>Results</h2>
-                        <p>
-                            Best policy so far (fist grip, MuJoCo, deploy
-                            defaults, 240 held-out balls):
-                        </p>
-                        <div class="table-scroll">
-                        <table class="results-table">
-                            <thead>
-                                <tr>
-                                    <th>Metric</th>
-                                    <th>No aim offset</th>
-                                    <th>With aim offset</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td>Ball hit</td>
-                                    <td>100%</td>
-                                    <td>&ndash;</td>
-                                </tr>
-                                <tr>
-                                    <td>Struck at the apex</td>
-                                    <td>~95%</td>
-                                    <td>&ndash;</td>
-                                </tr>
-                                <tr>
-                                    <td>Legal return</td>
-                                    <td>~86%</td>
-                                    <td>80%</td>
-                                </tr>
-                                <tr>
-                                    <td>Lands in the target zone</td>
-                                    <td>~26%</td>
-                                    <td><strong>42%</strong></td>
-                                </tr>
-                            </tbody>
-                        </table>
-                        </div>
-                        <p>
-                            Balance: no falls without shoves or with shoves up
-                            to 0.5 m/s, and 5% at 1.0 m/s (down from 26% for
-                            the earlier grip).
-                        </p>
-                    </section>
-
-                    <!-- Findings Section -->
-                    <section class="project-section">
-                        <h2>Findings</h2>
-                        <ul>
-                            <li>
-                                <strong>Spin matters more than cameras.</strong>
-                                In simulation, perfect ball tracking without
-                                spin drops legal returns from 61% to 10%. With
-                                spin known, mocap-level and iPhone-level
-                                tracking score 56% and 54%. So the plan is to
-                                estimate spin, not buy better cameras yet.
-                            </li>
-                            <li>
-                                <strong>Fix aim in the planner, not the racket
-                                command.</strong> Re-commanding the racket for
-                                its velocity bias made results worse, because
-                                the policy does not follow out-of-distribution
-                                commands.
-                            </li>
-                        </ul>
-                    </section>
-
-                    <!-- Status Section -->
-                    <section class="project-section">
-                        <h2>Status and next steps</h2>
-                        <ul>
-                            <li>
-                                Remaining misses are mostly scatter (~20 cm)
-                                rather than bias.
-                            </li>
-                            <li>
-                                A balance-first run (lower stance, centre of
-                                mass over the feet, bigger shoves) is ready to
-                                train.
-                            </li>
-                            <li>
-                                Before hardware: a 3D-printed fist holder,
-                                measuring the real racket, refitting ball
-                                physics on our table, and a G1 deploy runner.
-                            </li>
-                        </ul>
-                    </section>
-
-                    <!-- Credit Section -->
-                    <section class="project-section">
-                        <h2>Credit</h2>
-                        <p>
-                            Built on HOPE (Hitch Interactive and UC Berkeley's
-                            ROAR), which follows HITTER. A teammate's G1 port
-                            supplied the robot model with a racket, the scaled
-                            training recipe, and MuJoCo plant parity; my
-                            forehand work branches from it.
-                        </p>
-                    </section>
-
-                    <!-- Tech Stack Section -->
-                    <section class="project-section">
-                        <h2>Technology Stack</h2>
-                        <ul class="tech-stack">
-                            <li>Python</li>
-                            <li>PyTorch</li>
-                            <li>IsaacLab</li>
-                            <li>MuJoCo</li>
-                            <li>PPO</li>
-                            <li>ONNX</li>
-                            <li>Slurm</li>
-                            <li>Unitree G1</li>
-                        </ul>
-                    </section>
-
-                    <a href="../index.html#projects" class="back-link"
-                        >&larr; Back to All Projects</a
-                    >
-                </section>
-            </article>
-        </main>
-
-        <footer class="site-footer">
-            <section class="container footer-container">
+            <section class="project-section" id="part-2">
+              <h2>
+                <span lang="en">What the robot has to solve</span>
+                <span lang="zh-Hant">機器人如何決定站位與揮拍</span>
+              </h2>
+              <p>
+                <span lang="en">A fixed robot arm can wait for a ball at a known point. A G1 has to get its feet there, turn the racket, and still be ready when the next ball comes back. I split the problem between a planner that chooses a strike and a learned policy that moves the body.</span>
+                <span lang="zh-Hant">固定式機械手臂可以在已知的擊球點等球。G1 得先移動雙腳、調整拍面，打完還要能接下一球。我把問題拆成兩部分，由規劃器決定怎麼擊球，再讓學習策略控制全身。</span>
+              </p>
+              <ol class="flow">
+                <li><span lang="en">Estimate the flight</span><span lang="zh-Hant">估計球路</span></li>
+                <li><span lang="en">Plan the strike</span><span lang="zh-Hant">規劃擊球</span></li>
+                <li><span lang="en">Move 29 joints</span><span lang="zh-Hant">控制 29 個關節</span></li>
+                <li><span lang="en">Recover</span><span lang="zh-Hant">回穩</span></li>
+              </ol>
+              <p>
+                <span lang="en">The planner predicts the bounce, chooses a forehand or backhand, and solves for a stance, impact time, racket angle and velocity. A single whole-body policy turns those targets and the robot’s estimated state into 29 joint targets every 20 ms. I trained it with PPO in Isaac Lab and evaluated the resulting motion in MuJoCo.</span>
+                <span lang="zh-Hant">規劃器預測反彈、選正手或反手，再求出站位、擊球時刻、拍面角度和速度。單一全身策略根據目標與機器人的估計狀態，每 20 毫秒輸出 29 個關節目標。我用 Isaac Lab 和 PPO 訓練，在 MuJoCo 評估動作。</span>
+              </p>
+              <h3>
+                <span lang="en">The first forehand</span>
+                <span lang="zh-Hant">最初的正手</span>
+              </h3>
+              <p>
+                <span lang="en">I replaced the inherited falling-ball task with a cross-court shot at the top of the bounce. I modeled a racket across the closed fist, built four landing targets, and checked the actual simulated bounce. A one-tick clock error had made the swing start 20 ms early. I switched to a deadline and moved the aim correction into the planner.</span>
+                <span lang="zh-Hant">我把原本在球下落時出手的任務改成在反彈最高點打斜線，建立握拳固定球拍的模型和四個落點目標，並用模擬中的實際落點評分。原本的計時器少算一次更新，揮拍早了 20 毫秒。我改用擊球截止時間，並在規劃器內修正瞄準點。</span>
+              </p>
+              <details>
+                <summary><span lang="en">Original demo and 240-feed aiming test</span><span lang="zh-Hant">初版影片與 240 球瞄準測試</span></summary>
+                <figure class="film">
+                  <video aria-describedby="note-original" controls height="480" playsinline poster="../assets/images/projects/g1-pingpong/forehand_eval.webp" preload="none" width="640">
+                    <source src="../assets/videos/g1_pingpong_forehand.mp4" type="video/mp4"/>
+                  </video>
+                  <figcaption id="note-original">
+                    <span lang="en">Original MuJoCo forehand. The green box marks the requested landing zone.</span>
+                    <span lang="zh-Hant">原始 MuJoCo 正手展示。綠框是指定落點區。</span>
+                  </figcaption>
+                </figure>
+                <div class="table-scroll" tabindex="0">
+                  <table>
+                    <caption><span lang="en">Held-out forehands · 240 feeds</span><span lang="zh-Hant">未參與調整的 240 顆正手球</span></caption>
+                    <thead>
+                      <tr><th scope="col"><span lang="en">Outcome</span><span lang="zh-Hant">結果</span></th><th scope="col"><span lang="en">Original aim</span><span lang="zh-Hant">原始瞄準</span></th><th scope="col"><span lang="en">Offset</span><span lang="zh-Hant">修正後</span></th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><th scope="row"><span lang="en">Legal return</span><span lang="zh-Hant">合法回球</span></th><td>≈86%</td><td>80%</td></tr>
+                      <tr><th scope="row"><span lang="en">In target</span><span lang="zh-Hant">命中指定區域</span></th><td>≈26%</td><td>42%</td></tr>
+                    </tbody>
+                  </table>
+                </div>
                 <p>
-                    &copy; <span id="year"></span> Fong-Yu (Yang) Lin. All
-                    Rights Reserved.
+                  <span lang="en">The offset traded legal returns for precision. For rallies, the first priority became keeping the next ball playable.</span>
+                  <span lang="zh-Hant">修正後更常命中目標，但合法回球率降低。進入對打階段，我優先讓下一球還能繼續打。</span>
                 </p>
-                <p id="location-time"></p>
+              </details>
             </section>
-        </footer>
-
-        <script src="../script.js" defer></script>
-    </body>
+            <section class="project-section" id="part-3">
+              <h2>
+                <span lang="en">A second stroke changed the problem</span>
+                <span lang="zh-Hant">有了反手，才能檢查下一拍</span>
+              </h2>
+              <p>
+                <span lang="en">The first policy I trained by imitation reached most backhands but sent the ball the wrong way. Six aim settings still produced rallies of zero or one stroke. I kept the forehand footwork, scripted a backhand arm path with inverse kinematics, and trained one network to imitate both. I discarded falls and joint-limit poses before fine-tuning with reinforcement learning.</span>
+                <span lang="zh-Hant">第一版模仿策略接得到多數反手球，回球方向卻不對。試過六種瞄準設定，對打仍只維持零到一拍。我保留正手步法，以逆運動學產生反手手臂軌跡，排除跌倒和關節到極限的姿勢，再讓同一個網路模仿兩種動作，最後用強化學習微調。</span>
+              </p>
+              <figure class="film">
+                <video aria-describedby="note-mixed" controls height="758" playsinline poster="../assets/images/projects/g1-pingpong/mixed.webp" preload="none" width="1280">
+                  <source src="../assets/videos/g1/mixed.mp4" type="video/mp4"/>
+                </video>
+                <figcaption id="note-mixed">
+                  <span lang="en">A selected 17-stroke exchange. Both robots use the same policy. This early test gave the planner the true ball state.</span>
+                  <span lang="zh-Hant">挑選的 17 拍對打。兩台機器人共用同一策略。這個早期測試讓規劃器直接讀取真實模擬球況。</span>
+                </figcaption>
+              </figure>
+              <p>
+                <span lang="en">On a fresh set of 200 single balls the network returned 92/95 forehands and 100/105 backhands. Longer exchanges exposed a different failure. The torso leaned toward a wide shot before the feet had moved, leaving little room to recover.</span>
+                <span lang="zh-Hant">在一組全新的 200 顆單球中，正手回了 92/95，反手回了 100/105。連續對打揭露了另一個問題。接大角度球時，軀幹先傾斜，腳還沒跟上，打完就很難回穩。</span>
+              </p>
+              <h3>
+                <span lang="en">Footwork before another swing</span>
+                <span lang="zh-Hant">下一拍之前，先找回重心</span>
+              </h3>
+              <p>
+                <span lang="en">I let the policy practice longer lateral moves and lift the racket faster under a falling ball. Then I penalized late placement of the leading foot and rewarded keeping the center of mass between the feet.</span>
+                <span lang="zh-Hant">我讓策略練習更長的橫移，接下落球時加快向上揮拍。接著我對前導腳太晚就位加上懲罰，並鼓勵重心留在兩腳之間。</span>
+              </p>
+              <figure class="film">
+                <video aria-describedby="note-footwork" controls height="720" playsinline poster="../assets/images/projects/g1-pingpong/footwork.webp" preload="none" width="1280">
+                  <source src="../assets/videos/g1/footwork.mp4" type="video/mp4"/>
+                </video>
+                <figcaption id="note-footwork">
+                  <span lang="en">Before and after at 0.3×. Compare the orange center of mass with the green midpoint between the feet.</span>
+                  <span lang="zh-Hant">以 0.3 倍速比較改動前後。橘點是重心，綠線代表雙腳中點。</span>
+                </figcaption>
+              </figure>
+              <div class="table-scroll" tabindex="0">
+                <table>
+                  <caption><span lang="en">Two paired tests · 96 rallies per version, capped at 40 strokes</span><span lang="zh-Hant">兩次配對測試 · 每版各 96 回合，最多 40 拍</span></caption>
+                  <thead>
+                    <tr><th scope="col"><span lang="en">Change</span><span lang="zh-Hant">改動</span></th><th scope="col"><span lang="en">Measure</span><span lang="zh-Hant">指標</span></th><th scope="col"><span lang="en">Before</span><span lang="zh-Hant">改動前</span></th><th scope="col"><span lang="en">After</span><span lang="zh-Hant">改動後</span></th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><th scope="row"><span lang="en">Longer steps and lift</span><span lang="zh-Hant">加長步幅、加快上提</span></th><td><span lang="en">Median strokes</span><span lang="zh-Hant">拍數中位數</span></td><td>13</td><td>36</td></tr>
+                    <tr><th scope="row"><span lang="en">Footwork rewards</span><span lang="zh-Hant">步法獎勵</span></th><td><span lang="en">Reached 40 strokes</span><span lang="zh-Hant">達到 40 拍</span></td><td>42/96</td><td>77/96</td></tr>
+                    <tr><th scope="row"><span lang="en">Footwork rewards</span><span lang="zh-Hant">步法獎勵</span></th><td><span lang="en">First step on 25–40 cm moves</span><span lang="zh-Hant">橫移 25–40 公分時的第一步</span></td><td>3.8 cm</td><td>9.4 cm</td></tr>
+                    <tr><th scope="row"><span lang="en">Footwork rewards</span><span lang="zh-Hant">步法獎勵</span></th><td><span lang="en">Foot lag on those moves</span><span lang="zh-Hant">相同橫移下腳落後身體的時間</span></td><td>40 ms</td><td>40 ms</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>
+                <span lang="en">The first step got longer. It still began 40 ms after the torso on mid-range moves. I used the policy as a starting point for delay training and kept that missed timing goal in the results.</span>
+                <span lang="zh-Hant">第一步確實跨得更遠，但中距離移動時，腳仍比軀幹晚動 40 毫秒。我用這個策略繼續做延遲訓練，也保留了這項未達標的結果。</span>
+              </p>
+            </section>
+            <section class="project-section" id="timing">
+              <h2>
+                <span lang="en">What happens in 20 milliseconds?</span>
+                <span lang="zh-Hant">20 毫秒會改變什麼？</span>
+              </h2>
+              <p>
+                <span lang="en">One control tick of motor delay cut per-stroke success to 39.6%. Predicting further ahead helped in isolation but lost ground when physical errors changed too. I randomized motor delay from 0 to 30 ms during training, along with friction, mass, motor gains and joint offsets.</span>
+                <span lang="zh-Hant">馬達慢一個控制週期，每拍成功率就降到 39.6%。單純往前預測能補償部分延遲，但遇到其他物理誤差，效果就變差。我在訓練時隨機加入 0 到 30 毫秒的延遲，並改變摩擦力、質量、馬達增益和關節零點。</span>
+              </p>
+              <figure class="film">
+                <video aria-describedby="note-delay" controls height="720" playsinline poster="../assets/images/projects/g1-pingpong/delay.webp" preload="none" width="1280">
+                  <source src="../assets/videos/g1/delay.mp4" type="video/mp4"/>
+                </video>
+                <figcaption id="note-delay">
+                  <span lang="en">Same opening ball with 20 ms motor delay. The clip stops at 20 strokes. The evaluation allowed 40.</span>
+                  <span lang="zh-Hant">同一顆開局球，馬達延遲 20 毫秒。影片剪到 20 拍，正式評估上限是 40 拍。</span>
+                </figcaption>
+              </figure>
+              <div class="table-scroll" tabindex="0">
+                <table>
+                  <caption><span lang="en">Success per stroke · 96 fresh rallies per condition</span><span lang="zh-Hant">每拍成功率 · 每種條件各 96 個新回合</span></caption>
+                  <thead>
+                    <tr><th scope="col"><span lang="en">Motor delay</span><span lang="zh-Hant">馬達延遲</span></th><th scope="col"><span lang="en">Before training with delay</span><span lang="zh-Hant">延遲訓練前</span></th><th scope="col"><span lang="en">After</span><span lang="zh-Hant">訓練後</span></th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><th scope="row">0 ms</th><td>99.3%</td><td>98.6%</td></tr>
+                    <tr><th scope="row">10 ms</th><td>78.9%</td><td>99.5%</td></tr>
+                    <tr><th scope="row">20 ms</th><td>39.6%</td><td>98.1%</td></tr>
+                    <tr><th scope="row"><span lang="en">20 ms + physical errors</span><span lang="zh-Hant">20 毫秒及物理誤差</span></th><td>45.5%</td><td>94.5%</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <h3>
+                <span lang="en">The ball keeps moving while the planner runs</span>
+                <span lang="zh-Hant">規劃器計算時，球還在飛</span>
+              </h3>
+              <p>
+                <span lang="en">I timed the planner separately from the network. Its Python implementation took longer than the entire 20 ms control budget on a typical call. I moved the flight and racket calculations into C and compared the outputs on 2,000 random balls. The largest racket-speed discrepancy was 0.002 mm/s.</span>
+                <span lang="zh-Hant">我分開量測規劃器和神經網路的耗時。原本的 Python 規劃器光是一次典型運算就超過 20 毫秒的控制預算。我把球路和球拍計算改寫成 C，並用 2,000 顆隨機球比對輸出，球拍速度的最大差異為 0.002 毫米／秒。</span>
+              </p>
+              <div class="table-scroll" tabindex="0">
+                <table>
+                  <caption><span lang="en">Local Mac benchmark · 275 plans per implementation</span><span lang="zh-Hant">本機 Mac 測速 · 每種實作各 275 次規劃</span></caption>
+                  <thead>
+                    <tr><th scope="col"><span lang="en">Implementation</span><span lang="zh-Hant">實作</span></th><th scope="col"><span lang="en">Median</span><span lang="zh-Hant">中位數</span></th><th scope="col"><span lang="en">90th percentile</span><span lang="zh-Hant">第 90 百分位</span></th><th scope="col"><span lang="en">Slowest</span><span lang="zh-Hant">最慢</span></th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><th scope="row">Python</th><td>30.32 ms</td><td>45.59 ms</td><td>428.56 ms</td></tr>
+                    <tr><th scope="row">C</th><td>0.40 ms</td><td>0.52 ms</td><td>1.85 ms</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <figure class="film">
+                <video aria-describedby="note-planner" controls height="720" playsinline poster="../assets/images/projects/g1-pingpong/planner.webp" preload="none" width="1280">
+                  <source src="../assets/videos/g1/planner.mp4" type="video/mp4"/>
+                </video>
+                <figcaption id="note-planner">
+                  <span lang="en">One incoming ball at 0.4× speed. The simulated first plan takes 230 ms on the left and 10 ms on the right.</span>
+                  <span lang="zh-Hant">同一顆來球，0.4 倍速。模擬首次規劃耗時左邊為 230 毫秒，右邊為 10 毫秒。</span>
+                </figcaption>
+              </figure>
+              <p>
+                <span lang="en">In a separate replay of 303 feeds, a 230 ms first plan with 30 ms updates returned 205 balls. A 10 ms first plan with 2 ms updates returned 248. Those budgets were simulation inputs. Timing on the G1 computer remains unmeasured.</span>
+                <span lang="zh-Hant">另一組 303 顆來球的重播中，首次規劃 230 毫秒、後續更新 30 毫秒時回了 205 球。改成首次 10 毫秒、更新 2 毫秒時回了 248 球。這些時間是輸入模擬的設定值，仍需在 G1 電腦上實測。</span>
+              </p>
+            </section>
+            <section class="project-section" id="balance">
+              <h2>
+                <span lang="en">Why the robot fell after the rally</span>
+                <span lang="zh-Hant">為什麼對打結束後才跌倒？</span>
+              </h2>
+              <p>
+                <span lang="en">I used to stop the simulation 0.8 seconds after the final ball. When I kept it running, the G1 often fell two to four seconds after its last hit. The controller was still asking it to chase the previous shot, and the clock had advanced past every value the policy had seen in training.</span>
+                <span lang="zh-Hant">我原本在最後一球後 0.8 秒就結束模擬。延長觀察後才發現，G1 常在擊球後 2 到 4 秒跌倒。控制器仍在給上一拍的目標，計時器也超過了策略在訓練時見過的範圍。</span>
+              </p>
+              <figure class="film">
+                <video aria-describedby="note-balance" controls height="720" playsinline poster="../assets/images/projects/g1-pingpong/balance.webp" preload="none" width="1280">
+                  <source src="../assets/videos/g1/balance.mp4" type="video/mp4"/>
+                </video>
+                <figcaption id="note-balance">
+                  <span lang="en">Both sides complete four strokes. Watch the blue G1 after the ball disappears. On the left it falls. On the right it steps back and waits.</span>
+                  <span lang="zh-Hant">兩邊都打完四拍。球消失後，注意藍色 G1。左邊的機器人跌倒，右邊的退回原位等待。</span>
+                </figcaption>
+              </figure>
+              <p>
+                <span lang="en">I changed the controller without retraining the policy. If no new shot arrives, the robot starts moving back 0.3 seconds after impact. At 0.8 seconds the controller switches to a waiting target and holds the policy clock at 0.83 seconds.</span>
+                <span lang="zh-Hant">我沿用原本的策略，只改了控制器。若沒有下一球，機器人在擊球後 0.3 秒開始走回預備位置。到 0.8 秒時，控制器改給待機目標，並把策略的計時輸入固定在 0.83 秒。</span>
+              </p>
+              <div class="table-scroll" tabindex="0">
+                <table>
+                  <caption><span lang="en">Falls while waiting · separate simulation runs</span><span lang="zh-Hant">等待時跌倒次數 · 各組獨立測試</span></caption>
+                  <thead>
+                    <tr><th scope="col"><span lang="en">Controller</span><span lang="zh-Hant">控制器</span></th><th scope="col"><span lang="en">Test</span><span lang="zh-Hant">測試條件</span></th><th scope="col"><span lang="en">Falls</span><span lang="zh-Hant">跌倒次數</span></th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><th scope="row"><span lang="en">Original</span><span lang="zh-Hant">原版</span></th><td><span lang="en">No next ball</span><span lang="zh-Hant">無下一球</span></td><td>33/40</td></tr>
+                    <tr><th scope="row"><span lang="en">With waiting target</span><span lang="zh-Hant">加入待機目標</span></th><td><span lang="en">6 s wait</span><span lang="zh-Hant">等待 6 秒</span></td><td>0/64</td></tr>
+                    <tr><th scope="row"><span lang="en">With waiting target</span><span lang="zh-Hant">加入待機目標</span></th><td><span lang="en">30 s wait</span><span lang="zh-Hant">等待 30 秒</span></td><td>0/48</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>
+                <span lang="en">I also tested pushes. A later policy trained for wider shots stayed up in all 96 unassisted 30-second waits, yet fell in all 12 trials with a straight backward push of 1.0 m/s. Testing the same push in just one direction would have missed that weakness.</span>
+                <span lang="zh-Hant">我也測了外力干擾。後來為了接大角度球而訓練的版本，在 96 次無推力的 30 秒等待測試中都站穩了。但以每秒 1 公尺的速度向正後方推時，12 次全都跌倒。如果只沿著原本的移動方向推，就看不到這個弱點。</span>
+              </p>
+            </section>
+            <section class="project-section" id="regular">
+              <h2>
+                <span lang="en">Which part improved the return rate?</span>
+                <span lang="zh-Hant">回球率的提升來自哪裡？</span>
+              </h2>
+              <p>
+                <span lang="en">I separated changes to the controller from changes to the learned motion. First I replayed the same 2,048 regular feeds with a fixed network and updated rules. Then I held the rules fixed and substituted a network made by averaging the weights of nine checkpoints across training stages 24–26. I call that reference P25.</span>
+                <span lang="zh-Hant">我把控制規則和動作策略的影響拆開量。先固定網路，用新舊規則重播相同的 2,048 顆一般球，再固定新規則，換上第 24 至 26 階段共九份訓練存檔的平均權重。這個基準版簡稱 P25。</span>
+              </p>
+              <div class="table-scroll" tabindex="0">
+                <table>
+                  <caption><span lang="en">December 26 · regular feeds only, matched physics steps</span><span lang="zh-Hant">12 月 26 日 · 僅一般球，物理步長一致</span></caption>
+                  <thead>
+                    <tr><th scope="col"><span lang="en">System</span><span lang="zh-Hant">系統</span></th><th scope="col"><span lang="en">Returns</span><span lang="zh-Hant">回球率</span></th><th scope="col"><span lang="en">Outer columns</span><span lang="zh-Hant">左右兩側</span></th><th scope="col"><span lang="en">Cells ≥95%</span><span lang="zh-Hant">達 95% 的格數</span></th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><th scope="row"><span lang="en">P21 · original rules</span><span lang="zh-Hant">P21 · 原規則</span></th><td>84.8%</td><td>67.4%</td><td>4/32</td></tr>
+                    <tr><th scope="row"><span lang="en">P21 · revised rules</span><span lang="zh-Hant">P21 · 新規則</span></th><td>88.4%</td><td>70.9%</td><td>15/32</td></tr>
+                    <tr><th scope="row"><span lang="en">P25 · revised rules</span><span lang="zh-Hant">P25 · 新規則</span></th><td>95.8%</td><td>91.0%</td><td>22/32</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>
+                <span lang="en">P25 returned 1,962 of 2,048 feeds. The outer columns improved most, but the map still fell two cells short of the 24-cell goal. We later found a drag mismatch that shifted bounces 2–10 cm toward the net. Regrouping by measured bounce changed the final tally from 22 to 21 cells. The total stayed the same.</span>
+                <span lang="zh-Hant">P25 回了 2,048 球中的 1,962 球。最外側兩欄進步最多，但離 24 格的目標還差兩格。後來發現空氣阻力設定不一致，讓落點往球網偏了 2 到 10 公分。依實測落點重新分組後，達標格數從 22 變成 21，總回球數不變。</span>
+              </p>
+              <p>
+                <span lang="en"><strong>95.8% applies only to this earlier regular-ball test.</strong> The next test used fresh trajectories, measured bounces, no calibrated corrections, a safety cutoff and twice as many depth bands.</span>
+                <span lang="zh-Hant"><strong>95.8% 只適用於這次較早的一般球測試。</strong>下一次改用全新的球路、實測落點，移除校正補償，加入安全停分規則，並將深度區間增加一倍。</span>
+              </p>
+            </section>
+            <section class="project-section" id="part-4">
+              <h2>
+                <span lang="en">Where the extra 50 returns came from</span>
+                <span lang="zh-Hant">多回的 50 球來自哪裡？</span>
+              </h2>
+              <p>
+                <span lang="en">Short balls bounce closer to the net and can bounce twice before crossing the end line. Waiting for the ball to come to the robot often leaves no time to hit. I added short targets in P29, then fine-tuned P31 for 150 updates across 16,384 simulated environments. I increased the rewards for a legal landing and returning to the ready position, and the penalties for missing the target and leaning too far forward.</span>
+                <span lang="zh-Hant">短球落點靠近球網，可能還沒飛出桌緣就彈第二次。等球靠近機器人往往已經太晚。我在 P29 加入短球訓練目標，再用 16,384 個模擬環境微調 P31 共 150 次更新。我提高合法落點和回到預備位置的獎勵，並加重未達目標與過度前傾的懲罰。</span>
+              </p>
+              <p>
+                <span lang="en">I paired P31 with a planner that can prepare early, back out of an infeasible stroke and try a compact block. The baseline used P25 with its standard planner. This comparison measures the complete systems. It cannot isolate training alone.</span>
+                <span lang="zh-Hant">我讓 P31 搭配能提前準備、取消不可行揮拍並嘗試小幅擋球的規劃器。基準版則是 P25 配標準規劃器。這次比較的是兩套完整系統，無法單獨歸因於訓練。</span>
+              </p>
+              <figure class="film">
+                <video aria-describedby="note-short" controls height="720" playsinline poster="../assets/images/projects/g1-pingpong/short.webp" preload="none" width="1280">
+                  <source src="../assets/videos/g1/short.mp4" type="video/mp4"/>
+                </video>
+                <figcaption id="note-short">
+                  <span lang="en">Half speed, synchronized at launch. Four examples cover both returning, only P31 returning, only P25 returning, and both missing. Across 640 short feeds those groups contained 170, 79, 29 and 362 balls.</span>
+                  <span lang="zh-Hant">以發球時刻同步、半速播放。四種情況分別是兩版都成功、只有 P31 成功、只有 P25 成功、兩版都失敗。在 640 顆短球中，各有 170、79、29、362 球。</span>
+                </figcaption>
+              </figure>
+              <h3>
+                <span lang="en">Explore the bounce locations</span>
+                <span lang="zh-Hant">比較實測落點</span>
+              </h3>
+              <p>
+                <span lang="en">Each square shows counted returns out of 20. The top four rows are short feeds. Read distance from the receiver’s end. Dark green marks at least 19/20. The difference view shows the gain or loss in balls per cell.</span>
+                <span lang="zh-Hant">每格顯示 20 球中計分的回球數。上半部四列是短球，距離從接球端桌緣起算。深綠色代表至少 19/20。切換到差值可看出每格多回或少回幾球。</span>
+              </p>
+              <div class="choices" data-switch="map" hidden>
+                <button aria-pressed="true" data-show="p31" type="button">P31</button>
+                <button aria-pressed="false" data-show="p25" type="button">P25</button>
+                <button aria-pressed="false" data-show="delta" type="button"><span lang="en">Difference</span><span lang="zh-Hant">差值</span></button>
+              </div>
+              <div class="court" data-group="map" data-panel="p31">
+                <table>
+                  <caption><span lang="en">P31 · recovery planner</span><span lang="zh-Hant">P31 · 含回穩規劃器</span></caption>
+                  <thead>
+                    <tr><th scope="col">cm</th><th colspan="8" scope="colgroup"><span lang="en">Net</span><span lang="zh-Hant">球網</span></th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><th scope="row">110–125</th><td class="zero">0</td><td class="zero">0</td><td class="zero">0</td><td class="zero">0</td><td class="zero">0</td><td class="zero">0</td><td class="zero">0</td><td class="zero">0</td></tr>
+                    <tr><th scope="row">95–110</th><td class="zero">0</td><td class="low">2</td><td class="low">4</td><td class="low">2</td><td class="low">2</td><td class="low">4</td><td class="low">3</td><td class="low">1</td></tr>
+                    <tr><th scope="row">80–95</th><td class="low">9</td><td class="mid">12</td><td class="good">16</td><td class="mid">14</td><td class="mid">13</td><td class="mid">13</td><td class="mid">14</td><td class="mid">12</td></tr>
+                    <tr><th scope="row">65–80</th><td class="mid">13</td><td class="mid">13</td><td class="good">16</td><td class="good">17</td><td class="high">19</td><td class="good">18</td><td class="good">18</td><td class="mid">14</td></tr>
+                    <tr><th scope="row">50–65</th><td class="good">16</td><td class="good">18</td><td class="high">19</td><td class="high">20</td><td class="high">20</td><td class="high">20</td><td class="high">19</td><td class="good">16</td></tr>
+                    <tr><th scope="row">35–50</th><td class="good">17</td><td class="high">19</td><td class="good">17</td><td class="high">19</td><td class="high">19</td><td class="good">18</td><td class="high">19</td><td class="mid">12</td></tr>
+                    <tr><th scope="row">20–35</th><td class="mid">14</td><td class="good">17</td><td class="good">17</td><td class="high">19</td><td class="good">16</td><td class="high">20</td><td class="good">17</td><td class="good">15</td></tr>
+                    <tr><th scope="row">5–20</th><td class="low">9</td><td class="good">17</td><td class="good">17</td><td class="good">18</td><td class="high">19</td><td class="high">19</td><td class="high">19</td><td class="good">16</td></tr>
+                  </tbody>
+                  <tfoot>
+                    <tr><td></td><td colspan="8"><span lang="en">Receiver · left to right</span><span lang="zh-Hant">接球者視角 · 由左至右</span></td></tr>
+                  </tfoot>
+                </table>
+              </div>
+              <div class="court" data-group="map" data-panel="p25">
+                <table>
+                  <caption><span lang="en">P25 · standard planner</span><span lang="zh-Hant">P25 · 標準規劃器</span></caption>
+                  <thead>
+                    <tr><th scope="col">cm</th><th colspan="8" scope="colgroup"><span lang="en">Net</span><span lang="zh-Hant">球網</span></th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><th scope="row">110–125</th><td class="zero">0</td><td class="zero">0</td><td class="zero">0</td><td class="zero">0</td><td class="zero">0</td><td class="zero">0</td><td class="zero">0</td><td class="zero">0</td></tr>
+                    <tr><th scope="row">95–110</th><td class="zero">0</td><td class="low">1</td><td class="zero">0</td><td class="low">1</td><td class="low">1</td><td class="low">1</td><td class="low">2</td><td class="zero">0</td></tr>
+                    <tr><th scope="row">80–95</th><td class="low">4</td><td class="low">6</td><td class="low">8</td><td class="mid">10</td><td class="mid">11</td><td class="mid">11</td><td class="low">9</td><td class="low">9</td></tr>
+                    <tr><th scope="row">65–80</th><td class="mid">12</td><td class="mid">12</td><td class="good">18</td><td class="good">17</td><td class="good">18</td><td class="good">16</td><td class="good">16</td><td class="good">16</td></tr>
+                    <tr><th scope="row">50–65</th><td class="good">16</td><td class="good">18</td><td class="good">17</td><td class="good">17</td><td class="high">20</td><td class="good">17</td><td class="good">17</td><td class="good">17</td></tr>
+                    <tr><th scope="row">35–50</th><td class="good">16</td><td class="high">20</td><td class="high">19</td><td class="high">19</td><td class="high">19</td><td class="good">18</td><td class="good">17</td><td class="mid">11</td></tr>
+                    <tr><th scope="row">20–35</th><td class="good">18</td><td class="high">19</td><td class="good">18</td><td class="high">20</td><td class="high">19</td><td class="good">16</td><td class="good">18</td><td class="good">15</td></tr>
+                    <tr><th scope="row">5–20</th><td class="good">15</td><td class="good">16</td><td class="good">17</td><td class="good">18</td><td class="good">17</td><td class="good">18</td><td class="high">19</td><td class="good">18</td></tr>
+                  </tbody>
+                  <tfoot>
+                    <tr><td></td><td colspan="8"><span lang="en">Receiver · left to right</span><span lang="zh-Hant">接球者視角 · 由左至右</span></td></tr>
+                  </tfoot>
+                </table>
+              </div>
+              <div class="court" data-group="map" data-panel="delta">
+                <table>
+                  <caption><span lang="en">Change · P31 minus P25</span><span lang="zh-Hant">回球數變化 · P31 減 P25</span></caption>
+                  <thead>
+                    <tr><th scope="col">cm</th><th colspan="8" scope="colgroup"><span lang="en">Net</span><span lang="zh-Hant">球網</span></th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><th scope="row">110–125</th><td class="flat">0</td><td class="flat">0</td><td class="flat">0</td><td class="flat">0</td><td class="flat">0</td><td class="flat">0</td><td class="flat">0</td><td class="flat">0</td></tr>
+                    <tr><th scope="row">95–110</th><td class="flat">0</td><td class="gain">+1</td><td class="gain">+4</td><td class="gain">+1</td><td class="gain">+1</td><td class="gain">+3</td><td class="gain">+1</td><td class="gain">+1</td></tr>
+                    <tr><th scope="row">80–95</th><td class="gain">+5</td><td class="gain">+6</td><td class="gain">+8</td><td class="gain">+4</td><td class="gain">+2</td><td class="gain">+2</td><td class="gain">+5</td><td class="gain">+3</td></tr>
+                    <tr><th scope="row">65–80</th><td class="gain">+1</td><td class="gain">+1</td><td class="loss">-2</td><td class="flat">0</td><td class="gain">+1</td><td class="gain">+2</td><td class="gain">+2</td><td class="loss">-2</td></tr>
+                    <tr><th scope="row">50–65</th><td class="flat">0</td><td class="flat">0</td><td class="gain">+2</td><td class="gain">+3</td><td class="flat">0</td><td class="gain">+3</td><td class="gain">+2</td><td class="loss">-1</td></tr>
+                    <tr><th scope="row">35–50</th><td class="gain">+1</td><td class="loss">-1</td><td class="loss">-2</td><td class="flat">0</td><td class="flat">0</td><td class="flat">0</td><td class="gain">+2</td><td class="gain">+1</td></tr>
+                    <tr><th scope="row">20–35</th><td class="loss">-4</td><td class="loss">-2</td><td class="loss">-1</td><td class="loss">-1</td><td class="loss">-3</td><td class="gain">+4</td><td class="loss">-1</td><td class="flat">0</td></tr>
+                    <tr><th scope="row">5–20</th><td class="loss">-6</td><td class="gain">+1</td><td class="flat">0</td><td class="flat">0</td><td class="gain">+2</td><td class="gain">+1</td><td class="flat">0</td><td class="loss">-2</td></tr>
+                  </tbody>
+                  <tfoot>
+                    <tr><td></td><td colspan="8"><span lang="en">Receiver · left to right</span><span lang="zh-Hant">接球者視角 · 由左至右</span></td></tr>
+                  </tfoot>
+                </table>
+              </div>
+              <div class="table-scroll" tabindex="0">
+                <table>
+                  <caption><span lang="en">December 30 · 1,280 paired feeds per controller</span><span lang="zh-Hant">12 月 30 日 · 每套控制器各接 1,280 顆配對來球</span></caption>
+                  <thead>
+                    <tr><th scope="col"><span lang="en">Bounce depth</span><span lang="zh-Hant">落點深度</span></th><th scope="col">P25</th><th scope="col">P31</th><th scope="col"><span lang="en">Change</span><span lang="zh-Hant">差值</span></th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><th scope="row">65–80 cm</th><td>125/160</td><td>128/160</td><td>+3</td></tr>
+                    <tr><th scope="row">80–95 cm</th><td>68/160</td><td>103/160</td><td>+35</td></tr>
+                    <tr><th scope="row">95–110 cm</th><td>6/160</td><td>18/160</td><td>+12</td></tr>
+                    <tr><th scope="row">110–125 cm</th><td>0/160</td><td>0/160</td><td>0</td></tr>
+                    <tr><th scope="row"><span lang="en">Short</span><span lang="zh-Hant">短球</span></th><td>199/640</td><td>249/640</td><td>+50</td></tr>
+                    <tr><th scope="row"><span lang="en">Regular</span><span lang="zh-Hant">一般球</span></th><td>559/640</td><td>557/640</td><td>−2</td></tr>
+                    <tr><th scope="row"><span lang="en">Full table</span><span lang="zh-Hant">全桌</span></th><td>758/1,280</td><td>806/1,280</td><td>+48</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>
+                <span lang="en">The 80–95 cm band accounted for 35 of the 50 extra short returns. In the row nearest the net, P31 started 31 swings, made two contacts and scored zero. Only one of 32 short cells reached 19/20, against a target of 17. Across the full table P31 reached 15 of 64 cells, below the goal of 33.</span>
+                <span lang="zh-Hant">多回的 50 顆短球中，有 35 顆來自 80–95 公分區間。最靠近球網的一列，P31 啟動了 31 次揮拍，只碰到兩球，沒有得分。32 格短球中只有 1 格達到 19/20，目標是 17 格。全桌 64 格中有 15 格達標，低於 33 格的目標。</span>
+              </p>
+              <details>
+                <summary><span lang="en">Test conditions, scoring and uncertainty</span><span lang="zh-Hant">測試條件、計分與不確定性</span></summary>
+                <p>
+                  <span lang="en">I fixed the controllers before drawing the test set. Each played 64 series of 20 feeds with simulated stereo sensing, position errors, motor delay and randomized dynamics. Only the receiving robot moved. There were no external pushes. Both robots were monitored through six seconds after the final feed. Only legal landings before the first safety stop earned credit. All later feeds stayed in the denominator.</span>
+                  <span lang="zh-Hant">我先固定控制器，再產生測試集。每版各打 64 組、每組 20 球，加入雙目視覺、定位誤差、馬達延遲和隨機化動力學。只有接球方移動，沒有外加推力。最後一球後繼續觀察兩台機器人六秒。只有在首次安全停止前合法落地才計分，之後的球仍列入分母。</span>
+                </p>
+                <div class="table-scroll" tabindex="0">
+                  <table>
+                    <caption><span lang="en">Short feeds · stages of a return</span><span lang="zh-Hant">短球 · 回擊各階段</span></caption>
+                    <thead>
+                      <tr><th scope="col"><span lang="en">Stage</span><span lang="zh-Hant">階段</span></th><th scope="col">P25</th><th scope="col">P31</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><th scope="row"><span lang="en">Swing started</span><span lang="zh-Hant">啟動揮拍</span></th><td>323</td><td>422</td></tr>
+                      <tr><th scope="row"><span lang="en">Contact</span><span lang="zh-Hant">碰球</span></th><td>222</td><td>304</td></tr>
+                      <tr><th scope="row"><span lang="en">Legal landing</span><span lang="zh-Hant">合法落點</span></th><td>208</td><td>257</td></tr>
+                      <tr><th scope="row"><span lang="en">Counted</span><span lang="zh-Hant">計分</span></th><td>199</td><td>249</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p>
+                  <span lang="en">Resampling complete paired series gave a 95% interval of +3.84 to +11.66 percentage points for the short-ball gain of 7.81 points. The full-table gain of 3.75 points had an interval of −0.23 to +7.89. It includes zero, so the evidence for an overall improvement is weaker.</span>
+                  <span lang="zh-Hant">以整組配對球序重抽樣，短球提升 7.81 個百分點，95% 區間為 +3.84 至 +11.66。全桌提升 3.75 個百分點，區間為 −0.23 至 +7.89，涵蓋零，因此全桌改善的證據較弱。</span>
+                </p>
+              </details>
+              <a download href="../assets/data/g1/feeds.csv"><span lang="en">Download paired results for all 1,280 feeds (CSV)</span><span lang="zh-Hant">下載 1,280 顆配對來球的逐球結果（CSV）</span></a>
+            </section>
+            <section class="project-section" id="part-5">
+              <h2>
+                <span lang="en">Does it hold up against another G1?</span>
+                <span lang="zh-Hant">換邊之後，還能贏嗎？</span>
+              </h2>
+              <p>
+                <span lang="en">A ball machine never has to return my shot. To test the next exchange, I matched four policies in six pairings. Each pair played eight openings from both sides. Both robots used the same recovery planner, including P25. A mistake lost the rally, a safety stop overrode the score, and ties at 40 strokes or timeout earned half a point.</span>
+                <span lang="zh-Hant">發球機不需要接我的回球。為了測下一拍，我讓四種策略兩兩對打，共六種配對。每對用八種開局，交換場地再打一次。這裡連 P25 都使用相同的回穩規劃器。先失誤就輸，安全停止優先決定勝負。打滿 40 拍或超時則各得半分。</span>
+              </p>
+              <figure class="film">
+                <video aria-describedby="note-rally" controls height="720" playsinline poster="../assets/images/projects/g1-pingpong/rally.webp" preload="none" width="1280">
+                  <source src="../assets/videos/g1/rally.mp4" type="video/mp4"/>
+                </video>
+                <figcaption id="note-rally">
+                  <span lang="en">P25 vs. P31, then sides reversed. I selected the opening with the most strokes across both orientations. The rallies lasted 15 and 38 strokes. P31 won both.</span>
+                  <span lang="zh-Hant">P25 與 P31 交換場地對打。我選出兩個方向合計拍數最多的開局。兩回合分別打了 15 拍與 38 拍，都由 P31 獲勝。</span>
+                </figcaption>
+              </figure>
+              <div class="table-scroll" tabindex="0">
+                <table>
+                  <caption><span lang="en">All 96 rallies · 48 appearances per policy</span><span lang="zh-Hant">全部 96 回合 · 每種策略各出賽 48 回合</span></caption>
+                  <thead>
+                    <tr><th scope="col"><span lang="en">Policy</span><span lang="zh-Hant">策略</span></th><th scope="col"><span lang="en">Wins</span><span lang="zh-Hant">勝</span></th><th scope="col"><span lang="en">Losses</span><span lang="zh-Hant">負</span></th><th scope="col"><span lang="en">Draws</span><span lang="zh-Hant">和</span></th><th scope="col"><span lang="en">Points</span><span lang="zh-Hant">積分</span></th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><th scope="row"><span lang="en">P31</span><span lang="zh-Hant">P31</span></th><td>28</td><td>20</td><td>0</td><td>28</td></tr>
+                    <tr><th scope="row"><span lang="en">P25</span><span lang="zh-Hant">P25</span></th><td>25</td><td>23</td><td>0</td><td>25</td></tr>
+                    <tr><th scope="row"><span lang="en">P29 · final</span><span lang="zh-Hant">P29 · 最後存檔</span></th><td>22</td><td>23</td><td>3</td><td>23.5</td></tr>
+                    <tr><th scope="row"><span lang="en">P29 · five-checkpoint mean</span><span lang="zh-Hant">P29 · 五份存檔平均</span></th><td>18</td><td>27</td><td>3</td><td>19.5</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>
+                <span lang="en">Head to head, P31 beat P25 by 9 rallies to 7. One P25 wrist stop reversed the result of a rally. Ignoring that stop would have made the series 8–8. The selected film makes the difference look larger than the complete schedule suggests.</span>
+                <span lang="zh-Hant">直接對戰時，P31 以 9 比 7 勝過 P25。其中一回合因 P25 手腕超限而逆轉勝負，若忽略這次停止就會是 8 比 8。精選影片呈現的差距比完整賽程更大。</span>
+              </p>
+              <a download href="../assets/data/g1/rallies.csv"><span lang="en">Download all 96 match results (CSV)</span><span lang="zh-Hant">下載全部 96 回合結果（CSV）</span></a>
+            </section>
+            <section class="project-section" id="part-6">
+              <h2>
+                <span lang="en">Why I kept the older controller</span>
+                <span lang="zh-Hant">為什麼保留舊版</span>
+              </h2>
+              <p>
+                <span lang="en">In one P31 sequence the racket hit the ball at 6.785 s. Requested wrist torque crossed its limit at 6.870 s, before the ball landed at 7.341 s. That shot and the next 13 legal returns received no credit. The limit applies to requested effort. The simulated motor still clips its output.</span>
+                <span lang="zh-Hant">一組 P31 測試中，球拍在 6.785 秒擊球，手腕要求扭矩在 6.870 秒超限，球直到 7.341 秒才落地。這一球和接下來 13 次合法回球都沒有計分。超限的是扭矩需求，模擬馬達的實際輸出仍受到限制。</span>
+              </p>
+              <figure class="film">
+                <video aria-describedby="note-wrist" controls height="720" playsinline poster="../assets/images/projects/g1-pingpong/wrist.webp" preload="none" width="1280">
+                  <source src="../assets/videos/g1/wrist.mp4" type="video/mp4"/>
+                </video>
+                <figcaption id="note-wrist">
+                  <span lang="en">Slow replay of both P31 wrist stops in the table test. Compare the contact, limit crossing and landing markers.</span>
+                  <span lang="zh-Hant">慢動作重播全桌測試中 P31 兩次手腕超限。比較擊球、越過限制與落地的時刻。</span>
+                </figcaption>
+              </figure>
+              <div class="table-scroll" tabindex="0">
+                <table>
+                  <caption><span lang="en">Full-table test · 64 series per controller</span><span lang="zh-Hant">全桌測試 · 每版 64 組</span></caption>
+                  <thead>
+                    <tr><th scope="col"><span lang="en">Measure</span><span lang="zh-Hant">指標</span></th><th scope="col">P25</th><th scope="col">P31</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><th scope="row"><span lang="en">Legal landings → counted</span><span lang="zh-Hant">合法落點 → 計分</span></th><td>791 → 758</td><td>824 → 806</td></tr>
+                    <tr><th scope="row"><span lang="en">Wrist stops</span><span lang="zh-Hant">手腕超限停止</span></th><td>4</td><td>2</td></tr>
+                    <tr><th scope="row"><span lang="en">Table touches</span><span lang="zh-Hant">碰桌</span></th><td>1</td><td>0</td></tr>
+                    <tr><th scope="row"><span lang="en">Falls</span><span lang="zh-Hant">跌倒</span></th><td>0</td><td>0</td></tr>
+                    <tr><th scope="row"><span lang="en">Unsettled endings</span><span lang="zh-Hant">結束時未站穩</span></th><td>0</td><td>1</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>
+                <span lang="en">P31 still exceeded the torque limit and finished one series moving at 0.221 m/s, above the 0.20 m/s balance threshold. I kept P25 as the simulation reference so future changes have a stable comparison. Both versions failed safety checks. Neither is cleared for hardware.</span>
+                <span lang="zh-Hant">P31 仍有扭矩超限，而且一組結束時移動速度達 0.221 公尺／秒，超過 0.20 的回穩門檻。我保留 P25 作為模擬基準，方便後續做一致的比較。兩個版本都有安全檢查未通過，都不能直接上機。</span>
+              </p>
+              <h3>
+                <span lang="en">A follow-up that failed</span>
+                <span lang="zh-Hant">沒有通過的後續實驗</span>
+              </h3>
+              <p>
+                <span lang="en">I tried sharing wrist motion with the shoulder and elbow. On 256 fresh feeds, counted returns moved from 162 to 164, while short returns fell from 53 to 50 out of 128. I then tested P32, which rewarded earlier preparation, centered contact and recovery while penalizing peak joint demand.</span>
+                <span lang="zh-Hant">我試著讓肩膀與手肘分擔手腕動作。在 256 顆新球上，計分回球從 162 增至 164，但其中 128 顆短球從 53 降到 50。接著我測試 P32，獎勵提前準備、拍面中心擊球與回穩，同時懲罰關節扭矩需求的峰值。</span>
+              </p>
+              <figure class="film">
+                <video aria-describedby="note-reach" controls height="720" playsinline poster="../assets/images/projects/g1-pingpong/reach.webp" preload="none" width="1280">
+                  <source src="../assets/videos/g1/reach.mp4" type="video/mp4"/>
+                </video>
+                <figcaption id="note-reach">
+                  <span lang="en">P31 and P32 at half speed, aligned at launch. The film shows one example per outcome in the 80–95 cm band.</span>
+                  <span lang="zh-Hant">以發球時刻對齊，半速比較 P31 和 P32。影片呈現 80–95 公分區間內各種結果的第一個例子。</span>
+                </figcaption>
+              </figure>
+              <div class="table-scroll" tabindex="0">
+                <table>
+                  <caption><span lang="en">Separate development screen · 128 feeds each</span><span lang="zh-Hant">獨立列出的開發測試 · 每版 128 球</span></caption>
+                  <thead>
+                    <tr><th scope="col"><span lang="en">Measure</span><span lang="zh-Hant">指標</span></th><th scope="col">P31</th><th scope="col">P32</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><th scope="row"><span lang="en">Early reaches · 80–95 cm</span><span lang="zh-Hant">提前伸拍 · 80–95 公分</span></th><td>8/16</td><td>5/16</td></tr>
+                    <tr><th scope="row"><span lang="en">Counted · 80–95 cm</span><span lang="zh-Hant">計分 · 80–95 公分</span></th><td>7/16</td><td>8/16</td></tr>
+                    <tr><th scope="row"><span lang="en">Short returns</span><span lang="zh-Hant">短球回擊</span></th><td>23/64</td><td>22/64</td></tr>
+                    <tr><th scope="row"><span lang="en">All returns</span><span lang="zh-Hant">全部回擊</span></th><td>82/128</td><td>70/128</td></tr>
+                    <tr><th scope="row"><span lang="en">Peak wrist demand / limit</span><span lang="zh-Hant">手腕需求峰值／上限</span></th><td>89.9%</td><td>106.7%</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>
+                <span lang="en">P32 gained one return in the target band but prepared early less often and lost 12 overall. I stopped before the reserved confirmation set. The next question is how to reach a short ball while leaving enough time and torque to get upright again.</span>
+                <span lang="zh-Hant">P32 在目標區多回一球，提前伸拍卻更少，整體還少回 12 球。因此我沒有動用預留的確認測試集。下一個問題是，如何在伸拍接短球的同時，保留足夠的時間和扭矩讓機器人重新站穩。</span>
+              </p>
+            </section>
+            <section class="project-section" id="part-7">
+              <h2>
+                <span lang="en">My role and the team’s work</span>
+                <span lang="zh-Hant">我的工作與團隊的基礎</span>
+              </h2>
+              <p>
+                <span lang="en">I worked on motion references, training tasks and rewards, racket timing and aim, and the evaluation pipeline. I used paired replays to distinguish a planning error from a motion the policy could not execute. The run comparisons here come from our simulation records through December 30, 2026.</span>
+                <span lang="zh-Hant">我負責動作參考、訓練任務與獎勵設計、球拍時序與瞄準，以及評估流程。我用配對重播區分規劃錯誤和策略無法執行的動作。這裡的比較來自團隊截至 2026 年 12 月 30 日的模擬紀錄。</span>
+              </p>
+              <p>
+                <span lang="en">This project builds on HOPE and HITTER. A Triton Droids teammate supplied the initial G1 port, including the robot and racket model, scaled training recipe and simulator alignment. All videos on this page are simulated.</span>
+                <span lang="zh-Hant">專案以 HOPE 和 HITTER 為基礎。Triton Droids 隊友提供初始 G1 移植版本，包括機器人與球拍模型、調整過的訓練設定與模擬器對齊。頁面上的影片全是模擬。</span>
+              </p>
+              <a href="../experience/triton-droids.html"><span lang="en">More about my work at Triton Droids →</span><span lang="zh-Hant">我在 Triton Droids 的其他工作 →</span></a>
+              <div id="part-8">
+                <ul class="tech-stack">
+                  <li>Python</li>
+                  <li>C</li>
+                  <li>PyTorch</li>
+                  <li>PPO</li>
+                  <li>Isaac Lab</li>
+                  <li>MuJoCo</li>
+                  <li>ONNX</li>
+                  <li>Slurm</li>
+                </ul>
+              </div>
+            </section>
+          </div>
+          <nav aria-label="Continue browsing" class="turn-page">
+            <a href="../index.html#work-g1-pingpong">← Back to timeline</a>
+            <a href="../projects/rover-coverage.html"><small>Next project</small>Autonomous Rover Coverage <svg aria-hidden="true" class="icon right" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></a>
+          </nav>
+        </div>
+      </article>
+    </main>
+    <footer class="frame footer">
+      <span>© <span id="year">2026</span> Fong-Yu (Yang) Lin</span>
+      <span id="location-time">San Diego, CA</span>
+      <a href="../qr.html">QR codes</a>
+      <a href="#top">Back to top <svg class="icon up" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21V3m-7 7 7-7 7 7"/></svg></a>
+    </footer>
+  </body>
 </html>

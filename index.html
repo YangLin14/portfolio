@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -17,953 +17,499 @@
     />
     <meta property="og:type" content="website" />
     <title>Fong-Yu (Yang) Lin | Robot Learning Engineer</title>
-    <link rel="icon" type="image/jpeg" href="assets/images/general/logo.webp" />
+    <link rel="icon" type="image/svg+xml" href="assets/seal.svg" />
+    <script>
+      try {
+        if (localStorage.getItem("theme") === "dark") document.documentElement.dataset.theme = "dark";
+      } catch {}
+    </script>
     <link rel="stylesheet" href="style.css" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap"
-      rel="stylesheet"
-    />
+    <script src="script.js" defer></script>
   </head>
-  <body>
-    <a href="#main-content" class="skip-to-content">Skip to main content</a>
+  <body id="top">
+    <a href="#main-content" class="skip">Skip to content</a>
     <header class="site-header">
-      <section class="container">
-        <a href="#" class="logo">Fong-Yu Lin</a>
-        <nav class="main-nav" aria-label="Main navigation">
-          <ul>
-            <li><a href="#about">About</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#experience">Experience</a></li>
-            <li><a href="#honors">Honors</a></li>
-            <li><a href="#contact">Contact</a></li>
-            <li><a href="qr.html">QR Code</a></li>
-          </ul>
-        </nav>
-        <button
-          id="nav-toggle"
-          class="nav-toggle"
-          aria-label="Toggle navigation menu"
-          aria-expanded="false"
-        >
-          <span></span><span></span><span></span>
-        </button>
-        <button
-          id="theme-toggle"
-          class="theme-toggle"
-          aria-label="Switch to light mode"
-        >
-          ☀️
-        </button>
-      </section>
+      <div class="frame bar">
+        <a href="#top" class="identity"><img src="assets/seal.svg" alt="" width="37" height="37" />Yang Lin</a>
+        <nav id="navigation" aria-label="Main"><a href="#about">About</a><a href="#timeline">Timeline</a><a href="#contact">Contact</a></nav>
+        <a class="resume" href="https://drive.google.com/file/d/13CYPZSDyNAobStj0ntCWQ-doar2PrNuI/view?usp=sharing" target="_blank" rel="noopener noreferrer">Résumé <svg class="icon out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <button type="button" id="theme" aria-label="Switch to dark mode"><svg class="icon moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 14a9 9 0 0 1-10.9-10.9A9 9 0 1 0 20.8 14Z"/></svg><svg class="icon sun" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0"/></svg></button>
+        <button type="button" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="navigation"><svg class="icon menu" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></svg><svg class="icon close" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+      </div>
     </header>
-
     <main id="main-content">
-      <section id="hero" class="hero-section">
-        <div class="hero-content">
-          <h1 class="hero-headline">Robot Learning & ML Engineer</h1>
-          <p class="hero-subheadline">
-            M.S. Computer Science student at UC San Diego (B.S. 2026, M.S.
-            June 2027). I build robot learning systems: humanoid motion
-            tracking, motion retargeting, and RL training pipelines. Available
-            for full-time roles starting July 1, 2027.
-          </p>
-          <div class="hero-actions">
-            <a href="#projects" class="cta-button">View My Work</a>
-            <ul class="hero-resource-links" aria-label="Quick links">
-              <li>
-                <a
-                  href="https://www.linkedin.com/in/yang-12a4c/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >LinkedIn</a
-                >
-              </li>
-              <li>
-                <a
-                  href="https://github.com/YangLin14"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >GitHub</a
-                >
-              </li>
-              <li>
-                <a
-                  href="https://drive.google.com/file/d/1By1wH4rwVfgScsldAwCiUWE4dmHUOqd_/view?usp=sharing"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >Resume</a
-                >
-              </li>
-            </ul>
+      <section class="hero" aria-labelledby="name">
+        <img width="2040" height="1360" class="landscape current" fetchpriority="high" src="assets/images/editorial/sunset-on-the-rocks-2040.webp"
+             srcset="assets/images/editorial/sunset-on-the-rocks-1080.webp 1080w, assets/images/editorial/sunset-on-the-rocks-2040.webp 2040w"
+             sizes="100vw" alt="" />
+        <div class="frame intro">
+          <div>
+            <p class="eyebrow">San Diego, California</p>
+            <h1 id="name">Fong-Yu Lin</h1>
+            <p class="profession">Robot Learning &amp; ML Engineer</p>
+            <p class="bio">I’m Yang, a computer science master’s student at UC San Diego. I train humanoid robots to balance and play pingpong in simulation.</p>
+            <div class="socials">
+              <a href="https://github.com/YangLin14" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+              <a href="https://www.linkedin.com/in/yang-12a4c/" target="_blank" rel="noopener noreferrer">LinkedIn <svg class="icon out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+              <a href="mailto:fongyu903@gmail.com" target="_blank" rel="noopener noreferrer">Email <svg class="icon out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+            </div>
+          </div>
+          <div class="hero-foot">
+            <a class="explore" href="#timeline"><svg class="icon down" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg> Explore timeline</a>
+            <div class="slides">
+              <a class="caption" href="https://inkandlight.page/photo/where-the-sun-comes-ashore" aria-live="polite" target="_blank" rel="noopener noreferrer"><svg class="icon camera" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1M16 13a4 4 0 1 1-8 0 4 4 0 0 1 8 0"/></svg> <span>Where the Sun Comes Ashore</span> <svg class="icon out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+              <button type="button" aria-label="Previous photograph"><svg class="icon prev" aria-hidden="true" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+              <button type="button" aria-label="Next photograph"><svg class="icon next" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+            </div>
           </div>
         </div>
       </section>
 
-      <section id="about" class="about-section">
-        <figure class="container about-container">
-          <img
-            src="assets/images/general/profilepic.webp"
-            alt="Fong-Yu (Yang) Lin"
-            class="profile-picture"
-          />
-          <article class="about-text">
-            <h2>About Me</h2>
-            <p>
-              I moved from Taiwan to the US in 2019 and started coding
-              at UCSD in 2022. I enjoy working at the intersection of AI and
-              robotics and love building hands-on projects that solve real-world
-              problems. In summer 2025 I interned at Ubitus in Taipei, where
-              I built an MCP retrieval server for the company LLM and operated
-              a Unitree G1 humanoid in live demos at AI WAVE. Since then my
-              work has moved fully into robot learning: a ping-pong forehand
-              for the Unitree G1 and motion tracking for EngineAI's T800 with
-              Triton Droids, a wearable IMU teleoperation system, and LLM-to-robot
-              goal grounding. In my free time, I enjoy developing personal
-              projects, playing badminton, and exploring the latest in tech.
-              I also love photography, and I share my work at
-              <a href="https://inkandlight.page" target="_blank" rel="noopener noreferrer">inkandlight.page</a>.
-            </p>
-            <h3>My Tech Stack</h3>
-            <ul class="tech-stack">
-              <li>Python</li>
-              <li>PyTorch</li>
-              <li>MuJoCo</li>
-              <li>mjlab</li>
-              <li>IsaacLab</li>
-              <li>C++</li>
-              <li>Docker</li>
-              <li>Linux</li>
-              <li>vLLM</li>
-              <li>React</li>
-            </ul>
-          </article>
-        </figure>
-      </section>
-
-      <section id="projects" class="projects-section">
-        <section class="container">
-          <h2>Featured Projects</h2>
-          <ul class="projects-grid">
-            <!-- CSE 276A Autonomous Rover Coverage -->
-            <li>
-              <article class="project-card">
-                <div class="project-image project-image-placeholder" aria-hidden="true">
-                  <span class="project-image-placeholder-text">UCSD CSE 276A</span>
-                </div>
-                <section class="project-content">
-                  <h3>Autonomous Rover Coverage</h3>
-                  <p>
-                    One coverage controller for simulation and a physical rover.
-                    In a 306-second hardware run, the rover estimated 98.9% coverage
-                    of the planned interior (74.0% of the full arena).
-                  </p>
-                  <ul class="project-tags">
-                    <li class="tech featured">ROS 2</li>
-                    <li class="tech">AprilTag</li>
-                    <li class="tech">EKF</li>
-                  </ul>
-                  <a href="projects/rover-coverage.html" class="project-link"
-                    >Learn More &rarr;</a
-                  >
-                </section>
-              </article>
-            </li>
-            <!-- Unitree G1 Ping-Pong Forehand -->
-            <li>
-              <article class="project-card">
-                <img
-                  src="assets/images/projects/g1-pingpong/forehand_eval.webp"
-                  alt="Unitree G1 humanoid with a racket at a ping-pong table in MuJoCo"
-                  class="project-image"
-                  loading="lazy"
-                />
-                <section class="project-content">
-                  <h3>Unitree G1 Ping-Pong Forehand</h3>
-                  <p>
-                    RL whole-body policy for a cross-court forehand on the
-                    Unitree G1, built on HOPE with Triton Droids. An aim offset
-                    landed more balls in the target zone (42% vs. ~26%) but cost
-                    some legal returns (80% vs. ~86%). Tested on 240 held-out
-                    simulated feeds; hardware testing is pending.
-                  </p>
-                  <ul class="project-tags">
-                    <li class="tech featured">IsaacLab</li>
-                    <li class="tech">MuJoCo</li>
-                    <li class="tech">PPO</li>
-                    <li class="tool">Slurm</li>
-                  </ul>
-                  <a href="projects/g1-pingpong.html" class="project-link"
-                    >Learn More &rarr;</a
-                  >
-                </section>
-              </article>
-            </li>
-            <!-- URKL T800 Multi-Motion Tracking -->
-            <li>
-              <article class="project-card">
-                <img
-                  src="assets/images/projects/urkl-t800/kick_dodge_punch.webp"
-                  alt="EngineAI T800 humanoid tracking a combat motion in the mjlab viewer"
-                  class="project-image"
-                  loading="lazy"
-                />
-                <section class="project-content">
-                  <h3>URKL T800 Multi-Motion Tracking</h3>
-                  <p>
-                    One mjlab policy that chains kick, dodge, and punch on
-                    EngineAI's T800 humanoid, with moves picked live in the
-                    viewer. Built for Triton Droids' URKL entry.
-                  </p>
-                  <ul class="project-tags">
-                    <li class="tech featured">mjlab</li>
-                    <li class="tech">MuJoCo</li>
-                    <li class="tech">PPO</li>
-                    <li class="tool">Holosoma</li>
-                  </ul>
-                  <a href="projects/urkl-t800.html" class="project-link"
-                    >Learn More &rarr;</a
-                  >
-                </section>
-              </article>
-            </li>
-            <!-- Humanoid Robot Teleoperation Project -->
-            <li>
-              <article class="project-card">
-                <img
-                  src="assets/images/projects/teleop/final demo setup.webp"
-                  alt="Humanoid Robot Teleoperation final demo setup"
-                  class="project-image"
-                  loading="lazy"
-                />
-                <section class="project-content">
-                  <h3>Humanoid Robot Teleoperation</h3>
-                  <p>
-                    Wearable IMU teleoperation for a custom 10-DOF humanoid. I
-                    built the live retargeting stage and the motion-data path
-                    into IsaacLab training. 6-person CSE 145 team.
-                  </p>
-                  <ul class="project-tags">
-                    <li class="tech featured">IsaacLab</li>
-                    <li class="tech">MuJoCo</li>
-                    <li class="tool">Holosoma</li>
-                    <li class="language">Python</li>
-                  </ul>
-                  <a href="projects/teleoperation.html" class="project-link"
-                    >Learn More &rarr;</a
-                  >
-                </section>
-              </article>
-            </li>
-            <!-- LLM Spatial Grounding (Talk-to-Robot) -->
-            <li>
-              <article class="project-card">
-                <img
-                  src="assets/images/projects/talk-to-robot/t3_rollout.webp"
-                  alt="FetchPush simulation with a top-down workspace map"
-                  class="project-image"
-                  loading="lazy"
-                />
-                <section class="project-content">
-                  <h3>LLM Spatial Grounding (Talk-to-Robot)</h3>
-                  <p>
-                    How LLMs fail at turning language into robot goals,
-                    measured across five levels of instruction abstraction on a
-                    SAC+HER manipulation policy.
-                  </p>
-                  <ul class="project-tags">
-                    <li class="tech featured">MuJoCo</li>
-                    <li class="tech">SAC+HER</li>
-                    <li class="tech">Gemini</li>
-                    <li class="language">Python</li>
-                  </ul>
-                  <a href="projects/talk-to-robot.html" class="project-link"
-                    >Learn More &rarr;</a
-                  >
-                </section>
-              </article>
-            </li>
-            <!-- More Than Words Project -->
-            <li>
-              <article class="project-card">
-                <img
-                  src="assets/images/projects/deep-talk-card-game/cover.webp"
-                  alt="More Than Words home screen"
-                  class="project-image"
-                  loading="lazy"
-                />
-                <section class="project-content">
-                  <h3>More Than Words: Deep Talk Card Game</h3>
-                  <p>
-                    A Mandarin conversation card game for solo reflection and
-                    live group play, with prompts that range from icebreakers
-                    to personal questions.
-                  </p>
-                  <ul class="project-tags">
-                    <li class="framework">Next.js</li>
-                    <li class="language">TypeScript</li>
-                    <li class="database">Supabase</li>
-                  </ul>
-                  <a href="projects/deep-talk-card-game.html" class="project-link"
-                    >Learn More &rarr;</a
-                  >
-                </section>
-              </article>
-            </li>
-            <!-- Ink & Light Project -->
-            <li>
-              <article class="project-card">
-                <img
-                  src="assets/images/projects/ink-and-light/cover.webp"
-                  alt="Ink &amp; Light photography portfolio home page"
-                  class="project-image"
-                  loading="lazy"
-                />
-                <section class="project-content">
-                  <h3>Ink &amp; Light: Photography Portfolio</h3>
-                  <p>
-                    My bilingual photography gallery: 418 photographs in 14
-                    collections, with link previews for every photo and a local
-                    Studio app that publishes new work in one click.
-                  </p>
-                  <ul class="project-tags">
-                    <li class="language featured">JavaScript</li>
-                    <li class="tech">Cloudflare Workers</li>
-                    <li class="database">D1</li>
-                  </ul>
-                  <a href="projects/ink-and-light.html" class="project-link"
-                    >Learn More &rarr;</a
-                  >
-                </section>
-              </article>
-            </li>
-            <!-- Love Ability Gym Project -->
-            <li>
-              <article class="project-card">
-                <img
-                  src="assets/images/projects/love-ability-gym/love_ability_gym.webp"
-                  alt="Love Ability Gym App"
-                  class="project-image"
-                  loading="lazy"
-                />
-                <section class="project-content">
-                  <h3>Love Ability Gym</h3>
-                  <p>
-                    A mobile-first emotional intelligence training app with 5
-                    core modules, bilingual support, offline-first IndexedDB
-                    storage, and optional cloud sync via Supabase.
-                  </p>
-                  <ul class="project-tags">
-                    <li class="framework featured">React</li>
-                    <li class="tool">Vite</li>
-                    <li class="database">Supabase</li>
-                    <li class="tech">PWA</li>
-                  </ul>
-                  <a href="projects/love-ability-gym.html" class="project-link"
-                    >Learn More &rarr;</a
-                  >
-                </section>
-              </article>
-            </li>
-            <!-- NewLedger Project -->
-            <li>
-              <article class="project-card">
-                <img
-                  src="assets/images/projects/newledger/NewLedger0.webp"
-                  alt="NewLedger App"
-                  class="project-image"
-                  loading="lazy"
-                />
-                <section class="project-content">
-                  <h3>NewLedger - Expense Tracker</h3>
-                  <p>
-                    A cross-platform financial management app with real-time
-                    expense tracking, receipt scanning via ML Kit, and
-                    collaborative expense splitting for groups.
-                  </p>
-                  <ul class="project-tags">
-                    <li class="framework featured">Flutter</li>
-                    <li class="database">Firebase</li>
-                    <li class="tech">ML Kit</li>
-                    <li class="language">Swift</li>
-                  </ul>
-                  <a href="projects/newledger.html" class="project-link"
-                    >Learn More &rarr;</a
-                  >
-                </section>
-              </article>
-            </li>
+      <section id="about" class="frame">
+        <img loading="lazy" decoding="async" width="900" height="1200" src="assets/images/general/profilepic.webp" alt="Fong-Yu (Yang) Lin" />
+        <div>
+          <p class="eyebrow">About</p>
+          <h2>Hi, I’m Yang.</h2>
+          <p>I moved from Taiwan to the US in 2019 and started coding in 2022. At Ubitus in Taipei, I operated a Unitree G1 humanoid during live demos. Today I work on the policies behind that kind of movement with <a href="experience/triton-droids.html">Triton Droids</a>.</p>
+          <p>I earned my B.S. in computer science at UC San Diego in 2026 and expect to finish my master’s there in June 2027. Outside the lab, I play badminton and publish my photography at <a href="https://inkandlight.page" target="_blank" rel="noopener noreferrer">Ink &amp; Light <svg class="icon out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>.</p>
+          <ul class="tech-stack" aria-label="Technical skills">
+            <li>Python</li>
+            <li>PyTorch</li>
+            <li>MuJoCo</li>
+            <li>mjlab</li>
+            <li>IsaacLab</li>
+            <li>C++</li>
+            <li>Docker</li>
+            <li>Linux</li>
+            <li>vLLM</li>
+            <li>React</li>
           </ul>
-
-          <details class="other-projects">
-            <summary>Other Projects</summary>
-            <ul class="projects-grid">
-              <!-- PromptGuard -->
-              <li>
-                <article class="project-card">
-                  <div
-                    class="project-image project-image-placeholder"
-                    aria-hidden="true"
-                  >
-                    <span class="project-image-placeholder-text">PromptGuard</span>
-                  </div>
-                  <section class="project-content">
-                    <h3>PromptGuard</h3>
-                    <p>
-                      Prompt-injection testing tool built on promptmap, with an
-                      Improver LLM that rewrites vulnerable system prompts. Used
-                      on 5 internal LLM products at Ubitus.
-                    </p>
-                    <ul class="project-tags">
-                      <li class="language featured">Python</li>
-                      <li class="tech">LLMs</li>
-                      <li class="tool">Security</li>
-                    </ul>
-                    <a href="projects/promptguard.html" class="project-link"
-                      >Learn More &rarr;</a
-                    >
-                  </section>
-                </article>
-              </li>
-              <!-- Flashy Project -->
-              <li>
-                <article class="project-card">
-                  <img
-                    src="assets/images/projects/flashy/flashy.webp"
-                    alt="Flashy AI Flashcards Project"
-                    class="project-image"
-                    loading="lazy"
-                  />
-                  <section class="project-content">
-                    <h3>Flashy - AI Flashcards</h3>
-                    <p>
-                      An AI-driven flashcard platform that generates up to 12
-                      cards per session to promote critical thinking. Features
-                      secure authentication and unlimited card creation.
-                    </p>
-                    <ul class="project-tags">
-                      <li class="framework">Next.js</li>
-                      <li class="tech featured">Groq</li>
-                      <li class="database">Firebase</li>
-                      <li class="tool">Stripe</li>
-                    </ul>
-                    <a href="projects/flashy.html" class="project-link"
-                      >Learn More &rarr;</a
-                    >
-                  </section>
-                </article>
-              </li>
-              <!-- ListVaults Project -->
-              <li>
-                <article class="project-card">
-                  <img
-                    src="assets/images/projects/listvaults/listvault_logo.webp"
-                    alt="ListVaults Project"
-                    class="project-image"
-                    loading="lazy"
-                  />
-                  <section class="project-content">
-                    <h3>ListVaults - Watchlist Tracker</h3>
-                    <p>
-                      A website for managing and tracking watch lists (e.g.,
-                      anime, drama) with dedicated "to-watch" and "watched"
-                      sections.
-                    </p>
-                    <ul class="project-tags">
-                      <li class="framework">Next.js</li>
-                      <li class="language">JavaScript</li>
-                      <li class="database">Firebase</li>
-                    </ul>
-                    <a href="projects/listvaults.html" class="project-link"
-                      >Learn More &rarr;</a
-                    >
-                  </section>
-                </article>
-              </li>
-              <!-- PlanMyTrip Project -->
-              <li>
-                <article class="project-card">
-                  <img
-                    src="assets/images/projects/planmytrip/planmytrip_logo.webp"
-                    alt="PlanMyTrip Project"
-                    class="project-image"
-                    loading="lazy"
-                  />
-                  <section class="project-content">
-                    <h3>PlanMyTrip - AI Chatbot</h3>
-                    <p>
-                      An AI-powered platform to simplify travel planning with
-                      tailored recommendations, personalized itineraries,
-                      packing checklists, and essential travel tips.
-                    </p>
-                    <ul class="project-tags">
-                      <li class="framework">React</li>
-                      <li class="framework">Next.js</li>
-                      <li class="tech featured">Groq</li>
-                    </ul>
-                    <a href="projects/planmytrip.html" class="project-link"
-                      >Learn More &rarr;</a
-                    >
-                  </section>
-                </article>
-              </li>
-              <!-- Personal Website Project -->
-              <li>
-                <article class="project-card">
-                  <img
-                    src="assets/images/general/logo.webp"
-                    alt="Personal Website Project"
-                    class="project-image"
-                    loading="lazy"
-                  />
-                  <section class="project-content">
-                    <h3>Personal Landing Page</h3>
-                    <p>
-                      Created a personal landing page to catalog all of my
-                      projects and professional experiences, hosted on GitHub
-                      Pages.
-                    </p>
-                    <ul class="project-tags">
-                      <li class="language">HTML</li>
-                      <li class="language">CSS</li>
-                    </ul>
-                    <a href="projects/landing.html" class="project-link"
-                      >Learn More &rarr;</a
-                    >
-                  </section>
-                </article>
-              </li>
-              <!-- OrderEase Project -->
-              <li>
-                <article class="project-card">
-                  <img
-                    src="assets/images/experience/frugal-hub/frugalpic03.webp"
-                    alt="OrderEase Project"
-                    class="project-image"
-                    loading="lazy"
-                  />
-                  <section class="project-content">
-                    <h3>OrderEase Mobile App</h3>
-                    <p>
-                      Developed an app that allows users to order food from a
-                      restaurant menu and track the order status and then
-                      generate corresponding ordering sentences.
-                    </p>
-                    <ul class="project-tags">
-                      <li class="framework featured">Flutter</li>
-                      <li class="tool">Figma</li>
-                      <li class="database">Firebase</li>
-                      <li class="language">Dart</li>
-                    </ul>
-                    <a href="projects/orderease.html" class="project-link"
-                      >Learn More &rarr;</a
-                    >
-                  </section>
-                </article>
-              </li>
-              <!-- Movable Hand Project -->
-              <li>
-                <article class="project-card">
-                  <img
-                    src="assets/images/projects/movable-hand/hand0.webp"
-                    alt="Movable Hand Project"
-                    class="project-image"
-                    loading="lazy"
-                  />
-                  <section class="project-content">
-                    <h3>Movable Hand</h3>
-                    <p>
-                      Created a hand that is designed to move in like a real
-                      human hand and help grabbing small things like phones,
-                      rings, or car keys.
-                    </p>
-                    <ul class="project-tags">
-                      <li class="tool featured">Fusion360</li>
-                      <li class="tool">3D Printing</li>
-                    </ul>
-                    <a href="projects/movable-hand.html" class="project-link"
-                      >Learn More &rarr;</a
-                    >
-                  </section>
-                </article>
-              </li>
-              <!-- Rube-Goldberg Machine Project -->
-              <li>
-                <article class="project-card">
-                  <img
-                    src="assets/images/projects/rube-goldberg/rube2.webp"
-                    alt="Rube-Goldberg Machine Project"
-                    class="project-image"
-                    loading="lazy"
-                  />
-                  <section class="project-content">
-                    <h3>Rube-Goldberg Machine</h3>
-                    <p>
-                      Designed 6 versions of a Rube-Goldberg machine using
-                      different sensors and microcontrollers, with a final
-                      design requiring only a single push-button interface.
-                    </p>
-                    <ul class="project-tags">
-                      <li class="tech featured">Arduino</li>
-                      <li class="tool">Hardware Design</li>
-                    </ul>
-                    <a href="projects/rube-goldberg.html" class="project-link"
-                      >Learn More &rarr;</a
-                    >
-                  </section>
-                </article>
-              </li>
-              <!-- Arduino Car Project -->
-              <li>
-                <article class="project-card">
-                  <img
-                    src="assets/images/projects/joystickcar/car2.webp"
-                    alt="Arduino Car Project"
-                    class="project-image"
-                    loading="lazy"
-                  />
-                  <section class="project-content">
-                    <h3>Joystick Controlled Car</h3>
-                    <p>
-                      A 3D-printed, Arduino-powered race car controlled via a
-                      joystick. Led a team in design, 3D printing, wiring,
-                      soldering, and programming.
-                    </p>
-                    <ul class="project-tags">
-                      <li class="tech featured">Arduino</li>
-                      <li class="language">C</li>
-                      <li class="tool">Hardware</li>
-                      <li class="tool">3D Printing</li>
-                    </ul>
-                    <a href="projects/joystickcar.html" class="project-link"
-                      >Learn More &rarr;</a
-                    >
-                  </section>
-                </article>
-              </li>
-            </ul>
-          </details>
-        </section>
+        </div>
       </section>
 
-      <section id="experience" class="experience-section">
-        <section class="container">
-          <h2>Professional Experience</h2>
-          <ol class="timeline">
-            <li class="timeline-item">
-              <span class="timeline-dot"></span>
-              <p class="timeline-date">February 2026 - Present</p>
-              <article class="timeline-content">
-                <h3>ML Team Member</h3>
-                <p class="timeline-company">Triton Droids, UC San Diego</p>
-                <p>
-                  ML team on a club-built humanoid. Training a cross-court
-                  ping-pong forehand for the Unitree G1 in IsaacLab (42% in
-                  the target zone in MuJoCo). Trained one mjlab policy that
-                  chains kick, dodge, and punch for the club's URKL entry on
-                  EngineAI's T800 (qualified among the top 32 teams). Also
-                  working on a MuJoCo falling policy and a Panda pick-and-place
-                  pipeline in simulation.
-                </p>
-                <a href="experience/triton-droids.html" class="timeline-link"
-                  >Learn More &rarr;</a
-                >
-              </article>
+      <section id="timeline" class="frame" aria-labelledby="timeline-title">
+        <div class="toolbar">
+          <h2 id="timeline-title">Timeline</h2>
+          <div class="filters" role="group" aria-label="Filter timeline">
+            <button type="button" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" id="projects" data-filter="project" aria-pressed="false">Projects</button>
+            <button type="button" id="experience" data-filter="experience" aria-pressed="false">Experience</button>
+            <button type="button" id="honors" data-filter="honor" aria-pressed="false">Honors</button>
+          </div>
+          <label class="years"><select aria-label="Filter by year"><option value="">All years</option><option>2026</option><option>2025</option><option>2024</option><option>2023</option><option value="Early">Early work</option></select><svg class="icon down" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></label>
+          <div class="views" role="group" aria-label="Layout">
+            <button type="button" aria-label="Timeline view" aria-pressed="true"><svg class="icon list" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h2m4 0h12M3 12h2m4 0h12M3 19h2m4 0h12"/></svg></button>
+            <button type="button" aria-label="Grid view" aria-pressed="false"><svg class="icon grid" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg></button>
+          </div>
+          <span class="sr" role="status" id="count"></span>
+        </div>
+        <section class="period" data-year="2026">
+          <h3>2026</h3>
+          <ol>
+            <li data-kind="project" id="work-g1-pingpong">
+              <a href="projects/g1-pingpong.html" class="entry">
+                <span class="thumbnail"><img loading="lazy" decoding="async" width="600" height="399" src="assets/images/projects/g1-pingpong/cover.webp" alt="" /></span>
+                <div class="summary">
+                  <p class="meta"><span>Project</span> Triton Droids</p>
+                  <h4>Unitree G1 Ping-Pong</h4>
+                  <p>I trained a humanoid to play forehands and backhands in simulation. After I changed how it learned footwork, 77 of 96 rallies reached 40 strokes, up from 42.</p>
+                  <small>IsaacLab · MuJoCo · Reinforcement learning</small>
+                </div>
+                <svg class="icon right" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+              </a>
             </li>
-            <li class="timeline-item">
-              <span class="timeline-dot"></span>
-              <p class="timeline-date">June 2025 - September 2025</p>
-              <article class="timeline-content">
-                <h3>Software Engineer Intern</h3>
-                <p class="timeline-company">Ubitus</p>
-                <p>
-                  Built an MCP retrieval server for the company LLM over
-                  Milvus; a cross-encoder re-ranker raised internal eval F1
-                  from 58% (L2 baseline) to 77.8%. Built PromptGuard to harden
-                  5 internal LLM products against prompt injection. Operated a
-                  Unitree G1 humanoid in live demos at AI WAVE 2025.
-                </p>
-                <a href="experience/ubitus.html" class="timeline-link"
-                  >Learn More &rarr;</a
-                >
-              </article>
+            <li data-kind="project" id="work-rover-coverage">
+              <a href="projects/rover-coverage.html" class="entry">
+                <span class="thumbnail"><img loading="lazy" decoding="async" width="600" height="405" src="assets/images/timeline/rover-coverage.webp" alt="" /></span>
+                <div class="summary">
+                  <p class="meta"><span>Project</span> UC San Diego</p>
+                  <h4>Autonomous Rover Coverage</h4>
+                  <p>One controller drove both a simulated rover and a physical one. In 306 seconds, the rover estimated it covered 98.9% of the planned interior.</p>
+                  <small>ROS 2 · AprilTag · EKF</small>
+                </div>
+                <svg class="icon right" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+              </a>
             </li>
-            <li class="timeline-item">
-              <span class="timeline-dot"></span>
-              <p class="timeline-date">September 2024 - June 2025</p>
-              <article class="timeline-content">
-                <h3>Computer Vision Research</h3>
-                <p class="timeline-company">
-                  University of California San Diego, Early Research Scholars
-                  Program
-                </p>
-                <p>
-                  Contributed to advancing 3D scene understanding and synthesis
-                  research at UCSD by integrating large language models with
-                  tools like Blender to optimize lighting placement. Developed
-                  domain-specific languages for scene rendering and created
-                  automated pipelines for spatial reasoning and scene evaluation
-                  tasks.
-                </p>
-                <a href="experience/ucsd-ersp.html" class="timeline-link"
-                  >Learn More &rarr;</a
-                >
-              </article>
+            <li data-kind="project" id="work-urkl-t800">
+              <a href="projects/urkl-t800.html" class="entry">
+                <span class="thumbnail"><img loading="lazy" decoding="async" width="900" height="600" src="assets/images/projects/urkl-t800/kick_dodge_punch.webp" alt="" /></span>
+                <div class="summary">
+                  <p class="meta"><span>Project</span> Triton Droids</p>
+                  <h4>T800 Multi-Motion Tracking</h4>
+                  <p>I trained one policy to chain a kick, dodge, and punch on an EngineAI T800 in simulation. Our team qualified for the URKL top 32.</p>
+                  <small>mjlab · Motion tracking</small>
+                </div>
+                <svg class="icon right" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+              </a>
             </li>
-            <li class="timeline-item">
-              <span class="timeline-dot"></span>
-              <p class="timeline-date">January 2025 - May 2025</p>
-              <article class="timeline-content">
-                <h3>Software Engineering Intern (AI Team)</h3>
-                <p class="timeline-company">Swing Phi LLC</p>
-                <p>
-                  Developed AI-powered tools for political trading analysis and
-                  monitoring congressional financial disclosures.
-                </p>
-                <a href="experience/swingphi.html" class="timeline-link"
-                  >Learn More &rarr;</a
-                >
-              </article>
+            <li data-kind="experience" id="work-triton-droids">
+              <a href="experience/triton-droids.html" class="entry">
+                <span class="thumbnail"><img loading="lazy" decoding="async" width="600" height="450" src="assets/images/timeline/triton-droids.webp" alt="" /></span>
+                <div class="summary">
+                  <p class="meta"><span>Experience</span> Feb 2026 – Present</p>
+                  <h4>ML Team Member, Triton Droids</h4>
+                  <p>I work on whole-body control for humanoids at UC San Diego, from training policies in simulation to testing how they respond to a shove.</p>
+                  <small>Robotics · Reinforcement learning</small>
+                </div>
+                <svg class="icon right" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+              </a>
             </li>
-            <li class="timeline-item">
-              <span class="timeline-dot"></span>
-              <p class="timeline-date">July 2024 - September 2024</p>
-              <article class="timeline-content">
-                <h3>Software Engineering Fellow</h3>
-                <p class="timeline-company">Headstarter</p>
-                <p>
-                  Completed a 7-week intensive fellowship focused on machine
-                  learning, AI, and software engineering principles.
-                </p>
-                <a href="experience/headstarter.html" class="timeline-link"
-                  >Learn More &rarr;</a
-                >
-              </article>
+            <li data-kind="project" id="work-teleoperation">
+              <a href="projects/teleoperation.html" class="entry">
+                <span class="thumbnail"><img loading="lazy" decoding="async" width="600" height="450" src="assets/images/timeline/teleoperation.webp" alt="" /></span>
+                <div class="summary">
+                  <p class="meta"><span>Project</span> UC San Diego</p>
+                  <h4>Humanoid Robot Teleoperation</h4>
+                  <p>I mapped motion from wearable sensors onto a 10-joint humanoid. Our six-person team streamed poses at 100 Hz with less than 50 ms of latency.</p>
+                  <small>IMUs · IsaacLab · MuJoCo</small>
+                </div>
+                <svg class="icon right" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+              </a>
             </li>
-            <li class="timeline-item">
-              <span class="timeline-dot"></span>
-              <p class="timeline-date">July 2024 - September 2024</p>
-              <article class="timeline-content">
-                <h3>Robotics Instructor</h3>
-                <p class="timeline-company">Magikid Robotics Lab</p>
-                <p>
-                  Guided robotics students through robot assembly, coding with
-                  Scratch, 3D modeling and printing with TinkerCAD, and
-                  introducing them to AI technologies like ChatGPT and AI image
-                  generators to provide hands-on STEM education.
-                </p>
-                <a href="experience/magikid.html" class="timeline-link"
-                  >Learn More &rarr;</a
-                >
-              </article>
+            <li data-kind="project" id="work-talk-to-robot">
+              <a href="projects/talk-to-robot.html" class="entry">
+                <span class="thumbnail"><img loading="lazy" decoding="async" width="640" height="640" src="assets/images/projects/talk-to-robot/t3_rollout.webp" alt="" /></span>
+                <div class="summary">
+                  <p class="meta"><span>Project</span> UC San Diego</p>
+                  <h4>Talk-to-Robot</h4>
+                  <p>I led a four-person study of how language models turn spatial instructions into robot goals. We separated language errors from control failures.</p>
+                  <small>LLMs · SAC + HER · FetchPush</small>
+                </div>
+                <svg class="icon right" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+              </a>
             </li>
-            <li class="timeline-item">
-              <span class="timeline-dot"></span>
-              <p class="timeline-date">June 2023 - August 2023</p>
-              <article class="timeline-content">
-                <h3>Software Developer Intern</h3>
-                <p class="timeline-company">Frugal Innovation Hub</p>
-                <p>
-                  Built a mobile food ordering simulator app using Flutter to
-                  enhance user interface design and order management skills.
-                </p>
-                <a href="experience/frugal-hub.html" class="timeline-link"
-                  >Learn More &rarr;</a
-                >
-              </article>
+            <li data-kind="project" id="work-ink-and-light">
+              <a href="projects/ink-and-light.html" class="entry">
+                <span class="thumbnail"><img loading="lazy" decoding="async" width="780" height="520" src="assets/images/projects/ink-and-light/cover.webp" alt="" /></span>
+                <div class="summary">
+                  <p class="meta"><span>Project</span> Photography</p>
+                  <h4>Ink &amp; Light</h4>
+                  <p>My bilingual photography gallery brings together 418 photographs in 14 collections. I built a publishing tool to take new work from my desktop to the gallery.</p>
+                  <small>JavaScript · Cloudflare</small>
+                </div>
+                <svg class="icon right" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+              </a>
             </li>
-            <li class="timeline-item">
-              <span class="timeline-dot"></span>
-              <p class="timeline-date">January 2023 - April 2023</p>
-              <article class="timeline-content">
-                <h3>Lab Research Intern</h3>
-                <p class="timeline-company">BioChain Institute Inc.</p>
-                <p>
-                  Organized lab inventory, scanned over 1,000 slides using
-                  the Aperio Lv1 scanner for customer demos, and mentored
-                  fellow interns on the scanning and data organization
-                  process.
-                </p>
-                <a href="experience/biochain.html" class="timeline-link"
-                  >Learn More &rarr;</a
-                >
+            <li data-kind="project" id="work-deep-talk-card-game">
+              <a href="projects/deep-talk-card-game.html" class="entry">
+                <span class="thumbnail fit"><img loading="lazy" decoding="async" width="800" height="370" src="assets/images/projects/deep-talk-card-game/cover.webp" alt="" /></span>
+                <div class="summary">
+                  <p class="meta"><span>Project</span> Independent</p>
+                  <h4>More Than Words</h4>
+                  <p>A Mandarin conversation card game for reflection and live group play. The questions move from icebreakers to personal stories.</p>
+                  <small>Web app · Multiplayer</small>
+                </div>
+                <svg class="icon right" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+              </a>
+            </li>
+            <li data-kind="project" id="work-love-ability-gym">
+              <a href="projects/love-ability-gym.html" class="entry">
+                <span class="thumbnail fit"><img loading="lazy" decoding="async" width="1200" height="655" src="assets/images/projects/love-ability-gym/love_ability_gym.webp" alt="" /></span>
+                <div class="summary">
+                  <p class="meta"><span>Project</span> Independent</p>
+                  <h4>Love Ability Gym</h4>
+                  <p>A bilingual app for practicing emotional skills through guided exercises. Progress stays on the device with optional cloud sync.</p>
+                  <small>React · Supabase · IndexedDB</small>
+                </div>
+                <svg class="icon right" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+              </a>
+            </li>
+            <li data-kind="honor" id="work-cse-aab">
+              <article class="entry">
+                <span class="thumbnail emblem"><svg class="icon award" aria-hidden="true" viewBox="0 0 24 24"><path d="M19 9a7 7 0 1 1-14 0 7 7 0 0 1 14 0M8 15 6 22l6-3 6 3-2-7"/></svg></span>
+                <div class="summary">
+                  <p class="meta"><span>Honor</span> Spring 2026</p>
+                  <h4>CSE AAB Leadership Scholarship</h4>
+                  <p>UC San Diego awarded me a $1,000 scholarship for leadership in computer science and engineering.</p>
+                </div>
               </article>
             </li>
           </ol>
         </section>
-      </section>
+        <section class="period" data-year="2025">
+          <h3>2025</h3>
+          <ol>
+            <li data-kind="experience" id="work-ubitus">
+              <a href="experience/ubitus.html" class="entry">
+                <span class="thumbnail"><img loading="lazy" decoding="async" width="600" height="450" src="assets/images/timeline/ubitus.webp" alt="" /></span>
+                <div class="summary">
+                  <p class="meta"><span>Experience</span> Jun – Sep 2025</p>
+                  <h4>Software Engineer Intern, Ubitus</h4>
+                  <p>In Taipei, I built a retrieval server that improved internal F1 from 58% to 77.8% and operated a Unitree G1 in live demos at AI WAVE.</p>
+                  <small>MCP · Milvus · Python</small>
+                </div>
+                <svg class="icon right" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+              </a>
+            </li>
+            <li data-kind="project" id="work-promptguard">
+              <a href="projects/promptguard.html" class="entry">
+                <span class="thumbnail emblem"><svg class="icon shield" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 3 6q0 12 9 16 9-4 9-16zM8 12l3 3 5-6"/></svg></span>
+                <div class="summary">
+                  <p class="meta"><span>Project</span> Ubitus</p>
+                  <h4>PromptGuard</h4>
+                  <p>I built a tool that tests language models for prompt injection and uses failed tests to revise system prompts across five internal products.</p>
+                  <small>Python · LLM evaluation</small>
+                </div>
+                <svg class="icon right" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+              </a>
+            </li>
+            <li data-kind="experience" id="work-swingphi">
+              <a href="experience/swingphi.html" class="entry">
+                <span class="thumbnail fit"><img loading="lazy" decoding="async" width="502" height="197" src="assets/images/experience/swingphi/HHH.webp" alt="" /></span>
+                <div class="summary">
+                  <p class="meta"><span>Experience</span> Jan – May 2025</p>
+                  <h4>Software Engineering Intern, Swing Phi</h4>
+                  <p>I combined legislative records, financial disclosures, and news to help analysts track congressional trading activity.</p>
+                  <small>Python · Azure OpenAI</small>
+                </div>
+                <svg class="icon right" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+              </a>
+            </li>
+            <li data-kind="honor" id="work-turing">
+              <article class="entry">
+                <span class="thumbnail emblem"><svg class="icon award" aria-hidden="true" viewBox="0 0 24 24"><path d="M19 9a7 7 0 1 1-14 0 7 7 0 0 1 14 0M8 15 6 22l6-3 6 3-2-7"/></svg></span>
+                <div class="summary">
+                  <p class="meta"><span>Honor</span> 2025 – 2026</p>
+                  <h4>Alan Turing Memorial Scholar</h4>
+                  <p>The Center for Networked Systems at UC San Diego awarded me $12,000 through the Alan Turing Memorial and Teradata scholarships.</p>
 
-      <section id="honors" class="honors-section">
-        <section class="container">
-          <h2>Honors & Awards</h2>
-          <ul class="honors-grid">
-            <li>
-              <article class="honor-card">
-                <div class="honor-card-gallery">
-                  <img
-                    src="assets/images/general/empower graduation.webp"
-                    alt="EMPOWER Scholars end-of-year cohort check-in"
-                    loading="lazy"
-                  />
-                  <img
-                    src="assets/images/general/empower.webp"
-                    alt="With the EMPOWER program coordinator"
-                    loading="lazy"
-                  />
                 </div>
-                <h3>EMPOWER Scholar</h3>
-                <p class="honor-org">
-                  UC San Diego, NSF S-STEM Program (2024 - 2026)
-                </p>
-                <p>
-                  Selected for a competitive NSF-funded program supporting
-                  high-potential engineering transfer students. Awarded
-                  $20,000 over two years and completed a 4-week technical and
-                  professional development fellowship.
-                </p>
-              </article>
-            </li>
-            <li>
-              <article class="honor-card">
-                <h3>Alan Turing Memorial Scholar</h3>
-                <p class="honor-org">
-                  Center for Networked Systems, UC San Diego (2025 - 2026)
-                </p>
-                <p>
-                  Awarded a competitive endowed scholarship, combining the
-                  Alan Turing Memorial and Teradata scholarships for $12,000
-                  in total funding, recognizing academic merit in networked
-                  systems.
-                </p>
-              </article>
-            </li>
-          </ul>
 
-          <h2 class="clubs-heading">Clubs & Leadership</h2>
-          <ul class="clubs-grid">
-            <li>
-              <article class="honor-card">
-                <div class="honor-card-gallery">
-                  <img
-                    src="assets/images/experience/triton_droids/group pic.webp"
-                    alt="Triton Droids full team with the in-progress humanoid robot"
-                    loading="lazy"
-                  />
-                  <img
-                    src="assets/images/experience/triton_droids/humanoid full body.webp"
-                    alt="Humanoid robot mid-build, suspended in a hoist rig"
-                    loading="lazy"
-                  />
-                </div>
-                <h3>Triton Droids, UC San Diego</h3>
-                <p class="honor-org">
-                  ML Team Member (February 2026 - Present)
-                </p>
-                <p>
-                  ML team member on a club-built humanoid. Projects: a
-                  ping-pong forehand for the Unitree G1, multi-motion
-                  tracking for the club's URKL entry on EngineAI's T800, a
-                  MuJoCo falling policy, a Panda
-                  pick-and-place pipeline, and the CSE 145 wearable-IMU
-                  teleoperation project.
-                </p>
-                <a
-                  href="experience/triton-droids.html"
-                  class="timeline-link"
-                  >Learn More &rarr;</a
-                >
               </article>
             </li>
-            <li>
-              <article class="honor-card">
-                <div class="honor-card-gallery">
-                  <img
-                    src="assets/images/experience/chinese_engineering_society/team bonding 2.webp"
-                    alt="CES officer team rooftop bonding"
-                    loading="lazy"
-                  />
-                  <img
-                    src="assets/images/experience/chinese_engineering_society/hiking.webp"
-                    alt="CES officer team hike"
-                    loading="lazy"
-                  />
+          </ol>
+        </section>
+        <section class="period" data-year="2024">
+          <h3>2024</h3>
+          <ol>
+            <li data-kind="experience" id="work-chinese-engineering-society">
+              <a href="experience/chinese-engineering-society.html" class="entry">
+                <span class="thumbnail"><img loading="lazy" decoding="async" width="1200" height="676" src="assets/images/experience/chinese_engineering_society/team bonding 2.webp" alt="" /></span>
+                <div class="summary">
+                  <p class="meta"><span>Experience</span> Nov 2024 – Present</p>
+                  <h4>Chinese Engineering Society</h4>
+                  <p>As a career development officer at UC San Diego, I help organize résumé workshops and networking nights for engineering students.</p>
+                  <small>Leadership · Career development</small>
                 </div>
-                <h3>Chinese Engineering Society, UC San Diego</h3>
-                <p class="honor-org">
-                  Career Development Program Team Officer (November 2024 -
-                  Present)
-                </p>
-                <p>
-                  Helps plan and host career-development events for CES
-                  members, including resume workshops and networking nights
-                  connecting students with internship and full-time
-                  opportunities.
-                </p>
-                <a
-                  href="experience/chinese-engineering-society.html"
-                  class="timeline-link"
-                  >Learn More &rarr;</a
-                >
+                <svg class="icon right" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+              </a>
+            </li>
+            <li data-kind="experience" id="work-ucsd-ersp">
+              <a href="experience/ucsd-ersp.html" class="entry">
+                <span class="thumbnail"><img loading="lazy" decoding="async" width="600" height="502" src="assets/images/timeline/ucsd-ersp.webp" alt="" /></span>
+                <div class="summary">
+                  <p class="meta"><span>Experience</span> Sep 2024 – Jun 2025</p>
+                  <h4>Computer Vision Researcher</h4>
+                  <p>In UC San Diego’s Early Research Scholars Program, I connected language models to Blender to study lighting placement and spatial reasoning.</p>
+                  <small>Blender · Python · Computer vision</small>
+                </div>
+                <svg class="icon right" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+              </a>
+            </li>
+            <li data-kind="honor" id="work-empower">
+              <article class="entry">
+                <span class="thumbnail"><img loading="lazy" decoding="async" width="600" height="800" src="assets/images/timeline/empower.webp" alt="" /></span>
+                <div class="summary">
+                  <p class="meta"><span>Honor</span> 2024 – 2026</p>
+                  <h4>EMPOWER Scholar</h4>
+                  <p>UC San Diego’s NSF S-STEM program awarded me $20,000 over two years. I also completed a four-week engineering fellowship.</p>
+
+                </div>
+
               </article>
             </li>
-          </ul>
+            <li data-kind="experience" id="work-headstarter">
+              <a href="experience/headstarter.html" class="entry">
+                <span class="thumbnail"><img loading="lazy" decoding="async" width="1200" height="561" src="assets/images/experience/headstarter/bideo_group.webp" alt="" /></span>
+                <div class="summary">
+                  <p class="meta"><span>Experience</span> Jul – Sep 2024</p>
+                  <h4>Software Engineering Fellow, Headstarter</h4>
+                  <p>I built and shipped web applications with small teams during a seven-week software engineering fellowship.</p>
+                  <small>Web development · Machine learning</small>
+                </div>
+                <svg class="icon right" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+              </a>
+            </li>
+            <li data-kind="experience" id="work-magikid">
+              <a href="experience/magikid.html" class="entry">
+                <span class="thumbnail"><img loading="lazy" decoding="async" width="1200" height="755" src="assets/images/experience/magikid/seismograph.webp" alt="" /></span>
+                <div class="summary">
+                  <p class="meta"><span>Experience</span> Jul – Sep 2024</p>
+                  <h4>Robotics Instructor, Magikid Robotics Lab</h4>
+                  <p>I taught students to assemble and program robots, design models in Tinkercad, and bring them to life with 3D printing.</p>
+                  <small>Robotics · Scratch · CAD</small>
+                </div>
+                <svg class="icon right" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+              </a>
+            </li>
+            <li data-kind="project" id="work-newledger">
+              <a href="projects/newledger.html" class="entry">
+                <span class="thumbnail fit"><img loading="lazy" decoding="async" width="831" height="1200" src="assets/images/projects/newledger/NewLedger0.webp" alt="" /></span>
+                <div class="summary">
+                  <p class="meta"><span>Project</span> Independent</p>
+                  <h4>NewLedger</h4>
+                  <p>An expense tracker that scans receipts and splits shared costs across a group.</p>
+                  <small>Swift · Flutter · ML Kit</small>
+                </div>
+                <svg class="icon right" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+              </a>
+            </li>
+            <li data-kind="project" id="work-flashy">
+              <a href="projects/flashy.html" class="entry">
+                <span class="thumbnail"><img loading="lazy" decoding="async" width="1200" height="589" src="assets/images/projects/flashy/flashy.webp" alt="" /></span>
+                <div class="summary">
+                  <p class="meta"><span>Project</span> Headstarter</p>
+                  <h4>Flashy</h4>
+                  <p>A study tool that turns notes into sets of up to twelve AI-generated flashcards.</p>
+                  <small>Next.js · Firebase · Groq</small>
+                </div>
+                <svg class="icon right" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+              </a>
+            </li>
+            <li data-kind="project" id="work-listvaults">
+              <a href="projects/listvaults.html" class="entry">
+                <span class="thumbnail fit"><img loading="lazy" decoding="async" width="1024" height="1024" src="assets/images/projects/listvaults/listvault_logo.webp" alt="" /></span>
+                <div class="summary">
+                  <p class="meta"><span>Project</span> Headstarter</p>
+                  <h4>ListVaults</h4>
+                  <p>A shared place to organize shows and keep track of what to watch next.</p>
+                  <small>Next.js · Firebase</small>
+                </div>
+                <svg class="icon right" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+              </a>
+            </li>
+            <li data-kind="project" id="work-planmytrip">
+              <a href="projects/planmytrip.html" class="entry">
+                <span class="thumbnail fit"><img loading="lazy" decoding="async" width="1024" height="1024" src="assets/images/projects/planmytrip/planmytrip_logo.webp" alt="" /></span>
+                <div class="summary">
+                  <p class="meta"><span>Project</span> Headstarter</p>
+                  <h4>PlanMyTrip</h4>
+                  <p>An AI travel planner that pairs personalized itineraries with packing lists and travel tips.</p>
+                  <small>React · Next.js · Groq</small>
+                </div>
+                <svg class="icon right" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+              </a>
+            </li>
+            <li data-kind="project" id="work-landing">
+              <a href="projects/landing.html" class="entry">
+                <span class="thumbnail"><img loading="lazy" decoding="async" width="1080" height="720" src="assets/images/editorial/pastel-bay-1080.webp" alt="" /></span>
+                <div class="summary">
+                  <p class="meta"><span>Project</span> Independent</p>
+                  <h4>Personal Portfolio</h4>
+                  <p>The site you’re reading, from my first template to a custom timeline of engineering projects and experience.</p>
+                  <small>HTML · CSS · JavaScript</small>
+                </div>
+                <svg class="icon right" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+              </a>
+            </li>
+          </ol>
+        </section>
+        <section class="period" data-year="2023">
+          <h3>2023</h3>
+          <ol>
+            <li data-kind="experience" id="work-frugal-hub">
+              <a href="experience/frugal-hub.html" class="entry">
+                <span class="thumbnail"><img loading="lazy" decoding="async" width="600" height="450" src="assets/images/timeline/frugal-hub.webp" alt="" /></span>
+                <div class="summary">
+                  <p class="meta"><span>Experience</span> Jun – Aug 2023</p>
+                  <h4>Software Developer Intern, Frugal Innovation Hub</h4>
+                  <p>At Santa Clara University, I built a mobile simulator for practicing how to order food from a restaurant menu.</p>
+                  <small>Flutter · Dart · Firebase</small>
+                </div>
+                <svg class="icon right" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+              </a>
+            </li>
+            <li data-kind="project" id="work-orderease">
+              <a href="projects/orderease.html" class="entry">
+                <span class="thumbnail fit"><img loading="lazy" decoding="async" width="540" height="1132" src="assets/images/projects/orderease/app2.webp" alt="" /></span>
+                <div class="summary">
+                  <p class="meta"><span>Project</span> Frugal Innovation Hub</p>
+                  <h4>OrderEase</h4>
+                  <p>A mobile app that translates a menu selection into a sentence a customer can use to place an order.</p>
+                  <small>Flutter · Dart</small>
+                </div>
+                <svg class="icon right" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+              </a>
+            </li>
+            <li data-kind="experience" id="work-biochain">
+              <a href="experience/biochain.html" class="entry">
+                <span class="thumbnail emblem"><svg class="icon scan" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8V3h5m8 0h5v5M3 16v5h5m8 0h5v-5M1 12h22"/></svg></span>
+                <div class="summary">
+                  <p class="meta"><span>Experience</span> Jan – Apr 2023</p>
+                  <h4>Lab Research Intern, BioChain Institute</h4>
+                  <p>I digitized more than 1,000 slides for customer demonstrations and trained other interns to scan and organize the images.</p>
+                  <small>Digital imaging · Data management</small>
+                </div>
+                <svg class="icon right" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+              </a>
+            </li>
+            <li data-kind="project" id="work-joystickcar">
+              <a href="projects/joystickcar.html" class="entry">
+                <span class="thumbnail"><img loading="lazy" decoding="async" width="600" height="437" src="assets/images/timeline/joystickcar.webp" alt="" /></span>
+                <div class="summary">
+                  <p class="meta"><span>Project</span> Ohlone College</p>
+                  <h4>Joystick-Controlled Car</h4>
+                  <p>I led a team through designing, printing, wiring, and programming a small Arduino race car.</p>
+                  <small>Arduino · C · 3D printing</small>
+                </div>
+                <svg class="icon right" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+              </a>
+            </li>
+          </ol>
+        </section>
+        <section class="period" data-year="Early">
+          <h3>Early<br /> work</h3>
+          <ol>
+            <li data-kind="project" id="work-movable-hand">
+              <a href="projects/movable-hand.html" class="entry">
+                <span class="thumbnail"><img loading="lazy" decoding="async" width="903" height="1200" src="assets/images/projects/movable-hand/hand1.webp" alt="" /></span>
+                <div class="summary">
+                  <p class="meta"><span>Project</span> Prototyping</p>
+                  <h4>Movable Hand</h4>
+                  <p>I designed an articulated hand that holds my phone and grips small objects like keys.</p>
+                  <small>Fusion 360 · 3D printing</small>
+                </div>
+                <svg class="icon right" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+              </a>
+            </li>
+            <li data-kind="project" id="work-rube-goldberg">
+              <a href="projects/rube-goldberg.html" class="entry">
+                <span class="thumbnail"><img loading="lazy" decoding="async" width="600" height="450" src="assets/images/timeline/rube-goldberg.webp" alt="" /></span>
+                <div class="summary">
+                  <p class="meta"><span>Project</span> 2021</p>
+                  <h4>Rube Goldberg Machine</h4>
+                  <p>I built six versions of a chain-reaction machine, eventually getting it to start with a single push of a button.</p>
+                  <small>Arduino · Electronics</small>
+                </div>
+                <svg class="icon right" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+              </a>
+            </li>
+          </ol>
         </section>
       </section>
-
-      <section id="contact" class="contact-section">
-        <section class="container">
-          <h2>Get In Touch</h2>
-          <p>
-            I'm looking for full-time robot learning and robotics software
-            roles starting July 1, 2027. Email is the fastest way to reach me.
-          </p>
-          <a href="mailto:fongyu903@gmail.com" class="cta-button">Say Hello</a>
-          <ul class="social-links">
-            <li>
-              <a
-                href="https://www.linkedin.com/in/yang-12a4c/"
-                target="_blank"
-                rel="noopener noreferrer"
-                title="LinkedIn"
-                >LinkedIn</a
-              >
-            </li>
-            <li>
-              <a
-                href="https://github.com/YangLin14"
-                target="_blank"
-                rel="noopener noreferrer"
-                title="GitHub"
-                >GitHub</a
-              >
-            </li>
-            <li>
-              <a
-                href="https://drive.google.com/file/d/1By1wH4rwVfgScsldAwCiUWE4dmHUOqd_/view?usp=sharing"
-                target="_blank"
-                rel="noopener noreferrer"
-                title="Resume"
-                >Resume</a
-              >
-            </li>
-            <li>
-              <a href="qr.html" title="QR Code">QR Code</a>
-            </li>
-          </ul>
-        </section>
+      <section id="contact">
+        <div class="frame">
+          <div>
+            <p class="eyebrow">Contact</p>
+            <h2>Get in touch</h2>
+            <p>I’m looking for full-time roles in robot learning and robotics software starting July 1, 2027.</p>
+          </div>
+          <div>
+            <a class="email" href="mailto:fongyu903@gmail.com" target="_blank" rel="noopener noreferrer">fongyu903@gmail.com <svg class="icon out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+            <div class="socials">
+              <a href="https://github.com/YangLin14" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+              <a href="https://www.linkedin.com/in/yang-12a4c/" target="_blank" rel="noopener noreferrer">LinkedIn <svg class="icon out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+              <a href="https://drive.google.com/file/d/13CYPZSDyNAobStj0ntCWQ-doar2PrNuI/view?usp=sharing" target="_blank" rel="noopener noreferrer">Résumé <svg class="icon out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+            </div>
+          </div>
+        </div>
       </section>
     </main>
-
-    <footer class="site-footer">
-      <section class="container footer-container">
-        <p>
-          &copy; <span id="year"></span> Fong-Yu (Yang) Lin. All Rights
-          Reserved.
-        </p>
-        <p id="location-time"></p>
-      </section>
+    <footer class="frame footer">
+      <span>© <span id="year">2026</span> Fong-Yu (Yang) Lin</span>
+      <span id="location-time">San Diego, CA</span>
+      <a href="qr.html">QR codes</a>
+      <a href="#top">Back to top <svg class="icon up" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21V3m-7 7 7-7 7 7"/></svg></a>
     </footer>
-    <script src="script.js" defer></script>
   </body>
 </html>

@@ -1,42 +1,34 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <meta name="description" content="Triton Droids, UC San Diego - ML Team Member training a Unitree G1 ping-pong forehand, T800 multi-motion combat tracking, and falling and pick-and-place policies in simulation." />
+        <meta name="description" content="Triton Droids, UC San Diego - ML Team Member training a Unitree G1 to play ping-pong, T800 multi-motion combat tracking, and falling and pick-and-place policies in simulation." />
         <title>Triton Droids | Fong-Yu (Yang) Lin</title>
-        <link rel="icon" type="image/jpeg" href="../assets/images/general/logo.webp" />
-        <link rel="stylesheet" href="../style.css" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-        <link
-            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap"
-            rel="stylesheet"
-        />
-    </head>
-    <body>
-        <header class="site-header">
-            <section class="container">
-                <a href="../index.html" class="logo">Fong-Yu Lin</a>
-                <nav class="main-nav" aria-label="Main navigation">
-                    <ul>
-                        <li><a href="../index.html#about">About</a></li>
-                        <li><a href="../index.html#projects">Projects</a></li>
-                        <li>
-                            <a href="../index.html#experience">Experience</a>
-                        </li>
-                        <li><a href="../index.html#contact">Contact</a></li>
-                    </ul>
-                </nav>
-                <button id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false"><span></span><span></span><span></span></button>
-                <button id="theme-toggle" class="theme-toggle" aria-label="Switch to light mode">☀️</button>
-            </section>
-        </header>
-
-        <main>
-            <header class="experience-hero">
+    <link rel="icon" type="image/svg+xml" href="../assets/seal.svg" />
+    <script>
+      try {
+        if (localStorage.getItem("theme") === "dark") document.documentElement.dataset.theme = "dark";
+      } catch {}
+    </script>
+    <link rel="stylesheet" href="../style.css" />
+    <script src="../script.js" defer></script>
+  </head>
+  <body id="top">
+    <a href="#main-content" class="skip">Skip to content</a>
+    <header class="site-header">
+      <div class="frame bar">
+        <a href="../index.html" class="identity"><img src="../assets/seal.svg" alt="" width="37" height="37" />Yang Lin</a>
+        <nav id="navigation" aria-label="Main"><a href="../index.html#about">About</a><a href="../index.html#timeline">Timeline</a><a href="../index.html#contact">Contact</a></nav>
+        <a class="resume" href="https://drive.google.com/file/d/13CYPZSDyNAobStj0ntCWQ-doar2PrNuI/view?usp=sharing" target="_blank" rel="noopener noreferrer">Résumé <svg class="icon out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <button type="button" id="theme" aria-label="Switch to dark mode"><svg class="icon moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 14a9 9 0 0 1-10.9-10.9A9 9 0 1 0 20.8 14Z"/></svg><svg class="icon sun" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0"/></svg></button>
+        <button type="button" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="navigation"><svg class="icon menu" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></svg><svg class="icon close" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+      </div>
+    </header>
+    <main id="main-content">
+<header class="experience-hero">
                 <div class="container">
-                    <p class="experience-dates">February 2026 - Present</p>
+                    <p class="experience-dates eyebrow">February 2026 - Present</p>
                     <h1>ML Team Member</h1>
                     <p class="experience-company">at Triton Droids, UC San Diego</p>
                 </div>
@@ -84,29 +76,24 @@
                     </section>
 
                     <section id="pingpong">
-                        <h2>Unitree G1 Ping-Pong Forehand</h2>
+                        <h2>Unitree G1 Ping-Pong</h2>
                         <p>
-                            Building on HOPE, the open humanoid table-tennis
-                            platform, and a teammate's G1 port, I am training a
-                            whole-body policy that returns a cross-court
-                            forehand into one of four target zones. I replaced
-                            the inherited training questions with G1-specific
-                            apex strikes, added rally-pace training, a fist-grip
-                            robot model, and a per-zone MuJoCo evaluator, and
-                            traced early strikes to a deploy-clock offset.
+                            Building on HOPE and a teammate’s G1 port, I trained
+                            one whole-body policy for forehands and backhands.
+                            In simulation, I saw the robot lean into wide shots
+                            before its feet moved. After I rewarded earlier foot
+                            placement and better balance, 77 of 96 rallies
+                            reached 40 strokes, up from 42.
                         </p>
                         <p>
-                            An aim offset landed more balls in the target zone
-                            (42% vs. ~26%) but cost some legal returns (80% vs.
-                            ~86%). Tested on 240 held-out simulated feeds;
-                            hardware testing is pending.
+                            I then tested two controllers on the same 1,280 feeds.
+                            The newer one returned 249 of 640 short balls, up
+                            from 199. It still exceeded the wrist torque limit
+                            twice and struggled to recover after the final shot
+                            in one sequence. Both controllers remain in simulation.
                         </p>
                         <p>
-                            <strong
-                                ><a href="../projects/g1-pingpong.html"
-                                    >Read the project page &rarr;</a
-                                ></strong
-                            >
+                            <strong><a href="../projects/g1-pingpong.html">Watch the rallies and explore the results &rarr;</a></strong>
                         </p>
                     </section>
 
@@ -198,14 +185,14 @@
                         </p>
                         <div class="case-study-grid">
                             <div class="case-study-card">
-                                <img
+                                <img loading="lazy" decoding="async" width="1200" height="900"
                                     src="../assets/images/experience/triton_droids/group pic.webp"
                                     alt="Triton Droids full team with the in-progress humanoid robot"
                                 />
                                 <h4>Full Team</h4>
                             </div>
                             <div class="case-study-card">
-                                <img
+                                <img loading="lazy" decoding="async" width="901" height="1200"
                                     src="../assets/images/experience/triton_droids/humanoid full body.webp"
                                     alt="Humanoid robot mid-build, suspended in a hoist rig"
                                 />
@@ -229,23 +216,18 @@
                             <li>Holosoma</li>
                         </ul>
                     </section>
-                    <a href="../index.html#experience" class="back-link"
-                        >&larr; Back to All Experiences</a
-                    >
+                    <nav class="turn-page" aria-label="Continue browsing">
+                        <a href="../index.html#work-triton-droids">&larr; Back to timeline</a>
+                        <a href="../projects/teleoperation.html"><small>Next project</small>Humanoid Robot Teleoperation <svg class="icon right" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+                    </nav>
                 </article>
             </div>
-        </main>
-
-        <footer class="site-footer">
-            <section class="container footer-container">
-                <p>
-                    &copy; <span id="year"></span> Fong-Yu (Yang) Lin. All
-                    Rights Reserved.
-                </p>
-                <p id="location-time"></p>
-            </section>
-        </footer>
-
-        <script src="../script.js" defer></script>
-    </body>
+    </main>
+    <footer class="frame footer">
+      <span>© <span id="year">2026</span> Fong-Yu (Yang) Lin</span>
+      <span id="location-time">San Diego, CA</span>
+      <a href="../qr.html">QR codes</a>
+      <a href="#top">Back to top <svg class="icon up" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21V3m-7 7 7-7 7 7"/></svg></a>
+    </footer>
+  </body>
 </html>

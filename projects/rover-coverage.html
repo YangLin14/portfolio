@@ -1,96 +1,165 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <meta name="description" content="UCSD CSE 276A rover coverage controller evaluated in simulation and on a physical rover." />
         <title>Autonomous Rover Coverage | Fong-Yu (Yang) Lin</title>
-        <link rel="icon" type="image/jpeg" href="../assets/images/general/logo.webp" />
-        <link rel="stylesheet" href="../style.css" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-        <link
-            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap"
-            rel="stylesheet"
-        />
-    </head>
-    <body>
-        <header class="site-header">
-            <section class="container">
-                <a href="../index.html" class="logo">Fong-Yu Lin</a>
-                <nav class="main-nav" aria-label="Main navigation">
-                    <ul>
-                        <li><a href="../index.html#about">About</a></li>
-                        <li><a href="../index.html#projects">Projects</a></li>
-                        <li>
-                            <a href="../index.html#experience">Experience</a>
-                        </li>
-                        <li><a href="../index.html#contact">Contact</a></li>
-                    </ul>
-                </nav>
-                <button id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false"><span></span><span></span><span></span></button>
-                <button id="theme-toggle" class="theme-toggle" aria-label="Switch to light mode">☀️</button>
-            </section>
-        </header>
-
-        <main>
-            <header class="project-hero">
+    <link rel="icon" type="image/svg+xml" href="../assets/seal.svg" />
+    <script>
+      try {
+        if (localStorage.getItem("theme") === "dark") document.documentElement.dataset.theme = "dark";
+      } catch {}
+    </script>
+    <link rel="stylesheet" href="../style.css" />
+    <script src="../script.js" defer></script>
+  </head>
+  <body id="top">
+    <a href="#main-content" class="skip">Skip to content</a>
+    <header class="site-header">
+      <div class="frame bar">
+        <a href="../index.html" class="identity"><img src="../assets/seal.svg" alt="" width="37" height="37" />Yang Lin</a>
+        <nav id="navigation" aria-label="Main"><a href="../index.html#about">About</a><a href="../index.html#timeline">Timeline</a><a href="../index.html#contact">Contact</a></nav>
+        <a class="resume" href="https://drive.google.com/file/d/13CYPZSDyNAobStj0ntCWQ-doar2PrNuI/view?usp=sharing" target="_blank" rel="noopener noreferrer">Résumé <svg class="icon out" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <button type="button" id="theme" aria-label="Switch to dark mode"><svg class="icon moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 14a9 9 0 0 1-10.9-10.9A9 9 0 1 0 20.8 14Z"/></svg><svg class="icon sun" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0"/></svg></button>
+        <button type="button" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="navigation"><svg class="icon menu" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></svg><svg class="icon close" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+      </div>
+    </header>
+    <main id="main-content">
+<header class="project-hero">
                 <section class="container">
+                    <p class="eyebrow">Project &nbsp; / &nbsp; 2026 &nbsp; / &nbsp; UC San Diego</p>
                     <h1>Autonomous Rover Coverage</h1>
                     <p>
-                        UC San Diego CSE 276A coursework. I built one controller
-                        for simulation and a physical rover.
+                        For UC San Diego’s CSE 276A, I built a ROS 2 controller that
+                        sweeps a room in parallel lanes and returns to its starting point.
+                        I ran the same controller in simulation and on the rover.
                     </p>
                 </section>
             </header>
 
-            <article class="project-page-content">
-                <section class="container">
-                    <section class="project-section">
-                        <h2>Control and localization</h2>
+            <article class="project-page-content rover-project">
+                <div class="container">
+                    <aside class="experience-sidebar">
+                        <nav aria-label="On this page">
+                            <p>On this page</p>
+                            <ul><li><a href="#part-1">From lane plan to hardware run</a></li>
+                            <li><a href="#part-2">Teaching the rover to recognize landmarks</a></li>
+                            <li><a href="#part-3">Reports and demos</a></li></ul>
+                        </nav>
+                    </aside>
+                    <div class="reading">
+                    <div class="rover-links">
+                        <a href="https://youtu.be/LFrsJm3epuU" target="_blank" rel="noopener noreferrer">Watch the coverage demo</a>
+                        <a href="https://github.com/YangLin14/rubikpi_ros2/blob/main/docs/hw5/CSE276A_Homework.pdf" target="_blank" rel="noopener noreferrer">Read the final report (PDF)</a>
+                        <a href="https://github.com/YangLin14/rubikpi_ros2" target="_blank" rel="noopener noreferrer">View repository on GitHub</a>
+                    </div>
+                    <section class="project-section" id="part-1">
+                        <h2>From lane plan to hardware run</h2>
                         <p>
-                            It follows parallel lanes and pauses to relocalize
-                            when its position estimate becomes uncertain. The
-                            hardware setup used ROS 2, AprilTag observations,
-                            an extended Kalman filter (EKF), and virtual boundaries.
+                            I spaced 16 lanes 9.6 cm apart and left room along the walls for turns.
+                            In 306 seconds, the rover covered an estimated <strong>98.9% of the
+                            planned interior</strong> and <strong>74.0% of the full 2 × 3 m arena</strong>.
+                            Both figures come from the onboard position estimate. I had no independent
+                            tracking system to measure the actual path.
+                        </p>
+                        <div class="rover-media">
+                            <figure>
+                                <a href="../assets/images/projects/rover/planned.webp">
+                                    <img loading="lazy" decoding="async" width="1400" height="1469" src="../assets/images/projects/rover/planned.webp"
+                                        alt="Sixteen parallel lanes inside the virtual boundary, starting at the lower left" />
+                                </a>
+                                <figcaption>Planned lanes and turning margins</figcaption>
+                            </figure>
+                            <figure>
+                                <a href="../assets/images/projects/rover/coverage.webp">
+                                    <img loading="lazy" decoding="async" width="1400" height="1469" src="../assets/images/projects/rover/coverage.webp"
+                                        alt="Estimated rover path with the swept area shaded green and gaps near the walls" />
+                                </a>
+                                <figcaption>Estimated coverage during the hardware run</figcaption>
+                            </figure>
+                        </div>
+                        <p>
+                            The hardest part was turning near the walls, where the camera saw
+                            AprilTags at steep angles. I used an extended Kalman filter (EKF)
+                            to track the rover’s position. When uncertainty grew, the rover
+                            paused to look for tags. It did this 17 times and finished every
+                            lane without crossing the tape.
+                            <a href="https://github.com/YangLin14/rubikpi_ros2/tree/main/docs/hw5/work/runs/run_02" target="_blank" rel="noopener noreferrer">Explore the run logs</a>
                         </p>
                     </section>
 
-                    <section class="project-section">
-                        <h2>Hardware result</h2>
+                    <section class="project-section" id="part-2">
+                        <h2>Teaching the rover to recognize landmarks</h2>
                         <p>
-                            In a 306-second hardware run, the onboard estimator
-                            recorded 98.9% coverage of the planned interior, or
-                            74.0% of the entire 2 &times; 3 m arena. The hardware
-                            figures come from the rover's own pose estimates,
-                            not independent ground truth.
+                            In an earlier waypoint experiment, I trained a detector to recognize
+                            household objects. I <a href="https://github.com/YangLin14/rubikpi_ros2/blob/main/docs/camera_calibration_report.md" target="_blank" rel="noopener noreferrer">calibrated
+                            the wide-angle camera</a> and labeled images from the rover’s viewpoint
+                            so it could estimate the distance and direction to each landmark.
                         </p>
-                        <p>
-                            <a
-                                href="https://github.com/YangLin14/rubikpi_ros2/commit/8eb91ad354019623f40f87044f8cba0942f04411"
-                                target="_blank" rel="noopener noreferrer"
-                                >View the implementation and hardware run on GitHub &rarr;</a
-                            >
-                        </p>
+                        <div class="rover-media">
+                            <figure>
+                                <img width="1400" height="945" src="../assets/images/projects/rover/rover.webp" loading="lazy"
+                                    alt="Wheeled rover facing mugs, a bottle, a fan and a cereal box" />
+                                <figcaption>Household landmarks at rover height</figcaption>
+                            </figure>
+                            <figure>
+                                <img width="960" height="648" src="../assets/images/projects/rover/calibration.webp" loading="lazy"
+                                    alt="Checkerboard and green calibration coverage overlay on a laptop screen" />
+                                <figcaption>Wide-angle camera calibration</figcaption>
+                            </figure>
+                            <figure>
+                                <img width="960" height="649" src="../assets/images/projects/rover/labels.webp" loading="lazy"
+                                    alt="Rover camera image with objects outlined in Label Studio" />
+                                <figcaption>Training labels in Label Studio</figcaption>
+                            </figure>
+                        </div>
                     </section>
 
-                    <a href="../index.html#projects" class="back-link"
-                        >&larr; Back to All Projects</a
-                    >
-                </section>
+                    <section class="project-section" id="part-3">
+                        <h2>Reports and demos</h2>
+                        <ul class="rover-reports">
+                            <li>
+                                <span>Waypoint navigation</span>
+                                <a href="https://github.com/YangLin14/rubikpi_ros2/blob/main/docs/hw1/CSE276A_HW1_Waypoint%20Nav.pdf" aria-label="Waypoint navigation report (PDF)" target="_blank" rel="noopener noreferrer">Report (PDF)</a>
+                                <a href="https://youtu.be/189XVaLgCpw" aria-label="Waypoint navigation demo" target="_blank" rel="noopener noreferrer">Demo</a>
+                            </li>
+                            <li>
+                                <span>Closed-loop driving with object landmarks</span>
+                                <a href="https://github.com/YangLin14/rubikpi_ros2/blob/main/docs/hw2/CSE276A_HW2_Closed-Loop.pdf" aria-label="Closed-loop driving with object landmarks report (PDF)" target="_blank" rel="noopener noreferrer">Report (PDF)</a>
+                                <a href="https://youtu.be/Xsz-RKL-paU" aria-label="Closed-loop driving with object landmarks demo" target="_blank" rel="noopener noreferrer">Demo</a>
+                            </li>
+                            <li>
+                                <span>EKF-SLAM</span>
+                                <a href="https://github.com/YangLin14/rubikpi_ros2/blob/main/docs/hw3/CSE276A_HW3_EKF-SLAM.pdf" aria-label="EKF-SLAM report (PDF)" target="_blank" rel="noopener noreferrer">Report (PDF)</a>
+                                <a href="https://youtu.be/e0Ffrg0wjA4" aria-label="EKF-SLAM demo" target="_blank" rel="noopener noreferrer">Demo</a>
+                            </li>
+                            <li>
+                                <span>Path planning</span>
+                                <a href="https://github.com/YangLin14/rubikpi_ros2/blob/main/docs/hw4/CSE276A_Homework.pdf" aria-label="Path planning report (PDF)" target="_blank" rel="noopener noreferrer">Report (PDF)</a>
+                                <a href="https://youtu.be/S3C1QbJKCfU" aria-label="Path planning demo" target="_blank" rel="noopener noreferrer">Demo</a>
+                            </li>
+                            <li>
+                                <span>Autonomous coverage</span>
+                                <a href="https://github.com/YangLin14/rubikpi_ros2/blob/main/docs/hw5/CSE276A_Homework.pdf" aria-label="Autonomous coverage report (PDF)" target="_blank" rel="noopener noreferrer">Report (PDF)</a>
+                                <a href="https://youtu.be/LFrsJm3epuU" aria-label="Autonomous coverage demo" target="_blank" rel="noopener noreferrer">Demo</a>
+                            </li>
+                        </ul>
+                    </section>
+
+                    </div>
+                    <nav class="turn-page" aria-label="Continue browsing">
+                        <a href="../index.html#work-rover-coverage">&larr; Back to timeline</a>
+                        <a href="../projects/urkl-t800.html"><small>Next project</small>T800 Multi-Motion Tracking <svg class="icon right" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+                    </nav>
+                </div>
             </article>
-        </main>
-
-        <footer class="site-footer">
-            <section class="container footer-container">
-                <p>
-                    &copy; <span id="year"></span> Fong-Yu (Yang) Lin. All
-                    Rights Reserved.
-                </p>
-                <p id="location-time"></p>
-            </section>
-        </footer>
-
-        <script src="../script.js" defer></script>
-    </body>
+    </main>
+    <footer class="frame footer">
+      <span>© <span id="year">2026</span> Fong-Yu (Yang) Lin</span>
+      <span id="location-time">San Diego, CA</span>
+      <a href="../qr.html">QR codes</a>
+      <a href="#top">Back to top <svg class="icon up" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21V3m-7 7 7-7 7 7"/></svg></a>
+    </footer>
+  </body>
 </html>

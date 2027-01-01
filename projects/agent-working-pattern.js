@@ -6,31 +6,44 @@
   const explanation = example.querySelector("p");
   const snapshots = [
     {
-      labels: Array.from(entries, entry => entry.textContent),
-      changed: [],
+      source: "A · $63",
       note: explanation.textContent,
     },
     {
-      labels: ["$36.00", "Out of date", "Blocked"],
-      changed: [0, 1, 2],
-      note: "The ledger now matches the $36 receipt. The split still uses the old amount, so the draft can’t go forward. The original review stays on record.",
+      source: "A · $36",
+      stale: true,
+      note: "The receipt changes to $36. Each share should be $21, but the split and draft still say $30. Both need attention.",
     },
     {
-      labels: ["$36.00", "Reviewed", "Needs review"],
-      changed: [2],
-      note: "The split has been recalculated and checked. A fresh draft can now use it, but the old approval doesn’t carry over to the new message.",
+      source: "A · $36",
+      note: "The corrected split and draft now say $21 each. Both have been reviewed against their declared inputs.",
+    },
+    {
+      source: "B · $36",
+      stale: true,
+      note: "The same link now opens receipt B. Its contents match A exactly. The $21 share is correct, but the review covered A, so both results are stale.",
+    },
+    {
+      source: "B · $36",
+      stale: true,
+      note: "The file-only check passes. It never looks at receipt B. The status check still sees that the previous review used A and keeps both results stale.",
+    },
+    {
+      source: "B · $36",
+      note: "A new review checks the split against B. Each share is still $21. The draft only depends on the unchanged split, so its existing review is valid again.",
     },
   ];
 
   buttons.forEach((button, index) => {
     button.addEventListener("click", () => {
-      const snapshot = snapshots[index];
+      const { source, stale, note } = snapshots[index];
       buttons.forEach(item => item.setAttribute("aria-pressed", String(item === button)));
-      entries.forEach((entry, i) => {
-        entry.textContent = snapshot.labels[i];
-        entry.parentElement.classList.toggle("changed", snapshot.changed.includes(i));
-      });
-      explanation.textContent = snapshot.note;
+      entries[0].textContent = source;
+      for (const entry of [entries[1], entries[2]]) {
+        entry.textContent = stale ? "Out of date" : "Current";
+        entry.parentElement.classList.toggle("changed", Boolean(stale));
+      }
+      explanation.textContent = note;
     });
   });
   stages.hidden = false;

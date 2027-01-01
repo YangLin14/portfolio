@@ -29,7 +29,7 @@ A responsive personal portfolio website showcasing my robot learning and softwar
 
 ## Featured Projects
 
-- **[Agent Working Pattern](https://yanglin14.github.io/portfolio/projects/agent-working-pattern.html)** — A Python toolkit for handing off work between Claude Code and Codex, with an interactive review example and a delivery planning experiment.
+- **[Agent Working Pattern](https://yanglin14.github.io/portfolio/projects/agent-working-pattern.html)** — A Python toolkit for Claude Code and Codex handoffs. Replay a source change, inspect review status and compare delivery planning results.
 - **Autonomous Rover Coverage** — A shared ROS 2 controller for simulated and physical runs, with five reports and demo videos.
 - **[Unitree G1 Ping-Pong](https://yanglin14.github.io/portfolio/projects/g1-pingpong.html)** covers whole-body control with Triton Droids, including consecutive simulated feeds, two-robot rallies, an interactive bounce map and downloadable results (Isaac Lab, MuJoCo, PPO).
 - **URKL T800 Multi-Motion Tracking**: one policy that chains kick, dodge, and punch on EngineAI's T800 (mjlab, MuJoCo, PPO)

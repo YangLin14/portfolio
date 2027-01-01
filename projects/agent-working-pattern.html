@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="A Python toolkit for handing off work between Claude Code and Codex. Explore a review that expires when its inputs change and results from a delivery planning experiment." />
+    <meta name="description" content="How I built and tested a Python toolkit for Claude Code and Codex. Replay a receipt correction and see why an unchanged report can need a new review." />
     <title>Agent Working Pattern | Fong-Yu (Yang) Lin</title>
     <link rel="icon" type="image/svg+xml" href="../assets/seal.svg" />
     <script>
@@ -32,7 +32,7 @@
         <div class="container">
           <p class="eyebrow">Personal project &nbsp; / &nbsp; December 2026 &nbsp; / &nbsp; Developer tools</p>
           <h1>Agent Working Pattern</h1>
-          <p>I built a Python toolkit so I could start a task in Claude Code, pick it up in Codex, and tell which results I could still trust after the files changed.</p>
+          <p>I built a Python toolkit to hand work between Claude Code and Codex. The hardest part was deciding when a new session could still trust an earlier review.</p>
         </div>
       </header>
       <article class="project-page-content">
@@ -41,43 +41,79 @@
             <nav aria-label="On this page">
               <p>On this page</p>
               <ul>
-                <li><a href="#handoff">Changing sessions</a></li>
-                <li><a href="#review">Try a correction</a></li>
+                <li><a href="#review">Replay a source change</a></li>
+                <li><a href="#handoff">Resuming work</a></li>
+                <li><a href="#testing">What I tested</a></li>
                 <li><a href="#experiment">The delivery experiment</a></li>
-                <li><a href="#testing">Testing the rules</a></li>
+                <li><a href="#pilot">The next comparison</a></li>
               </ul>
             </nav>
           </aside>
           <div class="reading">
-            <section class="project-section" id="handoff">
-              <h2>What does the next session need?</h2>
-              <p>A new chat can read a finished report and still miss the fact that its source data changed overnight. I wanted the next session to know what was running, what I had approved, and which conclusions needed another look.</p>
-              <p>For longer jobs, the toolkit keeps a one-page handoff and a task list in a local directory excluded from Git. The lead session records open requests, failed attempts and the next step. A worker gets a specific task, a list of files it can change and a way to check its result.</p>
-              <p>Claude reviews work by Codex and Codex reviews work by Claude. The review records the files and declared inputs it covered. If the reviewer is unavailable, the result stays unverified. Only the lead can assign more work.</p>
-            </section>
             <section class="project-section" id="review">
-              <h2>What if a receipt changes?</h2>
-              <p>In a trial with a fictional trip ledger, the spreadsheet listed a museum visit at $63. The receipt said $36. This example shows how that correction affects a cost split and the draft message that uses it.</p>
-              <div class="handoff">
-                <div class="stages" role="group" aria-label="Explore the review history" hidden>
+              <h2>The total is right. Is the review still valid?</h2>
+              <p>In a trip expense exercise, a ledger showed $63 for a museum visit. The receipt said $36. I used that discrepancy to build a second test. What happens when I swap in a different receipt file with exactly the same amount?</p>
+              <figure class="handoff">
+                <figcaption>Simulated review · Three travelers sharing two expenses</figcaption>
+                <div class="stages" role="group" aria-label="Review history" hidden>
                   <button type="button" aria-pressed="true">Original</button>
                   <button type="button" aria-pressed="false">Correct amount</button>
-                  <button type="button" aria-pressed="false">Recheck split</button>
+                  <button type="button" aria-pressed="false">Update both</button>
+                  <button type="button" aria-pressed="false">Switch source</button>
+                  <button type="button" aria-pressed="false">Check file only</button>
+                  <button type="button" aria-pressed="false">Verify source</button>
                 </div>
                 <div aria-live="polite" aria-atomic="true">
                   <dl>
-                    <div><dt>Ledger</dt><dd>$63.00</dd></div>
-                    <div><dt>Cost split</dt><dd>Reviewed</dd></div>
-                    <div><dt>Draft message</dt><dd>Reviewed</dd></div>
+                    <div><dt>Source file</dt><dd>A · $63</dd></div>
+                    <div><dt>Cost split</dt><dd>Current</dd></div>
+                    <div><dt>Draft message</dt><dd>Current</dd></div>
                   </dl>
-                  <p>Both reviews cover the $63 entry. Correcting the ledger invalidates the split and blocks the message that depends on it.</p>
+                  <p>Three travelers split the $63 entry and another $27 equally. The draft asks each person to cover $30. Both reviews match the files on record.</p>
                 </div>
+              </figure>
+              <p>The split depends on the receipt. The draft depends on the split. When a link started pointing to a different file, the earlier checker could still find the original receipt and report success. I changed the direct review check to track both the declared path and its destination.</p>
+              <p><strong>A file can pass review while its original evidence is out of date.</strong> In the replay, checking the split alone returned success. A separate status check kept both outputs marked stale until I reviewed the split against the new source. The draft became current again because the split itself had stayed identical.</p>
+              <p class="table-note">The checker follows the inputs I declare, so the record can’t tell me what a reviewer actually read. Listing a receipt beside a report for review does not establish a dependency between them. The toolkit labels the scope as unknown when I omit the source.</p>
+            </section>
+            <section class="project-section" id="handoff">
+              <h2>How I resume interrupted work</h2>
+              <p>I keep one handoff page outside Git with the next step, unfinished requests, active jobs and permissions. A new session compares that page with the files and running jobs before looking up any missing context. A small, reversible edit skips this setup.</p>
+              <p>Only the lead session assigns work. Each worker gets a task, a list of files it can edit and a check to run. When a suggestion could help other projects, the lead asks before making it a shared instruction. Project-specific permissions stay local.</p>
+              <h3>When the reviewer is unavailable</h3>
+              <p>Claude reviews Codex’s work and Codex reviews Claude’s. If one provider reaches a usage limit, I choose whether to wait or continue independent work. When I continue, the toolkit keeps a list of the changes I register for later review.</p>
+              <dl class="review-record">
+                <div><dt>Version</dt><dd>Which files changed, who wrote them and which provider should review them.</dd></div>
+                <div><dt>Evidence</dt><dd>What I tested on that version. A later edit reopens the item and preserves the earlier record.</dd></div>
+                <div><dt>Open questions</dt><dd>A reviewer can approve the code while a design decision still needs my attention.</dd></div>
+              </dl>
+              <p>I can run <code>cross_check.py pending</code> locally without starting another model. I still compare that list with the actual changes and background tasks to catch work I forgot to register.</p>
+            </section>
+            <section class="project-section" id="testing">
+              <h2>What I could verify locally</h2>
+              <p>I replayed the same changes against the December 29 and December 31 versions using simulated reviewers. I wanted to catch stale approvals without invalidating unrelated work.</p>
+              <div class="table-scroll" tabindex="0" role="region" aria-label="Review behavior before and after the update">
+                <table class="study-results review-results">
+                  <caption>Direct review checks · December 2026</caption>
+                  <thead><tr><th scope="col">Change</th><th scope="col">Dec 29</th><th scope="col">Dec 31</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">Point the source link to a new file</th><td>Still current</td><td>Split and draft stale</td></tr>
+                    <tr><th scope="row">Change a declared receipt amount</th><td>Both stale</td><td>Both stale</td></tr>
+                    <tr><th scope="row">Check a file with no declared inputs</th><td>Approval only</td><td>Unknown scope shown</td></tr>
+                    <tr><th scope="row">Edit an unrelated itinerary</th><td>Still current</td><td>Still current</td></tr>
+                  </tbody>
+                </table>
               </div>
-              <p>I separated tasks that <em>use</em> another result from tasks that only <em>run after</em> it. A new receipt affects the amounts owed. A separate job that formats the itinerary can continue.</p>
+              <p>The December 31 build passed <strong>423 local tests</strong>. I also replayed 400 sequences each for input changes, usage limits, permissions, messages and work plans. All 2,000 passed. Independent review of this update is pending.</p>
+              <details class="test-history">
+                <summary>How I tested the tests</summary>
+                <p>In an earlier round I compared the toolkit with a simpler implementation of its rules. Two disagreements exposed one mistake in each implementation. After both fixes, the two agreed across 13,900 simulated sequences. I also introduced 47 individual faults into a copy of the toolkit. The tests caught all 47.</p>
+                <p>I wrote both implementations, so they can still share a mistaken assumption. The earlier runs covered a different build. I keep their counts separate from the December 31 results.</p>
+              </details>
             </section>
             <section class="project-section" id="experiment">
-              <h2>Did the extra process help?</h2>
-              <p>I gave fresh Codex sessions the same task. A kitchen had three riders, and customers far away were getting dinner late or missing it altogether. The existing score ignored every meal that never arrived.</p>
+              <h2>What did the extra process cost?</h2>
+              <p>On December 29, I gave fresh Codex sessions the same task. A kitchen had three riders, and customers far away were getting dinner late or missing it altogether. The existing score ignored every meal that never arrived.</p>
               <p>I tested each planner on 210 unseen evenings across seven scenarios, covering 9,073 meals. Every missed delivery counted as 150 minutes. Each setup got three independent sessions with the same model, one turn each and no network access.</p>
               <div class="table-scroll" tabindex="0" role="region" aria-label="Delivery experiment results">
                 <table class="study-results">
@@ -89,22 +125,24 @@
                     <tr><th scope="row">No toolkit</th><td>52.7</td><td>391</td><td>3,113</td></tr>
                     <tr><th scope="row">First version</th><td>52.1</td><td>515</td><td>2,554</td></tr>
                     <tr><th scope="row">First revision</th><td>51.4</td><td>412</td><td>2,504</td></tr>
-                    <tr><th scope="row">Final revision</th><td>51.2</td><td>428</td><td>2,377</td></tr>
+                    <tr><th scope="row">Dec 29 revision</th><td>51.2</td><td>428</td><td>2,377</td></tr>
                   </tbody>
                 </table>
               </div>
               <p>The first version met my time target while missing 124 more meals on average. The session logs showed that agents picked one routing method early and spent much of their effort documenting it. The sessions without the toolkit explored several different algorithms.</p>
               <p>I shortened setup and asked agents to try competing approaches before settling on one. I also set a second threshold before the next round. The planners could miss at most 410 meals on average, roughly 5% above the baseline.</p>
-              <p><strong>The final version still missed that target.</strong> The three planners missed 461, 507 and 316 meals. They averaged 37 more misses than the baseline, even though the average time fell by 1.5 minutes. I added the hour cutoff afterward to show where the trade-off happened.</p>
+              <p><strong>The December 29 revision still missed that target.</strong> The three planners missed 461, 507 and 316 meals. They averaged 37 more misses than the baseline, even though the average time fell by 1.5 minutes. I added the hour cutoff afterward to show where the trade-off happened.</p>
+              <p>The December 29 revision averaged 15 minutes of agent time versus 11 without the toolkit. Uncached input and output rose from about 83,000 to 119,000 tokens per session, a 43% increase. Those counts exclude cached input.</p>
               <h3>When setup took longer than the fix</h3>
               <p>For a one-file change to report missed deliveries, the original workflow took 124 seconds. I let small, reversible tasks skip the handoff and planning steps. The revised run took 38 seconds, compared with 27 seconds without the toolkit.</p>
               <p class="table-note">I tried the small change once per setup. The larger experiment used one task and one model. The offline sessions could not exercise cross-provider review, and three runs per setup leave considerable uncertainty.</p>
             </section>
-            <section class="project-section" id="testing">
-              <h2>Testing the rules in different orders</h2>
-              <p>I simulated events such as a file disappearing during review, a permission expiring and a delayed message reaching a replacement worker. I compared each step with a simpler implementation of the same rules.</p>
-              <p>Two disagreements turned up during development. One exposed a bug in the toolkit and the other a mistake in the reference implementation. After both fixes, all 13,900 simulated sequences agreed. I also introduced 47 individual faults into a copy of the code. The tests caught all 47.</p>
-              <p>I wrote both implementations, so they can share the same mistaken assumption. The tests use simulated clocks and usage limits. I tested the toolkit on macOS. The source and session records are private.</p>
+            <section class="project-section" id="pilot">
+              <h2>Does a handoff save me time?</h2>
+              <p>The delivery experiment ended after a single session. To measure the cost of switching sessions, I designed two paired trials comparing ordinary handoff notes with a frozen December 29 toolkit. Each pair uses the same starting files, instructions and review opportunities.</p>
+              <p>In one direction, Codex starts, Claude takes over and Codex finishes. The second pair reverses the order with a different task. I’ll track how often I have to repeat a requirement, how much valid work gets redone, and how many minutes I spend intervening.</p>
+              <p><strong>So far I’ve only tested the scoring offline.</strong> It checks who owes whom, accepts equivalent payments and flags old reviews even when the amounts still match. Neither live pair has run. Whether the handoff saves time remains an open question.</p>
+              <p class="table-note">I developed the toolkit on macOS. The source and session records are private.</p>
               <ul class="tech-stack"><li>Python 3.12</li><li>pytest</li><li>Git</li><li>Claude Code</li><li>Codex</li></ul>
             </section>
           </div>

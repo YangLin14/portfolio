@@ -4,7 +4,20 @@
   border-radius: 6px;
   padding: clamp(14px, 3vw, 26px);
 }
-.handoff .stages { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px }
+.handoff figcaption { margin: 0 0 14px }
+.handoff .stages {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  gap: 6px;
+  margin-bottom: 20px;
+  counter-reset: stage;
+}
+.handoff button::before {
+  counter-increment: stage;
+  content: counter(stage, decimal-leading-zero);
+  font: italic 1em var(--serif);
+  opacity: .8;
+}
 .handoff button {
   border-radius: 4px;
   font-size: .875rem;
@@ -23,13 +36,30 @@
 .handoff dd { margin: 4px 0 0; font: 1.3rem/1.25 var(--serif); color: var(--ink) }
 .handoff dl > .changed { border-color: var(--stamp) }
 .handoff .changed dd { color: var(--stamp) }
-.handoff p { margin-top: 16px; font-size: .96rem; line-height: 1.6 }
+.handoff p { margin-top: 16px; min-height: 4.8em; font-size: .96rem; line-height: 1.6 }
 .study-results caption { color: var(--muted); font-size: .9rem; text-align: left; padding-bottom: .8rem }
 .study-results th[scope="row"] { font-weight: 400; background: transparent }
 .study-results :is(th, td):not(:first-child) { text-align: right }
 .study-results td { white-space: nowrap }
-.study-results tbody tr:last-child { background: var(--surface) }
+.study-results:not(.review-results) tbody tr:last-child { background: var(--surface) }
+.review-results :is(td, th):not(:first-child) { text-align: left; white-space: normal }
+.review-results tr:first-child td:last-child { color: var(--stamp); font-weight: 600 }
+.review-record { border-top: 1px solid var(--line); margin: 1.25rem 0 }
+.review-record div {
+  display: grid;
+  grid-template-columns: 9rem 1fr;
+  gap: 1rem;
+  padding: .9rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.review-record dt { color: var(--stamp); font-weight: 500 }
+.review-record dd { margin: 0 }
+.test-history { margin-top: 1rem }
+.test-history summary { color: var(--stamp); cursor: pointer; padding: .5rem 0 }
 @media(max-width: 640px) {
+  .review-record div { grid-template-columns: 1fr; gap: .2rem }
+  .handoff .stages { grid-template-columns: repeat(2, minmax(0,1fr)) }
+  .handoff p { min-height: 8em }
   .handoff dl { grid-template-columns: 1fr }
   .handoff dl > div { display: flex; align-items: center; justify-content: space-between; padding: 10px; gap: 8px; border: 0; border-left: 2px solid var(--muted) }
   .handoff dd { font-size: 1.125rem; margin: 0 }

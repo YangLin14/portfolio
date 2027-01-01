@@ -1,0 +1,38 @@
+.handoff {
+  margin: 1.5rem 0;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: clamp(14px, 3vw, 26px);
+}
+.handoff .stages { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px }
+.handoff button {
+  border-radius: 4px;
+  font-size: .875rem;
+  padding: 5px 12px;
+  border: 1px solid var(--line);
+}
+.handoff button:hover { border-color: var(--stamp) }
+.handoff button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink) }
+.handoff dl { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin: 0 }
+.handoff dl > div {
+  background: var(--surface);
+  padding: 16px;
+  border-top: 2px solid var(--muted);
+}
+.handoff dt { font-size: .9rem; color: var(--muted) }
+.handoff dd { margin: 4px 0 0; font: 1.3rem/1.25 var(--serif); color: var(--ink) }
+.handoff dl > .changed { border-color: var(--stamp) }
+.handoff .changed dd { color: var(--stamp) }
+.handoff p { margin-top: 16px; font-size: .96rem; line-height: 1.6 }
+.study-results caption { color: var(--muted); font-size: .9rem; text-align: left; padding-bottom: .8rem }
+.study-results th[scope="row"] { font-weight: 400; background: transparent }
+.study-results :is(th, td):not(:first-child) { text-align: right }
+.study-results td { white-space: nowrap }
+.study-results tbody tr:last-child { background: var(--surface) }
+@media(max-width: 640px) {
+  .handoff dl { grid-template-columns: 1fr }
+  .handoff dl > div { display: flex; align-items: center; justify-content: space-between; padding: 10px; gap: 8px; border: 0; border-left: 2px solid var(--muted) }
+  .handoff dd { font-size: 1.125rem; margin: 0 }
+  .handoff button { font-size: .8rem; padding: 5px 8px }
+  .study-results :is(th, td) { padding: .7em .45em; font-size: .85rem }
+}

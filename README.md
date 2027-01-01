@@ -17,7 +17,7 @@ A responsive personal portfolio website showcasing my robot learning and softwar
 ├── index.html          # Main portfolio page
 ├── style.css           # Global styles & theming
 ├── script.js           # Interactions & live clock
-├── projects/           # Individual project detail pages (18)
+├── projects/           # Individual project detail pages (19)
 ├── experience/         # Individual experience detail pages (9)
 ├── archive/v1/         # Original site preserved at bf96a42
 ├── assets/
@@ -29,8 +29,8 @@ A responsive personal portfolio website showcasing my robot learning and softwar
 
 ## Featured Projects
 
+- **[Agent Working Pattern](https://yanglin14.github.io/portfolio/projects/agent-working-pattern.html)** — A Python toolkit for handing off work between Claude Code and Codex, with an interactive review example and a delivery planning experiment.
 - **Autonomous Rover Coverage** — A shared ROS 2 controller for simulated and physical runs, with five reports and demo videos.
-
 - **[Unitree G1 Ping-Pong](https://yanglin14.github.io/portfolio/projects/g1-pingpong.html)** covers whole-body control with Triton Droids, including consecutive simulated feeds, two-robot rallies, an interactive bounce map and downloadable results (Isaac Lab, MuJoCo, PPO).
 - **URKL T800 Multi-Motion Tracking**: one policy that chains kick, dodge, and punch on EngineAI's T800 (mjlab, MuJoCo, PPO)
 - **Humanoid Robot Teleoperation**: wearable IMU teleoperation for a custom 10-DOF humanoid, CSE 145 (IsaacLab, MuJoCo, Holosoma)
@@ -44,7 +44,7 @@ A responsive personal portfolio website showcasing my robot learning and softwar
 
 - **PromptGuard**: prompt-injection testing and system-prompt hardening for LLM products (Python)
 - **Flashy**: AI flashcard platform (Next.js, Groq)
-- The timeline includes all 18 projects, nine roles and three scholarships.
+- The timeline includes all 19 projects, nine roles and three scholarships.
 
 ## Development
 
